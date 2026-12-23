@@ -1,0 +1,61 @@
+name: Bot Diario SEPA (CABA · Publico y Aislado)
+
+on:
+  schedule:
+    # Todos los dias a las 11:00 UTC (08:00 AM Argentina)
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sepa-daily-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Ejecutar bot diario SEPA
+        id: bot
+        continue-on-error: true
+        run: python scripts/run_sepa_bot.py --fail-on-alert
+
+      - name: Actualizar snapshot sin inflar historial git
+        if: steps.bot.outputs.data_date != ''
+        run: |
+          git config user.name "SEPA Daily Bot"
+          git config user.email "sepa-bot@users.noreply.github.com"
+          git add data/precios_menudata.json data/precios_dataprecios.json data/frescos_revision_manual.json data/dp_index.json data/dp_shards data/manifest.json data/chain_status.json
+          if [ -f data/precios_revision.json ]; then
+            git add data/precios_revision.json
+          fi
+          if git diff --cached --quiet; then
+            echo "Sin cambios en los archivos de precios."
+            exit 0
+          fi
+          LAST_MSG=$(git log -1 --pretty=%s || echo "")
+          if echo "$LAST_MSG" | grep -q "^chore(sepa-snapshot):"; then
+            git commit --amend -m "chore(sepa-snapshot): ${{ steps.bot.outputs.data_date }} [skip ci]"
+            git push --force-with-lease
+          else
+            git commit -m "chore(sepa-snapshot): ${{ steps.bot.outputs.data_date }} [skip ci]"
+            git push
+          fi
+
+      - name: Fallar workflow para aviso por mail nativo de GitHub
+        if: steps.bot.outcome == 'failure' || steps.bot.outputs.chain_events != '' || (steps.bot.outputs.absurd_count != '' && steps.bot.outputs.absurd_count != '0')
+        run: |
+          echo "ALERTA SEPA Bot:"
+          echo "  - Resultado del bot: ${{ steps.bot.outcome }}"
+          echo "  - Fecha del dato: ${{ steps.bot.outputs.data_date || 'desconocida' }}"
+          echo "  - Eventos de cadena: ${{ steps.bot.outputs.chain_events || 'ninguno' }}"
+          echo "  - Precios absurdos descartados: ${{ steps.bot.outputs.absurd_count || '0' }}"
+          exit 1

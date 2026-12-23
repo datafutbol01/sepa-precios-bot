@@ -1,0 +1,31 @@
+{
+  "updated_at": "2026-12-23",
+  "stale": false,
+  "chains": {
+    "Coto": {
+      "status": "missing",
+      "last_seen": "2026-12-19",
+      "sucursales_caba": 0
+    },
+    "Carrefour": {
+      "status": "present",
+      "last_seen": "2026-12-23",
+      "sucursales_caba": 34
+    },
+    "Dia": {
+      "status": "present",
+      "last_seen": "2026-12-23",
+      "sucursales_caba": 429
+    },
+    "Jumbo": {
+      "status": "present",
+      "last_seen": "2026-12-23",
+      "sucursales_caba": 10
+    },
+    "ChangoMas": {
+      "status": "present",
+      "last_seen": "2026-12-23",
+      "sucursales_caba": 2
+    }
+  }
+}

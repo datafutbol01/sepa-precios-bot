@@ -1,0 +1,185 @@
+{
+  "fecha_dato": "2026-12-23",
+  "items": [
+    {
+      "producto": "GALLETITAS CLASICAS MEDIATARDE X 315 GRS",
+      "ean": "7790040143586",
+      "cadena": "Carrefour",
+      "precio_anterior": 1800.0,
+      "precio_nuevo": 2900.0,
+      "variacion_pct": 61.1,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "VINO TINTO TANNAT ELEMENTOS X 750 CC.",
+      "ean": "7790189021042",
+      "cadena": "Carrefour",
+      "precio_anterior": 4457.65,
+      "precio_nuevo": 7319.0,
+      "variacion_pct": 64.2,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "PANALES TALLE G ULTRASOFT BABYSEC X 8 UNI",
+      "ean": "7790250040774",
+      "cadena": "Carrefour",
+      "precio_anterior": 3100.0,
+      "precio_nuevo": 5000.0,
+      "variacion_pct": 61.3,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "PANALES TALLE XG ULTRASOFT BABYSEC X 8 UNI",
+      "ean": "7790250040781",
+      "cadena": "Carrefour",
+      "precio_anterior": 2800.0,
+      "precio_nuevo": 5000.0,
+      "variacion_pct": 78.6,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "GASEOSA TONICA CLASSIC CUNNINGTON X 500 CC",
+      "ean": "7790639003635",
+      "cadena": "Carrefour",
+      "precio_anterior": 775.0,
+      "precio_nuevo": 1200.0,
+      "variacion_pct": 54.8,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "ACONDICIONADOR PROTECCION PLUSBELLE BOTELLA X 1LT",
+      "ean": "7790740000363",
+      "cadena": "Carrefour",
+      "precio_anterior": 3900.0,
+      "precio_nuevo": 6000.0,
+      "variacion_pct": 53.8,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "PROTECTOR CALIPSO NORMAL C CALENDULA X 50U",
+      "ean": "7790770602193",
+      "cadena": "Carrefour",
+      "precio_anterior": 2400.0,
+      "precio_nuevo": 3729.0,
+      "variacion_pct": 55.4,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "PROTECTOR CALIPSO COLALESS C CALENDULA X 20U",
+      "ean": "7790770602261",
+      "cadena": "Carrefour",
+      "precio_anterior": 1400.0,
+      "precio_nuevo": 2200.0,
+      "variacion_pct": 57.1,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "PANO MEDIA NARANJA MULTIUSO X 3 UNI",
+      "ean": "7790927817135",
+      "cadena": "Carrefour",
+      "precio_anterior": 3319.0,
+      "precio_nuevo": 5000.0,
+      "variacion_pct": 50.6,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "PROTECTORES DIARIOS C PERFUME DONCELLA X 40 UNI",
+      "ean": "7790940233271",
+      "cadena": "Carrefour",
+      "precio_anterior": 1599.0,
+      "precio_nuevo": 2800.0,
+      "variacion_pct": 75.1,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "LIMPIADOR LIQUIDO FLORES JARDIN PROCENEX X 900 CC",
+      "ean": "7791130683531",
+      "cadena": "Carrefour",
+      "precio_anterior": 1600.0,
+      "precio_nuevo": 2800.0,
+      "variacion_pct": 75.0,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "LIMPIADOR LIQUIDO LIMON PROCENEX BOTELLA X 900 CC",
+      "ean": "7791130683678",
+      "cadena": "Carrefour",
+      "precio_anterior": 1600.0,
+      "precio_nuevo": 2800.0,
+      "variacion_pct": 75.0,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "LIMPIADOR LIQUIDO PINO PROCENEX BOT X 900 CC",
+      "ean": "7791130683685",
+      "cadena": "Carrefour",
+      "precio_anterior": 1600.0,
+      "precio_nuevo": 2800.0,
+      "variacion_pct": 75.0,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "LIMPIADOR LIQ BRISA FLORAL PROCENEX BOTELLA X900CC",
+      "ean": "7791130963343",
+      "cadena": "Carrefour",
+      "precio_anterior": 1600.0,
+      "precio_nuevo": 2800.0,
+      "variacion_pct": 75.0,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "JABON LIQ P ROPA TOQUE DE VIVERE ALA MATIC X 3 LT",
+      "ean": "7791290792173",
+      "cadena": "Carrefour",
+      "precio_anterior": 9249.0,
+      "precio_nuevo": 15200.0,
+      "variacion_pct": 64.3,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "Aceite MAMA COCINA roc. Vg. mant. har. AER-150-ml.",
+      "ean": "7792180131959",
+      "cadena": "Jumbo",
+      "precio_anterior": 650.0,
+      "precio_nuevo": 3000.0,
+      "variacion_pct": 361.5,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "PAPEL HIGIENICO H S EXTRA BLANCO ELEGANTE 24 X50M",
+      "ean": "7793344904396",
+      "cadena": "Carrefour",
+      "precio_anterior": 17200.0,
+      "precio_nuevo": 27100.0,
+      "variacion_pct": 57.6,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "HELADO DDL FRUTILLA CHOCO NOEL BALDE X 1 KG",
+      "ean": "7798304840806",
+      "cadena": "Carrefour",
+      "precio_anterior": 8879.0,
+      "precio_nuevo": 15200.0,
+      "variacion_pct": 71.2,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "HELADO DDL GRANIZADO CHOCO NOEL BALDE X 1 KG",
+      "ean": "7798304840813",
+      "cadena": "Carrefour",
+      "precio_anterior": 8879.0,
+      "precio_nuevo": 15200.0,
+      "variacion_pct": 71.2,
+      "fecha_dato": "2026-12-23"
+    },
+    {
+      "producto": "SILLA PLEGABLE MOR ACERO COL SURTIDO",
+      "ean": "7896020620020",
+      "cadena": "Carrefour",
+      "precio_anterior": 25900.0,
+      "precio_nuevo": 49900.0,
+      "variacion_pct": 92.7,
+      "fecha_dato": "2026-12-23"
+    }
+  ]
+}

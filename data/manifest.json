@@ -1,0 +1,13 @@
+{
+  "version": "2026-12-24T00:15:28Z",
+  "fecha_dato_zip": "2026-12-23",
+  "cadenas_faltantes_hoy": [
+    "Coto"
+  ],
+  "sucursales_caba_hoy": {
+    "Carrefour": 34,
+    "Dia": 429,
+    "Jumbo": 10,
+    "ChangoMas": 2
+  }
+}

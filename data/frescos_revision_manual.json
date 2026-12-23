@@ -1,0 +1,962 @@
+[
+  {
+    "ingrediente": "Manzana roja",
+    "cadena": "Coto",
+    "codigo": "2003511400008",
+    "nombre_exacto": "MANZANA RED COSECHA CRI. X KGM",
+    "precio_por_kilo": 3999.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Manzana roja",
+    "cadena": "Carrefour",
+    "codigo": "2300397000002",
+    "nombre_exacto": "MANZANA X KG",
+    "precio_por_kilo": 4999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Manzana roja",
+    "cadena": "Dia",
+    "codigo": "2490039000000",
+    "nombre_exacto": "MANZANA ROJA ELEGIDA",
+    "precio_por_kilo": 4940.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Manzana roja",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Manzana roja",
+    "cadena": "ChangoMas",
+    "codigo": "2740150000007",
+    "nombre_exacto": "MANZANA ROJA",
+    "precio_por_kilo": 3899.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Pan ciabatta o francés",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Pan ciabatta o francés",
+    "cadena": "Carrefour",
+    "codigo": "2301656000009",
+    "nombre_exacto": "PAN FRANCES X KG (ELAB.P.)",
+    "precio_por_kilo": 6990.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Pan ciabatta o francés",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Pan ciabatta o francés",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Pan ciabatta o francés",
+    "cadena": "ChangoMas",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Tomate redondo",
+    "cadena": "Coto",
+    "codigo": "2000684000004",
+    "nombre_exacto": "TOMATE REDONDO X KG",
+    "precio_por_kilo": 2999.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Tomate redondo",
+    "cadena": "Carrefour",
+    "codigo": "2300377000008",
+    "nombre_exacto": "TOMATE RED X KG",
+    "precio_por_kilo": 5299.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Tomate redondo",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Tomate redondo",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Tomate redondo",
+    "cadena": "ChangoMas",
+    "codigo": "2740640000005",
+    "nombre_exacto": "TOMATE REDONDO",
+    "precio_por_kilo": 5499.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Banana",
+    "cadena": "Coto",
+    "codigo": "2000446000006",
+    "nombre_exacto": "BANANA CAVENDISH X KG",
+    "precio_por_kilo": 1999.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Banana",
+    "cadena": "Carrefour",
+    "codigo": "2508844000005",
+    "nombre_exacto": "BANANA SELECCI N X KG",
+    "precio_por_kilo": 1999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Banana",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Banana",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Banana",
+    "cadena": "ChangoMas",
+    "codigo": "2740110000009",
+    "nombre_exacto": "BANANA",
+    "precio_por_kilo": 2999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Frutillas frescas",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Frutillas frescas",
+    "cadena": "Carrefour",
+    "codigo": "2320016000008",
+    "nombre_exacto": "FRUTILLAS A GRANEL X KG",
+    "precio_por_kilo": 6999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Frutillas frescas",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Frutillas frescas",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Frutillas frescas",
+    "cadena": "ChangoMas",
+    "codigo": "2743230000003",
+    "nombre_exacto": "FRUTILLA",
+    "precio_por_kilo": 8999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Palta Hass",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Palta Hass",
+    "cadena": "Carrefour",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Palta Hass",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Palta Hass",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Palta Hass",
+    "cadena": "ChangoMas",
+    "codigo": "2742250000000",
+    "nombre_exacto": "PALTA HASS",
+    "precio_por_kilo": 6999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Nueces peladas",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Nueces peladas",
+    "cadena": "Carrefour",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Nueces peladas",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Nueces peladas",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Nueces peladas",
+    "cadena": "ChangoMas",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Pera fresca",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Pera fresca",
+    "cadena": "Carrefour",
+    "codigo": "2303810000009",
+    "nombre_exacto": "PERA HUELLA NATURAL X KG",
+    "precio_por_kilo": 4999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Pera fresca",
+    "cadena": "Dia",
+    "codigo": "2490113000000",
+    "nombre_exacto": "PERA COMERCIAL",
+    "precio_por_kilo": 3840.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Pera fresca",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Pera fresca",
+    "cadena": "ChangoMas",
+    "codigo": "2744090000004",
+    "nombre_exacto": "PERA",
+    "precio_por_kilo": 3399.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Albahaca fresca",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Albahaca fresca",
+    "cadena": "Carrefour",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Albahaca fresca",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Albahaca fresca",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Albahaca fresca",
+    "cadena": "ChangoMas",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Espinaca fresca",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Espinaca fresca",
+    "cadena": "Carrefour",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Espinaca fresca",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Espinaca fresca",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Espinaca fresca",
+    "cadena": "ChangoMas",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Suprema de pollo",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Suprema de pollo",
+    "cadena": "Carrefour",
+    "codigo": "2507160000003",
+    "nombre_exacto": "SUPREMA EL MERCADO X KG.",
+    "precio_por_kilo": 22400.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Suprema de pollo",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Suprema de pollo",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Suprema de pollo",
+    "cadena": "ChangoMas",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Papa blanca",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Papa blanca",
+    "cadena": "Carrefour",
+    "codigo": "2304645000004",
+    "nombre_exacto": "PAPA FRACCIONADA X KG",
+    "precio_por_kilo": 4399.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Papa blanca",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Papa blanca",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Papa blanca",
+    "cadena": "ChangoMas",
+    "codigo": "2739790000003",
+    "nombre_exacto": "PAPA X KG",
+    "precio_por_kilo": 1799.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Batata",
+    "cadena": "Coto",
+    "codigo": "2072041000002",
+    "nombre_exacto": "BATATA  X KG",
+    "precio_por_kilo": 3499.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Batata",
+    "cadena": "Carrefour",
+    "codigo": "2302037000007",
+    "nombre_exacto": "BATATA X KG.",
+    "precio_por_kilo": 3499.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Batata",
+    "cadena": "Dia",
+    "codigo": "2490062000000",
+    "nombre_exacto": "BATATA GRANEL",
+    "precio_por_kilo": 2990.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Batata",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Batata",
+    "cadena": "ChangoMas",
+    "codigo": "2740910000001",
+    "nombre_exacto": "BATATA",
+    "precio_por_kilo": 3299.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Limón",
+    "cadena": "Coto",
+    "codigo": "2061007000002",
+    "nombre_exacto": "LIMON X KG",
+    "precio_por_kilo": 2999.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Limón",
+    "cadena": "Carrefour",
+    "codigo": "2320003000004",
+    "nombre_exacto": "LIMON X KG.",
+    "precio_por_kilo": 2299.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Limón",
+    "cadena": "Dia",
+    "codigo": "2490114000000",
+    "nombre_exacto": "LIMON GRANEL",
+    "precio_por_kilo": 3620.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Limón",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Limón",
+    "cadena": "ChangoMas",
+    "codigo": "2010130000007",
+    "nombre_exacto": "EMPAQUETADO LIMON",
+    "precio_por_kilo": 3079.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Bife de nalga para milanesa",
+    "cadena": "Coto",
+    "codigo": "2004139600009",
+    "nombre_exacto": "NALGA NOVILLITO  X KG",
+    "precio_por_kilo": 19499.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Bife de nalga para milanesa",
+    "cadena": "Carrefour",
+    "codigo": "2509788000007",
+    "nombre_exacto": "NALGA CTO X KG",
+    "precio_por_kilo": 21000.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Bife de nalga para milanesa",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Bife de nalga para milanesa",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Bife de nalga para milanesa",
+    "cadena": "ChangoMas",
+    "codigo": "2010200000005",
+    "nombre_exacto": "NALGA FET AL VACIO",
+    "precio_por_kilo": 21399.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Calabaza cabutia o anco",
+    "cadena": "Coto",
+    "codigo": "2072040000003",
+    "nombre_exacto": "ZAPALLO ANCO X KG",
+    "precio_por_kilo": 1999.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Calabaza cabutia o anco",
+    "cadena": "Carrefour",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Calabaza cabutia o anco",
+    "cadena": "Dia",
+    "codigo": "2490120000000",
+    "nombre_exacto": "ANCO COMERCIAL",
+    "precio_por_kilo": 2190.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Calabaza cabutia o anco",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Calabaza cabutia o anco",
+    "cadena": "ChangoMas",
+    "codigo": "2709570000004",
+    "nombre_exacto": "TROZ ANCO",
+    "precio_por_kilo": 1999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Zucchini y zapallito verde",
+    "cadena": "Coto",
+    "codigo": "2000691000004",
+    "nombre_exacto": "ZAPALLITO REDONDO X KG",
+    "precio_por_kilo": 999.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Zucchini y zapallito verde",
+    "cadena": "Carrefour",
+    "codigo": "2320051000001",
+    "nombre_exacto": "ZAPALLITO REDONDO X KG.",
+    "precio_por_kilo": 1799.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Zucchini y zapallito verde",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Zucchini y zapallito verde",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Zucchini y zapallito verde",
+    "cadena": "ChangoMas",
+    "codigo": "2747550000002",
+    "nombre_exacto": "ZAPALLITO REDONDO",
+    "precio_por_kilo": 1499.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Cebolla blanca",
+    "cadena": "Coto",
+    "codigo": "2063135000008",
+    "nombre_exacto": "CEBOLLA COMERCIAL X KG",
+    "precio_por_kilo": 899.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Cebolla blanca",
+    "cadena": "Carrefour",
+    "codigo": "2320056000006",
+    "nombre_exacto": "CEBOLLA X KG",
+    "precio_por_kilo": 2499.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Cebolla blanca",
+    "cadena": "Dia",
+    "codigo": "2490063000000",
+    "nombre_exacto": "CEBOLLA COMERCIAL",
+    "precio_por_kilo": 2190.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Cebolla blanca",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Cebolla blanca",
+    "cadena": "ChangoMas",
+    "codigo": "2740930000005",
+    "nombre_exacto": "CEBOLLA",
+    "precio_por_kilo": 1599.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Carne picada especial magra",
+    "cadena": "Coto",
+    "codigo": "2069607000002",
+    "nombre_exacto": "PICADA ESPECIAL NOVILLITO  X KG",
+    "precio_por_kilo": 11299.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Carne picada especial magra",
+    "cadena": "Carrefour",
+    "codigo": "2506117000004",
+    "nombre_exacto": "PICADA ESPECIAL NOVILLITO X KG",
+    "precio_por_kilo": 13900.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Carne picada especial magra",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Carne picada especial magra",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Carne picada especial magra",
+    "cadena": "ChangoMas",
+    "codigo": "2010290000008",
+    "nombre_exacto": "PICADA ESPECIAL ATM",
+    "precio_por_kilo": 15799.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Brócoli fresco",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Brócoli fresco",
+    "cadena": "Carrefour",
+    "codigo": "2320076000000",
+    "nombre_exacto": "BROCOLI x kg.",
+    "precio_por_kilo": 6290.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Brócoli fresco",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Brócoli fresco",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Brócoli fresco",
+    "cadena": "ChangoMas",
+    "codigo": "2740600000007",
+    "nombre_exacto": "BROCOLI",
+    "precio_por_kilo": 5999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Bife de cuadril magro",
+    "cadena": "Coto",
+    "codigo": "2004231700003",
+    "nombre_exacto": "CUADRIL NOVILLITO  X KG",
+    "precio_por_kilo": 18499.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Bife de cuadril magro",
+    "cadena": "Carrefour",
+    "codigo": "2506285000004",
+    "nombre_exacto": "CUADRIL NOVILLITO (C3)",
+    "precio_por_kilo": 21700.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Bife de cuadril magro",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Bife de cuadril magro",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Bife de cuadril magro",
+    "cadena": "ChangoMas",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Filet de merluza fresca",
+    "cadena": "Coto",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Filet de merluza fresca",
+    "cadena": "Carrefour",
+    "codigo": "2506525000009",
+    "nombre_exacto": "FILET DE MERLUZA SIN ESPINAS X KG",
+    "precio_por_kilo": 14999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Filet de merluza fresca",
+    "cadena": "Dia",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Filet de merluza fresca",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Filet de merluza fresca",
+    "cadena": "ChangoMas",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Morrón rojo",
+    "cadena": "Coto",
+    "codigo": "2003507000007",
+    "nombre_exacto": "PIMIENTO ROJO  COSECHA CRI. X KGM",
+    "precio_por_kilo": 8499.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Morrón rojo",
+    "cadena": "Carrefour",
+    "codigo": "2320045000000",
+    "nombre_exacto": "PIMIENTO ROJO X KG",
+    "precio_por_kilo": 6999.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Morrón rojo",
+    "cadena": "Dia",
+    "codigo": "2490123000000",
+    "nombre_exacto": "MORRON ROJO GRANEL",
+    "precio_por_kilo": 9890.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Morrón rojo",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Morrón rojo",
+    "cadena": "ChangoMas",
+    "codigo": "2010270000004",
+    "nombre_exacto": "EMPAQUETADO PIMIENTO ROJO",
+    "precio_por_kilo": 9899.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Zanahoria",
+    "cadena": "Coto",
+    "codigo": "2000686000002",
+    "nombre_exacto": "ZANAHORIA X KG",
+    "precio_por_kilo": 1499.0,
+    "fecha_dato": "2026-12-19"
+  },
+  {
+    "ingrediente": "Zanahoria",
+    "cadena": "Carrefour",
+    "codigo": "2304291000007",
+    "nombre_exacto": "ZANAHORIA HUELLA NATURAL X KG",
+    "precio_por_kilo": 2590.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Zanahoria",
+    "cadena": "Dia",
+    "codigo": "2490122000000",
+    "nombre_exacto": "ZANAHORIA ELEGIDA",
+    "precio_por_kilo": 2990.0,
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Zanahoria",
+    "cadena": "Jumbo",
+    "codigo": "sin dato",
+    "nombre_exacto": "sin dato",
+    "precio_por_kilo": "sin dato",
+    "fecha_dato": "2026-12-23"
+  },
+  {
+    "ingrediente": "Zanahoria",
+    "cadena": "ChangoMas",
+    "codigo": "2745620000006",
+    "nombre_exacto": "ZANAHORIA",
+    "precio_por_kilo": 1499.0,
+    "fecha_dato": "2026-12-23"
+  }
+]
