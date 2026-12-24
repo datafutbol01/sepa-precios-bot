@@ -177,9 +177,24 @@ def extract_date_from_resource(res: dict) -> str:
 
 
 def fetch_latest_retail_zip(target_name: str = "") -> dict:
-    req = urllib.request.Request(CKAN_API, headers={"User-Agent": "SEPA-Daily-Bot/2.0"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+    headers = {
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "application/json, text/plain, */*",
+    }
+    payload = None
+    last_exc = None
+    for attempt in range(1, 4):
+        try:
+            req = urllib.request.Request(CKAN_API, headers=headers)
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            break
+        except Exception as exc:
+            last_exc = exc
+            print(f"Intento {attempt}/3 fallido en CKAN API: {exc}")
+            time.sleep(3 * attempt)
+    if payload is None:
+        raise RuntimeError(f"CKAN API no respondio tras 3 intentos: {last_exc}")
 
     resources = payload.get("result", {}).get("resources", [])
     zips = []

@@ -58,4 +58,5 @@ jobs:
           echo "  - Fecha del dato: ${{ steps.bot.outputs.data_date || 'desconocida' }}"
           echo "  - Eventos de cadena: ${{ steps.bot.outputs.chain_events || 'ninguno' }}"
           echo "  - Precios absurdos descartados: ${{ steps.bot.outputs.absurd_count || '0' }}"
+          echo "  - Error tecnico: ${{ steps.bot.outputs.error || 'ninguno' }}"
           exit 1
