@@ -1,13 +1,8 @@
 {
-  "version": "2026-12-24T00:15:28Z",
+  "version": "2026-12-24T02:05:47Z",
   "fecha_dato_zip": "2026-12-23",
   "cadenas_faltantes_hoy": [
     "Coto"
   ],
-  "sucursales_caba_hoy": {
-    "Carrefour": 34,
-    "Dia": 429,
-    "Jumbo": 10,
-    "ChangoMas": 2
-  }
+  "zonas_count": 25
 }

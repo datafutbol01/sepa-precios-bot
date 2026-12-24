@@ -4,28 +4,39 @@
   "chains": {
     "Coto": {
       "status": "missing",
-      "last_seen": "2026-12-19",
-      "sucursales_caba": 0
+      "last_seen": "2026-12-19"
     },
     "Carrefour": {
       "status": "present",
-      "last_seen": "2026-12-23",
-      "sucursales_caba": 34
+      "last_seen": "2026-12-23"
     },
     "Dia": {
       "status": "present",
-      "last_seen": "2026-12-23",
-      "sucursales_caba": 429
+      "last_seen": "2026-12-23"
     },
     "Jumbo": {
       "status": "present",
-      "last_seen": "2026-12-23",
-      "sucursales_caba": 10
+      "last_seen": "2026-12-23"
+    },
+    "Disco": {
+      "status": "present",
+      "last_seen": "2026-12-23"
+    },
+    "Vea": {
+      "status": "present",
+      "last_seen": "2026-12-23"
     },
     "ChangoMas": {
       "status": "present",
-      "last_seen": "2026-12-23",
-      "sucursales_caba": 2
+      "last_seen": "2026-12-23"
+    },
+    "La Anonima": {
+      "status": "present",
+      "last_seen": "2026-12-23"
+    },
+    "Coop. Obrera": {
+      "status": "present",
+      "last_seen": "2026-12-23"
     }
   }
 }

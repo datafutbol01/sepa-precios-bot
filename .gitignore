@@ -2,3 +2,6 @@ data/_tmp_sepa.zip
 __pycache__/
 *.pyc
 .DS_Store
+
+data/windows_task.log
+data/_gh_out.txt

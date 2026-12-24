@@ -17,69 +17,134 @@ if hasattr(sys.stdout, "reconfigure"):
 
 CKAN_API = "https://datos.produccion.gob.ar/api/3/action/package_show?id=sepa-precios"
 
-# Reglas por cadena en CABA (sin mezclar locales Express con Hipermercados/Supermercados)
-CHAIN_CONFIG = {
-    "Coto": {
-        "pattern": "comercio-sepa-12",
-        "formato": "Supermercado / Hipermercado Coto",
-        "allow_banderas": {"1"},
-        "exclude_banderas": set(),
-    },
-    "Carrefour": {
-        "pattern": "comercio-sepa-10",
-        "formato": "Carrefour Hiper / Market (sin Express ni Maxi)",
-        "allow_banderas": {"1", "2"},
-        "exclude_banderas": {"3", "4"},  # 3 = Express, 4 = Maxi (mayorista)
-    },
-    "Dia": {
-        "pattern": "comercio-sepa-15",
-        "formato": "Supermercados DIA",
-        "allow_banderas": {"1"},
-        "exclude_banderas": set(),
-    },
-    "Jumbo": {
-        "pattern": "comercio-sepa-9",
-        "formato": "Jumbo (excluye Disco y Vea de Cencosud)",
-        "allow_banderas": {"3"},  # 3 = Jumbo, 2 = Disco, 1 = Vea
-        "exclude_banderas": {"1", "2"},
-    },
-    "ChangoMas": {
-        "pattern": "comercio-sepa-11",
-        "formato": "SuperChangoMás / HiperChangoMás",
-        "allow_banderas": {"4", "5"},
-        "exclude_banderas": set(),
-    },
+# 9 cadenas nacionales/multi-provincia (sin Comodin, Mariano Max, California ni Toledo)
+ALL_CHAINS = [
+    "Coto",
+    "Carrefour",
+    "Dia",
+    "Jumbo",
+    "Disco",
+    "Vea",
+    "ChangoMas",
+    "La Anonima",
+    "Coop. Obrera",
+]
+
+CHAIN_DISPLAY = {
+    "Coto": "Coto",
+    "Carrefour": "Carrefour",
+    "Dia": "DIA %",
+    "Jumbo": "Jumbo",
+    "Disco": "Disco",
+    "Vea": "Vea",
+    "ChangoMas": "ChangoMás",
+    "La Anonima": "La Anónima",
+    "Coop. Obrera": "Coop. Obrera",
 }
 
-# Los 24 ingredientes frescos (para tabla de revision manual)
+# Solo envasados para Vea, Disco, Jumbo y Coop. Obrera
+PACKAGED_ONLY_CHAINS = {"Jumbo", "Disco", "Vea", "Coop. Obrera"}
+
+# Mapeo de sub-zips -> funcion(id_bandera) -> nombre_cadena (o None si se excluye)
+SUBZIP_CHAIN_RESOLVERS = [
+    ("comercio-sepa-12", ["Coto"], lambda b: "Coto" if b == "1" else None),
+    ("comercio-sepa-10", ["Carrefour"], lambda b: "Carrefour" if b in ("1", "2") else None),  # Hiper + Market (sin Express 3 ni Maxi 4)
+    ("comercio-sepa-15", ["Dia"], lambda b: "Dia" if b == "1" else None),
+    ("comercio-sepa-9",  ["Jumbo", "Disco", "Vea"], lambda b: {"3": "Jumbo", "2": "Disco", "1": "Vea"}.get(b)),
+    ("comercio-sepa-11", ["ChangoMas"], lambda b: "ChangoMas" if b in ("3", "4", "5") else None),
+    ("comercio-sepa-2_", ["La Anonima"], lambda b: "La Anonima" if b in ("1", "2", "3") else None),
+    ("comercio-sepa-13", ["Coop. Obrera"], lambda b: "Coop. Obrera" if b else None),
+]
+
+ZONES_META = [
+    ("caba", "CABA"),
+    ("gba", "GBA (Gran Buenos Aires)"),
+    ("interior-pba", "Interior de Buenos Aires"),
+    ("cordoba", "Córdoba"),
+    ("santa-fe", "Santa Fe"),
+    ("mendoza", "Mendoza"),
+    ("tucuman", "Tucumán"),
+    ("salta", "Salta"),
+    ("entre-rios", "Entre Ríos"),
+    ("neuquen", "Neuquén"),
+    ("rio-negro", "Río Negro"),
+    ("chubut", "Chubut"),
+    ("santa-cruz", "Santa Cruz"),
+    ("tierra-del-fuego", "Tierra del Fuego"),
+    ("la-pampa", "La Pampa"),
+    ("san-juan", "San Juan"),
+    ("san-luis", "San Luis"),
+    ("corrientes", "Corrientes"),
+    ("chaco", "Chaco"),
+    ("misiones", "Misiones"),
+    ("jujuy", "Jujuy"),
+    ("santiago-del-estero", "Santiago del Estero"),
+    ("catamarca", "Catamarca"),
+    ("la-rioja", "La Rioja"),
+    ("formosa", "Formosa"),
+]
+
+PROV_CODE_TO_ZONE = {
+    "AR-C": "caba",
+    "AR-A": "salta",
+    "AR-D": "san-luis",
+    "AR-E": "entre-rios",
+    "AR-F": "la-rioja",
+    "AR-G": "santiago-del-estero",
+    "AR-H": "chaco",
+    "AR-J": "san-juan",
+    "AR-K": "catamarca",
+    "AR-L": "la-pampa",
+    "AR-M": "mendoza",
+    "AR-N": "misiones",
+    "AR-P": "formosa",
+    "AR-Q": "neuquen",
+    "AR-R": "rio-negro",
+    "AR-S": "santa-fe",
+    "AR-T": "tucuman",
+    "AR-U": "chubut",
+    "AR-V": "tierra-del-fuego",
+    "AR-W": "corrientes",
+    "AR-X": "cordoba",
+    "AR-Y": "jujuy",
+    "AR-Z": "santa-cruz",
+}
+
+GBA_KEYWORDS = (
+    "avellaneda", "lanus", "lomas de zamora", "quilmes", "berazategui", "florencio varela",
+    "almirante brown", "esteban echeverria", "ezeiza", "la matanza", "moron", "ituzaingo",
+    "hurlingham", "tres de febrero", "san martin", "vicente lopez", "san isidro",
+    "san fernando", "tigre", "malvinas argentinas", "jose c. paz", "jose c paz",
+    "san miguel", "moreno", "merlo", "pilar", "escobar", "berisso", "ensenada", "la plata",
+    "presidente peron", "san vicente", "marcos paz", "general rodriguez", "lujan",
+    "martinez", "olivos", "munro", "florida", "boulogne", "beccar", "acassuso",
+    "don torcuato", "pacheco", "benavidez", "nordelta", "caseros", "ciudadela",
+    "santos lugares", "villa ballester", "ramos mejia", "haedo", "castelar",
+    "el palomar", "san justo", "tapiales", "aldo bonzi", "gonzalez catan",
+    "gregorio de laferrere", "rafael castillo", "isidro casanova", "ciudad evita",
+    "temperley", "banfield", "adrogue", "burzaco", "claypole", "longchamps", "glew",
+    "monte grande", "canning", "luis guillon", "bernal", "ezpeleta", "solano",
+    "wilde", "sarandi", "dock sud", "gerli", "valentin alsina", "remedios de escalada",
+    "monte chingolo", "ranelagh", "hudson", "del viso", "tortuguitas", "garin",
+    "ingeniero maschwitz", "grand bourg", "bella vista", "muniz", "paso del rey",
+    "libertad", "padua", "parque leloir", "el jaguel", "tristan suarez", "turdera",
+    "llavallol", "carapachay", "villa adelina", "villa lynch", "jose leon suarez",
+    "loma hermosa", "el talar", "troncos del talar", "general pacheco", "virreyes",
+    "san fernando", "manuel alberti", "villa rosa", "matheu", "maquinista savio",
+    "paso del rey", "francisco alvarez", "mariano acosta", "pontevedra", "gonnet",
+    "city bell", "villa elisa", "ringuelet", "tolosa", "los hornos"
+)
+
 FRESH_INGREDIENTS = {
-    "Manzana roja",
-    "Tomate redondo",
-    "Banana",
-    "Frutillas frescas",
-    "Palta Hass",
-    "Nueces peladas",
-    "Pera fresca",
-    "Albahaca fresca",
-    "Espinaca fresca",
-    "Papa blanca",
-    "Batata",
-    "Limón",
-    "Calabaza cabutia o anco",
-    "Zucchini y zapallito verde",
-    "Cebolla blanca",
-    "Brócoli fresco",
-    "Morrón rojo",
-    "Zanahoria",
-    "Suprema de pollo",
-    "Bife de nalga para milanesa",
-    "Carne picada especial magra",
-    "Bife de cuadril magro",
-    "Filet de merluza fresca",
+    "Manzana roja", "Tomate redondo", "Banana", "Frutillas frescas", "Palta Hass",
+    "Nueces peladas", "Pera fresca", "Albahaca fresca", "Espinaca fresca",
+    "Papa blanca", "Batata", "Limón", "Calabaza cabutia o anco",
+    "Zucchini y zapallito verde", "Cebolla blanca", "Brócoli fresco", "Morrón rojo",
+    "Zanahoria", "Suprema de pollo", "Bife de nalga para milanesa",
+    "Carne picada especial magra", "Bife de cuadril magro", "Filet de merluza fresca",
     "Pan ciabatta o francés",
 }
 
-# Codigos fijos aprobados manualmente para frescos por (cadena, ingrediente). Todo lo demas -> "sin dato".
 FIXED_FRESH_CODES = {
     # Carrefour
     ("Carrefour", "Manzana roja"): "2300397000002",
@@ -144,20 +209,29 @@ FIXED_FRESH_CODES = {
     ("Coto", "Calabaza cabutia o anco"): "2072040000003",
     ("Coto", "Bife de nalga para milanesa"): "2004139600009",
     ("Coto", "Bife de cuadril magro"): "2004231700003",
+    # La Anonima (9 aprobados)
+    ("La Anonima", "Manzana roja"): "2070021000004",
+    ("La Anonima", "Papa blanca"): "2037212000007",
+    ("La Anonima", "Batata"): "2037061000005",
+    ("La Anonima", "Calabaza cabutia o anco"): "2070926000000",
+    ("La Anonima", "Cebolla blanca"): "2037104000009",
+    ("La Anonima", "Brócoli fresco"): "2037079000004",
+    ("La Anonima", "Zanahoria"): "2070928000008",
+    ("La Anonima", "Bife de nalga para milanesa"): "2078058000004",
+    ("La Anonima", "Pan ciabatta o francés"): "2060040000000",
 }
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 TARGETS_PATH = os.path.join(BASE_DIR, "config", "targets.json")
 DATA_DIR = os.path.join(BASE_DIR, "data")
+ZONAS_DIR = os.path.join(DATA_DIR, "zonas")
 MENUDATA_PATH = os.path.join(DATA_DIR, "precios_menudata.json")
 DATAPRECIOS_PATH = os.path.join(DATA_DIR, "precios_dataprecios.json")
 DP_INDEX_PATH = os.path.join(DATA_DIR, "dp_index.json")
 DP_SHARDS_DIR = os.path.join(DATA_DIR, "dp_shards")
 MANIFEST_PATH = os.path.join(DATA_DIR, "manifest.json")
 STATE_PATH = os.path.join(DATA_DIR, "chain_status.json")
-FRESCOS_PATH = os.path.join(DATA_DIR, "frescos_revision_manual.json")
 REVISION_PATH = os.path.join(DATA_DIR, "precios_revision.json")
-REPORT_PATH = os.path.join(DATA_DIR, "last_run_report.json")
 
 
 def set_github_output(name: str, value: str) -> None:
@@ -165,6 +239,21 @@ def set_github_output(name: str, value: str) -> None:
     if gh_out:
         with open(gh_out, "a", encoding="utf-8") as f:
             f.write(f"{name}={value}\n")
+
+
+def norm_str(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", (s or "").lower()) if not unicodedata.combining(c))
+
+
+def classify_zone(prov: str, loc: str, dir_txt: str = "", nombre_suc: str = "") -> str:
+    p = (prov or "").strip().upper()
+    if p == "AR-B":
+        text = f"{norm_str(loc)} {norm_str(dir_txt)} {norm_str(nombre_suc)}"
+        for kw in GBA_KEYWORDS:
+            if kw in text:
+                return "gba"
+        return "interior-pba"
+    return PROV_CODE_TO_ZONE.get(p, "")
 
 
 def extract_date_from_resource(res: dict) -> str:
@@ -178,7 +267,7 @@ def extract_date_from_resource(res: dict) -> str:
 
 def fetch_latest_retail_zip(target_name: str = "") -> dict:
     headers = {
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
         "Accept": "application/json, text/plain, */*",
     }
     payload = None
@@ -206,18 +295,14 @@ def fetch_latest_retail_zip(target_name: str = "") -> dict:
             continue
         if "mayorista" in name or "mayorista" in url.lower():
             continue
-        if target_name:
-            norm_name = "".join(c for c in unicodedata.normalize("NFKD", name) if not unicodedata.combining(c))
-            norm_target = "".join(c for c in unicodedata.normalize("NFKD", target_name.lower()) if not unicodedata.combining(c))
-            if norm_target not in norm_name:
-                continue
+        if target_name and norm_str(target_name) not in norm_str(name):
+            continue
         date_str = extract_date_from_resource(r)
         sort_key = (date_str, r.get("last_modified") or r.get("created") or "")
         zips.append((sort_key, date_str, r))
 
     if not zips:
         raise RuntimeError("No se encontraron recursos ZIP minoristas en el dataset SEPA.")
-
     zips.sort(key=lambda x: x[0], reverse=True)
     _, best_date, best_res = zips[0]
     return {
@@ -225,18 +310,6 @@ def fetch_latest_retail_zip(target_name: str = "") -> dict:
         "url": best_res["url"],
         "date": best_date or (best_res.get("last_modified") or "")[:10],
     }
-
-
-def is_caba_branch(prov: str, loc: str) -> bool:
-    p = (prov or "").strip().lower()
-    l = (loc or "").strip().lower()
-    if p in ("ar-c", "caba"):
-        return True
-    if "autónoma de buenos aires" in p or "autonoma de buenos aires" in p or "capital federal" in p:
-        return True
-    if "autónoma de buenos aires" in l or "autonoma de buenos aires" in l or "capital federal" in l:
-        return True
-    return False
 
 
 def statistical_mode(values: list[float]) -> float:
@@ -283,6 +356,7 @@ def days_between(date_a: str, date_b: str) -> int:
 def main() -> int:
     t_start = time.time()
     os.makedirs(DATA_DIR, exist_ok=True)
+    os.makedirs(ZONAS_DIR, exist_ok=True)
 
     target_name = ""
     if "--resource-name" in sys.argv:
@@ -290,13 +364,18 @@ def main() -> int:
         if idx + 1 < len(sys.argv):
             target_name = sys.argv[idx + 1]
 
-    simulate_missing = ""
-    if "--simulate-missing-chain" in sys.argv:
-        idx = sys.argv.index("--simulate-missing-chain")
+    local_zip_path = ""
+    if "--zip-path" in sys.argv:
+        idx = sys.argv.index("--zip-path")
         if idx + 1 < len(sys.argv):
-            simulate_missing = sys.argv[idx + 1]
+            local_zip_path = sys.argv[idx + 1]
 
-    simulate_failed_dl = "--simulate-failed-download" in sys.argv
+    override_date = ""
+    if "--date" in sys.argv:
+        idx = sys.argv.index("--date")
+        if idx + 1 < len(sys.argv):
+            override_date = sys.argv[idx + 1]
+
     fail_on_alert = "--fail-on-alert" in sys.argv
 
     with open(TARGETS_PATH, "r", encoding="utf-8") as f:
@@ -304,526 +383,459 @@ def main() -> int:
 
     target_eans = set(str(e) for e in targets.get("datapreciosEans", []))
     menu_ingredients = targets.get("menuDataIngredients", [])
+    menu_eans = set()
+    for item in menu_ingredients:
+        for e in item.get("eans", []):
+            menu_eans.add(str(e))
+    all_watch_eans = target_eans | menu_eans
 
-    print("=== BOT DIARIO SEPA (ZONA CABA · MODA · CONTROL POR CADENA) ===")
-    try:
-        if simulate_failed_dl:
-            raise RuntimeError("Simulacion de descarga fallida / timeout de red")
-        res_info = fetch_latest_retail_zip(target_name)
-    except Exception as exc:
-        print(f"ERROR en descarga/consulta CKAN: {exc}. Se conservan archivos previos intactos.")
-        set_github_output("error", str(exc))
-        return 1
-
-    print(f"Archivo SEPA: {res_info['name']} | fecha_dato={res_info['date']}")
+    print("=== BOT DIARIO SEPA (25 ZONAS · 9 CADENAS · STREAMING BAJA MEMORIA) ===")
 
     tmp_zip = os.path.join(DATA_DIR, "_tmp_sepa.zip")
-    try:
-        req = urllib.request.Request(res_info["url"], headers={"User-Agent": "SEPA-Daily-Bot/2.0"})
-        with urllib.request.urlopen(req, timeout=180) as resp, open(tmp_zip, "wb") as out_f:
-            while True:
-                chunk = resp.read(1024 * 256)
-                if not chunk:
-                    break
-                out_f.write(chunk)
-    except Exception as exc:
-        print(f"ERROR descargando ZIP: {exc}. Se conservan archivos previos intactos.")
-        set_github_output("error", str(exc))
-        return 1
+    remove_tmp_after = False
+    if local_zip_path:
+        if not os.path.exists(local_zip_path):
+            print(f"ERROR: No existe --zip-path {local_zip_path}")
+            return 1
+        tmp_zip = local_zip_path
+        current_date = override_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        res_info = {"name": os.path.basename(local_zip_path), "date": current_date}
+        zip_mb = round(os.path.getsize(tmp_zip) / (1024 * 1024), 2)
+    else:
+        try:
+            res_info = fetch_latest_retail_zip(target_name)
+        except Exception as exc:
+            print(f"ERROR en descarga/consulta CKAN: {exc}. Se conservan archivos previos intactos.")
+            set_github_output("error", str(exc))
+            return 1
 
-    zip_bytes = os.path.getsize(tmp_zip)
-    zip_mb = round(zip_bytes / (1024 * 1024), 2)
-    if zip_bytes < 100_000:
-        print("ERROR: ZIP vacio (<100 KB). Se conservan archivos previos intactos.")
-        os.remove(tmp_zip)
-        return 1
+        current_date = res_info["date"]
+        print(f"Archivo SEPA: {res_info['name']} | fecha_dato={current_date}")
+        try:
+            req = urllib.request.Request(
+                res_info["url"],
+                headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+            )
+            with urllib.request.urlopen(req, timeout=240) as resp, open(tmp_zip, "wb") as out_f:
+                while True:
+                    chunk = resp.read(1024 * 256)
+                    if not chunk:
+                        break
+                    out_f.write(chunk)
+            remove_tmp_after = True
+        except Exception as exc:
+            print(f"ERROR descargando ZIP: {exc}. Se conservan archivos previos intactos.")
+            set_github_output("error", str(exc))
+            return 1
 
-    # Recopilar precios en CABA por cadena y por EAN (y frescos)
-    chain_caba_branches = {}
-    chain_present = {}
-    chain_ean_prices = {}    # chain -> ean -> {desc, size, prices: []}
-    chain_fresh_prices = {}  # chain -> ing_name -> {code, desc, prices_kg: []}
+        zip_bytes = os.path.getsize(tmp_zip)
+        zip_mb = round(zip_bytes / (1024 * 1024), 2)
+        if zip_bytes < 100_000:
+            print("ERROR: ZIP vacio (<100 KB). Se conservan archivos previos intactos.")
+            os.remove(tmp_zip)
+            return 1
+
+    # Estructuras en memoria (solo precios de las 25 zonas para 57 ingredientes + CABA DataPrecios)
+    chain_present = {c: False for c in ALL_CHAINS}
+    zone_chain_branches = defaultdict(Counter)  # zone -> chain -> int
+    # zone -> chain -> ean -> {desc, size, prices: []}
+    zone_ean_prices = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: {"desc": "", "size": "", "prices": []})))
+    # zone -> chain -> ing_name -> {code, desc, prices: []}
+    zone_fresh_prices = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: {"code": "", "desc": "", "prices": []})))
+
+    # Pre-indexar codigos fijos de frescos por cadena -> {code: ing_name}
+    fixed_by_chain = defaultdict(dict)
+    for (ch, ing_name), code in FIXED_FRESH_CODES.items():
+        fixed_by_chain[ch][code] = ing_name
 
     try:
         with zipfile.ZipFile(tmp_zip, "r") as main_z:
             names_in_zip = main_z.namelist()
-            for chain_key, cfg in CHAIN_CONFIG.items():
-                if simulate_missing and chain_key.lower() == simulate_missing.lower():
-                    print(f"  {chain_key}: SIMULADO AUSENTE (--simulate-missing-chain)")
-                    chain_present[chain_key] = False
-                    continue
-
-                sub_zip_name = next((n for n in names_in_zip if cfg["pattern"] in n), None)
+            for pat, sub_chains, resolver in SUBZIP_CHAIN_RESOLVERS:
+                sub_zip_name = next((n for n in names_in_zip if pat in n and n.lower().endswith(".zip")), None)
                 if not sub_zip_name:
-                    print(f"  {chain_key}: NO VINO en el ZIP ({cfg['pattern']})")
-                    chain_present[chain_key] = False
+                    for ch in sub_chains:
+                        print(f"  {ch}: NO VINO en el ZIP ({pat})")
                     continue
 
-                chain_present[chain_key] = True
-                sub_bytes = main_z.read(sub_zip_name)
-                ean_buckets = defaultdict(lambda: {"desc": "", "size": "", "prices": []})
-                fresh_buckets = defaultdict(lambda: {"code": "", "desc": "", "prices": []})
-                fixed_for_chain = {
-                    code: ing_name
-                    for (ch, ing_name), code in FIXED_FRESH_CODES.items()
-                    if ch == chain_key
-                }
+                for ch in sub_chains:
+                    chain_present[ch] = True
 
-                with zipfile.ZipFile(io.BytesIO(sub_bytes), "r") as sub_z:
-                    valid_caba_sucs = set()
-                    if "sucursales.csv" in sub_z.namelist():
-                        with sub_z.open("sucursales.csv") as bf:
-                            b_reader = csv.reader(
-                                bf.read().decode("utf-8-sig", errors="replace").splitlines(),
+                with main_z.open(sub_zip_name) as sf:
+                    with zipfile.ZipFile(io.BytesIO(sf.read()), "r") as sub_z:
+                        sub_names = sub_z.namelist()
+                        suc_name = next((n for n in sub_names if n.lower().endswith("sucursales.csv")), None)
+                        prod_name = next((n for n in sub_names if n.lower().endswith("productos.csv")), None)
+                        if not suc_name or not prod_name:
+                            continue
+
+                        suc_map = {}  # id_sucursal -> (chain, zone)
+                        with sub_z.open(suc_name) as bf:
+                            b_reader = csv.DictReader(
+                                io.TextIOWrapper(bf, encoding="utf-8-sig", errors="replace"),
                                 delimiter="|",
                             )
-                            b_header = next(b_reader, None)
-                            if b_header:
-                                id_i = b_header.index("id_sucursal") if "id_sucursal" in b_header else 2
-                                band_i = b_header.index("id_bandera") if "id_bandera" in b_header else 1
-                                loc_i = b_header.index("sucursales_localidad") if "sucursales_localidad" in b_header else 12
-                                prov_i = b_header.index("sucursales_provincia") if "sucursales_provincia" in b_header else 13
-                                for row in b_reader:
-                                    if len(row) <= max(id_i, prov_i):
-                                        continue
-                                    band_id = row[band_i].strip() if len(row) > band_i else ""
-                                    if cfg["allow_banderas"] and band_id not in cfg["allow_banderas"]:
-                                        continue
-                                    if band_id in cfg["exclude_banderas"]:
-                                        continue
-                                    prov = row[prov_i].strip()
-                                    loc = row[loc_i].strip() if len(row) > loc_i else ""
-                                    if is_caba_branch(prov, loc):
-                                        valid_caba_sucs.add(row[id_i].strip())
+                            for row in b_reader:
+                                band_id = (row.get("id_bandera") or "").strip()
+                                ch = resolver(band_id)
+                                if not ch:
+                                    continue
+                                z_slug = classify_zone(
+                                    row.get("sucursales_provincia", ""),
+                                    row.get("sucursales_localidad", ""),
+                                    row.get("sucursales_direccion", ""),
+                                    row.get("sucursales_nombre", ""),
+                                )
+                                if not z_slug:
+                                    continue
+                                suc_id = (row.get("id_sucursal") or "").strip()
+                                if suc_id:
+                                    suc_map[suc_id] = (ch, z_slug)
+                                    zone_chain_branches[z_slug][ch] += 1
 
-                    chain_caba_branches[chain_key] = len(valid_caba_sucs)
+                        if not suc_map:
+                            continue
 
-                    if valid_caba_sucs and "productos.csv" in sub_z.namelist():
-                        with sub_z.open("productos.csv") as pf:
-                            p_reader = csv.reader(
-                                pf.read().decode("utf-8-sig", errors="replace").splitlines(),
+                        with sub_z.open(prod_name) as pf:
+                            p_reader = csv.DictReader(
+                                io.TextIOWrapper(pf, encoding="utf-8-sig", errors="replace"),
                                 delimiter="|",
                             )
-                            p_header = next(p_reader, None)
-                            if p_header:
-                                ean_i = p_header.index("id_producto") if "id_producto" in p_header else 3
-                                desc_i = p_header.index("productos_descripcion") if "productos_descripcion" in p_header else 5
-                                price_i = p_header.index("productos_precio_lista") if "productos_precio_lista" in p_header else 9
-                                ref_p_i = p_header.index("productos_precio_referencia") if "productos_precio_referencia" in p_header else 10
-                                cant_i = p_header.index("productos_cantidad_referencia") if "productos_cantidad_referencia" in p_header else 11
-                                unit_i = p_header.index("productos_unidad_medida_referencia") if "productos_unidad_medida_referencia" in p_header else 12
-                                suc_i = p_header.index("id_sucursal") if "id_sucursal" in p_header else 2
+                            for row in p_reader:
+                                suc_id = (row.get("id_sucursal") or "").strip()
+                                info = suc_map.get(suc_id)
+                                if not info:
+                                    continue
+                                ch, z_slug = info
+                                ean = (row.get("id_producto") or "").strip()
+                                if not ean:
+                                    continue
 
-                                for row in p_reader:
-                                    if len(row) <= max(ean_i, desc_i, price_i):
-                                        continue
-                                    suc_id = row[suc_i].strip() if len(row) > suc_i else ""
-                                    if suc_id not in valid_caba_sucs:
-                                        continue
-                                    ean = row[ean_i].strip()
-                                    if not ean:
-                                        continue
+                                is_dp_ean = (z_slug == "caba" and ean in target_eans)
+                                is_md_ean = (ean in menu_eans)
+                                fresh_ing = None if ch in PACKAGED_ONLY_CHAINS else fixed_by_chain[ch].get(ean)
+
+                                if not (is_dp_ean or is_md_ean or fresh_ing):
+                                    continue
+
+                                try:
+                                    price_val = float(row.get("productos_precio_lista") or 0)
+                                except ValueError:
+                                    continue
+                                if price_val <= 0:
+                                    continue
+
+                                desc = (row.get("productos_descripcion") or "").strip()
+                                cant_ref = (row.get("productos_cantidad_referencia") or "").strip()
+                                unit_ref = (row.get("productos_unidad_medida_referencia") or "").strip()
+
+                                if is_dp_ean or is_md_ean:
+                                    b = zone_ean_prices[z_slug][ch][ean]
+                                    if not b["desc"]:
+                                        b["desc"] = desc
+                                        b["size"] = extract_size_label(desc, cant_ref, unit_ref)
+                                    b["prices"].append(round(price_val, 2))
+
+                                if fresh_ing:
+                                    u_up = unit_ref.upper()
                                     try:
-                                        price_val = float(row[price_i]) if row[price_i] else 0.0
+                                        ref_p = float(row.get("productos_precio_referencia") or 0)
                                     except ValueError:
-                                        continue
-                                    if price_val <= 0:
-                                        continue
+                                        ref_p = 0.0
+                                    use_p = round(ref_p if ("KG" in u_up and ref_p > 0) else price_val, 2)
+                                    fb = zone_fresh_prices[z_slug][ch][fresh_ing]
+                                    if not fb["code"]:
+                                        fb["code"] = ean
+                                        fb["desc"] = desc
+                                    fb["prices"].append(use_p)
 
-                                    desc = row[desc_i].strip()
-                                    cant_ref = row[cant_i].strip() if len(row) > cant_i else ""
-                                    unit_ref = row[unit_i].strip() if len(row) > unit_i else ""
-
-                                    if ean in target_eans:
-                                        b = ean_buckets[ean]
-                                        if not b["desc"]:
-                                            b["desc"] = desc
-                                            b["size"] = extract_size_label(desc, cant_ref, unit_ref)
-                                        b["prices"].append(round(price_val, 2))
-
-                                    # Buscar frescos exclusivamente por codigo fijo aprobado
-                                    if ean in fixed_for_chain:
-                                        f_name = fixed_for_chain[ean]
-                                        u_up = unit_ref.upper()
-                                        try:
-                                            ref_p = float(row[ref_p_i]) if len(row) > ref_p_i and row[ref_p_i] else price_val
-                                        except ValueError:
-                                            ref_p = price_val
-                                        use_p = round(ref_p if ("KG" in u_up and ref_p > 0) else price_val, 2)
-                                        fb = fresh_buckets[f_name]
-                                        if not fb["code"]:
-                                            fb["code"] = ean
-                                            fb["desc"] = desc
-                                        fb["prices"].append(use_p)
-
-                chain_ean_prices[chain_key] = ean_buckets
-                chain_fresh_prices[chain_key] = fresh_buckets
-                print(
-                    f"  {chain_key}: sucursales_CABA={chain_caba_branches[chain_key]} | "
-                    f"EANs={len(ean_buckets)} | frescos={len(fresh_buckets)}"
-                )
+                for ch in sub_chains:
+                    caba_s = zone_chain_branches["caba"].get(ch, 0)
+                    tot_s = sum(zone_chain_branches[z].get(ch, 0) for z, _ in ZONES_META)
+                    print(f"  {ch}: total_suc_pais={tot_s} (CABA={caba_s})")
     finally:
-        if os.path.exists(tmp_zip):
+        if remove_tmp_after and os.path.exists(tmp_zip):
             os.remove(tmp_zip)
 
     if not any(chain_present.values()):
         print("ERROR: Ninguna cadena disponible en el ZIP. NO se pisa nada.")
         return 1
 
-    # Cargar archivos previos para control por cadena (hasta 7 dias) y variacion >50%
-    prev_dp = load_existing_json(DATAPRECIOS_PATH)
-    prev_md = load_existing_json(MENUDATA_PATH)
-    prev_dp_map = {}
-    for row in prev_dp.get("productos", []):
-        prev_dp_map[(str(row.get("ean", "")), row.get("cadena", ""))] = row
-
-    prev_md_map = {}
-    for row in prev_md.get("productos", []):
-        prev_md_map[(row.get("ingrediente", ""), row.get("cadena", ""))] = row
-
+    missing_chains = [c for c, ok in chain_present.items() if not ok]
     revision_alerts = []
-    current_date = res_info["date"]
 
-    # 1) Construir precios_dataprecios.json (por EAN y cadena en CABA, moda estadística)
-    all_eans = set(k[0] for k in prev_dp_map.keys())
-    for c_dict in chain_ean_prices.values():
-        all_eans.update(c_dict.keys())
+    # 1) Generar archivos de las 25 zonas para Menu Data
+    zones_index = []
+    for z_slug, z_name in ZONES_META:
+        z_path = os.path.join(ZONAS_DIR, f"{z_slug}.json")
+        prev_z = load_existing_json(z_path)
+        prev_map = {}
+        for row in prev_z.get("productos", []):
+            prev_map[(row.get("ingrediente", ""), row.get("cadena", ""))] = row
+        prev_branches = (prev_z.get("metadata") or {}).get("sucursales_zona", {})
+
+        # Cadenas activas en esta zona (presentes hoy o con dato previo <= 7d)
+        z_chains = []
+        z_suc_counts = {}
+        for ch in ALL_CHAINS:
+            cnt_today = zone_chain_branches[z_slug].get(ch, 0)
+            if chain_present.get(ch) and cnt_today > 0:
+                z_chains.append(ch)
+                z_suc_counts[ch] = cnt_today
+            elif not chain_present.get(ch) and prev_branches.get(ch, 0) > 0:
+                # Cadena ausente hoy en el ZIP (ej. Coto entre dom y mie): conservar sucursales previas si hay dato <= 7d
+                has_recent = any(
+                    isinstance(prev_map.get((it["name"], ch), {}).get("precio"), (int, float))
+                    and days_between(prev_map[(it["name"], ch)].get("fecha_dato", ""), current_date) <= 7
+                    for it in menu_ingredients
+                )
+                if has_recent:
+                    z_chains.append(ch)
+                    z_suc_counts[ch] = prev_branches[ch]
+
+        md_rows = []
+        for item in menu_ingredients:
+            ing_name = item["name"]
+            eans = [str(e) for e in item.get("eans", [])]
+            is_fresh = ing_name in FRESH_INGREDIENTS
+
+            for ch in z_chains:
+                if chain_present.get(ch):
+                    matched_ean = next(
+                        (e for e in eans if e in zone_ean_prices[z_slug][ch] and zone_ean_prices[z_slug][ch][e]["prices"]),
+                        None,
+                    )
+                    if matched_ean:
+                        b = zone_ean_prices[z_slug][ch][matched_ean]
+                        md_rows.append({
+                            "ingrediente": ing_name,
+                            "producto": b["desc"],
+                            "ean": matched_ean,
+                            "tamanio": b["size"],
+                            "cadena": ch,
+                            "zona": z_name,
+                            "sucursales_zona": z_suc_counts.get(ch, 0),
+                            "precio": statistical_mode(b["prices"]),
+                            "fecha_dato": current_date,
+                        })
+                        continue
+
+                    if is_fresh and ch not in PACKAGED_ONLY_CHAINS and ing_name in zone_fresh_prices[z_slug][ch] and zone_fresh_prices[z_slug][ch][ing_name]["prices"]:
+                        fb = zone_fresh_prices[z_slug][ch][ing_name]
+                        md_rows.append({
+                            "ingrediente": ing_name,
+                            "producto": fb["desc"],
+                            "ean": fb["code"],
+                            "tamanio": "1 kg",
+                            "cadena": ch,
+                            "zona": z_name,
+                            "sucursales_zona": z_suc_counts.get(ch, 0),
+                            "precio": statistical_mode(fb["prices"]),
+                            "fecha_dato": current_date,
+                        })
+                        continue
+
+                    md_rows.append({
+                        "ingrediente": ing_name,
+                        "producto": "sin dato",
+                        "ean": "sin dato",
+                        "tamanio": "sin dato",
+                        "cadena": ch,
+                        "zona": z_name,
+                        "sucursales_zona": z_suc_counts.get(ch, 0),
+                        "precio": "sin dato",
+                        "fecha_dato": current_date,
+                    })
+                else:
+                    if is_fresh and (ch, ing_name) not in FIXED_FRESH_CODES:
+                        md_rows.append({
+                            "ingrediente": ing_name,
+                            "producto": "sin dato",
+                            "ean": "sin dato",
+                            "tamanio": "sin dato",
+                            "cadena": ch,
+                            "zona": z_name,
+                            "sucursales_zona": z_suc_counts.get(ch, 0),
+                            "precio": "sin dato",
+                            "fecha_dato": current_date,
+                        })
+                        continue
+                    old_row = prev_map.get((ing_name, ch))
+                    if old_row and isinstance(old_row.get("precio"), (int, float)) and days_between(old_row.get("fecha_dato", ""), current_date) <= 7:
+                        md_rows.append(old_row)
+                    else:
+                        md_rows.append({
+                            "ingrediente": ing_name,
+                            "producto": "sin dato",
+                            "ean": "sin dato",
+                            "tamanio": "sin dato",
+                            "cadena": ch,
+                            "zona": z_name,
+                            "sucursales_zona": 0,
+                            "precio": "sin dato",
+                            "fecha_dato": current_date,
+                        })
+
+        # Control de precio absurdo en frescos por zona (< 1/3 o > 3x mediana otras cadenas)
+        fresh_by_ing = defaultdict(list)
+        for row in md_rows:
+            if row.get("ingrediente") in FRESH_INGREDIENTS and isinstance(row.get("precio"), (int, float)) and row["precio"] > 0:
+                fresh_by_ing[row["ingrediente"]].append(row)
+        for ing_name, rows_ing in fresh_by_ing.items():
+            if len(rows_ing) < 2:
+                continue
+            orig = {r["cadena"]: r["precio"] for r in rows_ing}
+            for row in rows_ing:
+                others = [p for c_o, p in orig.items() if c_o != row["cadena"] and isinstance(p, (int, float)) and p > 0]
+                if not others:
+                    continue
+                med = statistics.median(others)
+                if med > 0 and (row["precio"] < med / 3.0 or row["precio"] > med * 3.0):
+                    bad_p = row["precio"]
+                    row["precio"] = "sin dato"
+                    revision_alerts.append({
+                        "tipo": "precio_absurdo_fresco",
+                        "zona": z_slug,
+                        "ingrediente": ing_name,
+                        "cadena": row["cadena"],
+                        "precio_descartado": bad_p,
+                        "mediana_otras_cadenas": round(med, 2),
+                        "fecha_dato": row.get("fecha_dato", current_date),
+                    })
+
+        z_doc = {
+            "metadata": {
+                "fuente": "datos.produccion.gob.ar/dataset/sepa-precios",
+                "zona_slug": z_slug,
+                "zona": z_name,
+                "metodo_precio": "moda estadistica por sucursales de la zona",
+                "fecha_dato_zip": current_date,
+                "cadenas_faltantes_hoy": missing_chains,
+                "sucursales_zona": z_suc_counts,
+                "ingredientes": len(menu_ingredients),
+            },
+            "productos": md_rows,
+        }
+        with open(z_path, "w", encoding="utf-8") as f:
+            json.dump(z_doc, f, ensure_ascii=False, separators=(",", ":"))
+
+        if z_slug == "caba":
+            with open(MENUDATA_PATH, "w", encoding="utf-8") as f:
+                json.dump(z_doc, f, ensure_ascii=False, indent=2)
+
+        zones_index.append({
+            "slug": z_slug,
+            "nombre": z_name,
+            "cadenas": [{"id": c, "nombre": CHAIN_DISPLAY.get(c, c), "sucursales": z_suc_counts[c]} for c in z_chains],
+            "total_sucursales": sum(z_suc_counts.values()),
+        })
+
+    # 2) Mantener DataPrecios (CABA) actualizado con los mismos datos
+    caba_dp_chains = ["Coto", "Carrefour", "Dia", "Jumbo", "ChangoMas"]
+    prev_dp = load_existing_json(DATAPRECIOS_PATH)
+    prev_dp_map = {(str(r.get("ean", "")), r.get("cadena", "")): r for r in prev_dp.get("productos", [])}
+    all_dp_eans = set(k[0] for k in prev_dp_map.keys())
+    for c in caba_dp_chains:
+        all_dp_eans.update(zone_ean_prices["caba"][c].keys())
 
     dp_rows = []
-    for ean in sorted(all_eans):
+    for ean in sorted(all_dp_eans):
         sample_desc = ""
         sample_size = "1 u"
-        for c in CHAIN_CONFIG:
-            if c in chain_ean_prices and ean in chain_ean_prices[c]:
-                sample_desc = chain_ean_prices[c][ean]["desc"]
-                sample_size = chain_ean_prices[c][ean]["size"]
+        for c in caba_dp_chains:
+            b = zone_ean_prices["caba"][c].get(ean)
+            if b and b["desc"]:
+                sample_desc = b["desc"]
+                sample_size = b["size"]
                 break
         if not sample_desc:
-            for c in CHAIN_CONFIG:
+            for c in caba_dp_chains:
                 old = prev_dp_map.get((ean, c))
                 if old and old.get("producto"):
                     sample_desc = old["producto"]
                     sample_size = old.get("tamanio", "1 u")
                     break
 
-        for c in CHAIN_CONFIG:
+        for c in caba_dp_chains:
             if chain_present.get(c):
-                bucket = chain_ean_prices[c].get(ean)
-                if not bucket or not bucket["prices"]:
+                b = zone_ean_prices["caba"][c].get(ean)
+                if not b or not b["prices"]:
                     dp_rows.append({
-                        "producto": sample_desc,
-                        "ean": ean,
-                        "tamanio": sample_size,
-                        "cadena": c,
-                        "zona": "CABA",
-                        "sucursales_caba": chain_caba_branches.get(c, 0),
-                        "precio": "sin dato",
-                        "fecha_dato": current_date,
+                        "producto": sample_desc, "ean": ean, "tamanio": sample_size,
+                        "cadena": c, "zona": "CABA",
+                        "sucursales_caba": zone_chain_branches["caba"].get(c, 0),
+                        "precio": "sin dato", "fecha_dato": current_date,
                     })
                     continue
-
-                mode_p = statistical_mode(bucket["prices"])
-                old_row = prev_dp_map.get((ean, c))
-                old_p = old_row.get("precio") if old_row else None
-                if isinstance(old_p, (int, float)) and old_p > 0:
-                    pct = abs(mode_p - old_p) / old_p
-                    if pct > 0.50:
-                        revision_alerts.append({
-                            "producto": bucket["desc"],
-                            "ean": ean,
-                            "cadena": c,
-                            "precio_anterior": old_p,
-                            "precio_nuevo": mode_p,
-                            "variacion_pct": round(pct * 100, 1),
-                            "fecha_dato": current_date,
-                        })
-                        mode_p = old_p
-
+                mode_p = statistical_mode(b["prices"])
                 dp_rows.append({
-                    "producto": bucket["desc"],
-                    "ean": ean,
-                    "tamanio": bucket["size"],
-                    "cadena": c,
-                    "zona": "CABA",
-                    "sucursales_caba": chain_caba_branches.get(c, 0),
-                    "precio": mode_p,
-                    "fecha_dato": current_date,
+                    "producto": b["desc"], "ean": ean, "tamanio": b["size"],
+                    "cadena": c, "zona": "CABA",
+                    "sucursales_caba": zone_chain_branches["caba"].get(c, 0),
+                    "precio": mode_p, "fecha_dato": current_date,
                 })
             else:
-                # Cadena ausente hoy: conservar ultimo dato real hasta 7 dias
                 old_row = prev_dp_map.get((ean, c))
                 if old_row and isinstance(old_row.get("precio"), (int, float)) and days_between(old_row.get("fecha_dato", ""), current_date) <= 7:
                     dp_rows.append(old_row)
                 else:
                     dp_rows.append({
-                        "producto": sample_desc,
-                        "ean": ean,
-                        "tamanio": sample_size,
-                        "cadena": c,
-                        "zona": "CABA",
-                        "sucursales_caba": 0,
-                        "precio": "sin dato",
-                        "fecha_dato": old_row.get("fecha_dato", current_date) if old_row else current_date,
+                        "producto": sample_desc, "ean": ean, "tamanio": sample_size,
+                        "cadena": c, "zona": "CABA", "sucursales_caba": 0,
+                        "precio": "sin dato", "fecha_dato": old_row.get("fecha_dato", current_date) if old_row else current_date,
                     })
 
-    # 2) Construir precios_menudata.json (solo los 57 ingredientes) + tabla de frescos para revision manual
-    md_rows = []
-    frescos_rows = []
-    for item in menu_ingredients:
-        ing_name = item["name"]
-        eans = [str(e) for e in item.get("eans", [])]
-        is_fresh = ing_name in FRESH_INGREDIENTS
+    generated_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(os.path.join(ZONAS_DIR, "index.json"), "w", encoding="utf-8") as f:
+        json.dump({"fecha_dato_zip": current_date, "generated_at": generated_ts, "zonas": zones_index}, f, ensure_ascii=False, indent=2)
 
-        for c in CHAIN_CONFIG:
-            if chain_present.get(c):
-                matched_ean = next((e for e in eans if e in chain_ean_prices[c] and chain_ean_prices[c][e]["prices"]), None)
-                if matched_ean:
-                    b = chain_ean_prices[c][matched_ean]
-                    mode_p = statistical_mode(b["prices"])
-                    row_obj = {
-                        "ingrediente": ing_name,
-                        "producto": b["desc"],
-                        "ean": matched_ean,
-                        "tamanio": b["size"],
-                        "cadena": c,
-                        "zona": "CABA",
-                        "sucursales_caba": chain_caba_branches.get(c, 0),
-                        "precio": mode_p,
-                        "fecha_dato": current_date,
-                    }
-                    md_rows.append(row_obj)
-                    continue
+    with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
+        json.dump({
+            "version": generated_ts,
+            "fecha_dato_zip": current_date,
+            "cadenas_faltantes_hoy": missing_chains,
+            "zonas_count": len(zones_index),
+        }, f, ensure_ascii=False, indent=2)
 
-                if is_fresh and ing_name in chain_fresh_prices[c] and chain_fresh_prices[c][ing_name]["prices"]:
-                    fb = chain_fresh_prices[c][ing_name]
-                    mode_p = statistical_mode(fb["prices"])
-                    row_obj = {
-                        "ingrediente": ing_name,
-                        "producto": fb["desc"],
-                        "ean": fb["code"],
-                        "tamanio": "1 kg",
-                        "cadena": c,
-                        "zona": "CABA",
-                        "sucursales_caba": chain_caba_branches.get(c, 0),
-                        "precio": mode_p,
-                        "fecha_dato": current_date,
-                    }
-                    md_rows.append(row_obj)
-                    frescos_rows.append({
-                        "ingrediente": ing_name,
-                        "cadena": c,
-                        "codigo": fb["code"],
-                        "nombre_exacto": fb["desc"],
-                        "precio_por_kilo": mode_p,
-                        "fecha_dato": current_date,
-                    })
-                    continue
-
-                md_rows.append({
-                    "ingrediente": ing_name,
-                    "producto": "sin dato",
-                    "ean": "sin dato",
-                    "tamanio": "sin dato",
-                    "cadena": c,
-                    "zona": "CABA",
-                    "sucursales_caba": chain_caba_branches.get(c, 0),
-                    "precio": "sin dato",
-                    "fecha_dato": current_date,
-                })
-                if is_fresh:
-                    frescos_rows.append({
-                        "ingrediente": ing_name,
-                        "cadena": c,
-                        "codigo": "sin dato",
-                        "nombre_exacto": "sin dato",
-                        "precio_por_kilo": "sin dato",
-                        "fecha_dato": current_date,
-                    })
-            else:
-                if is_fresh and (c, ing_name) not in FIXED_FRESH_CODES:
-                    md_rows.append({
-                        "ingrediente": ing_name,
-                        "producto": "sin dato",
-                        "ean": "sin dato",
-                        "tamanio": "sin dato",
-                        "cadena": c,
-                        "zona": "CABA",
-                        "sucursales_caba": 0,
-                        "precio": "sin dato",
-                        "fecha_dato": current_date,
-                    })
-                    frescos_rows.append({
-                        "ingrediente": ing_name,
-                        "cadena": c,
-                        "codigo": "sin dato",
-                        "nombre_exacto": "sin dato",
-                        "precio_por_kilo": "sin dato",
-                        "fecha_dato": current_date,
-                    })
-                    continue
-                old_row = prev_md_map.get((ing_name, c))
-                if old_row and isinstance(old_row.get("precio"), (int, float)) and days_between(old_row.get("fecha_dato", ""), current_date) <= 7:
-                    md_rows.append(old_row)
-                    if is_fresh:
-                        frescos_rows.append({
-                            "ingrediente": ing_name,
-                            "cadena": c,
-                            "codigo": old_row.get("ean", "sin dato"),
-                            "nombre_exacto": old_row.get("producto", "sin dato"),
-                            "precio_por_kilo": old_row.get("precio", "sin dato"),
-                            "fecha_dato": old_row.get("fecha_dato", current_date),
-                        })
-                else:
-                    md_rows.append({
-                        "ingrediente": ing_name,
-                        "producto": "sin dato",
-                        "ean": "sin dato",
-                        "tamanio": "sin dato",
-                        "cadena": c,
-                        "zona": "CABA",
-                        "sucursales_caba": 0,
-                        "precio": "sin dato",
-                        "fecha_dato": current_date,
-                    })
-                    if is_fresh:
-                        frescos_rows.append({
-                            "ingrediente": ing_name,
-                            "cadena": c,
-                            "codigo": "sin dato",
-                            "nombre_exacto": "sin dato",
-                            "precio_por_kilo": "sin dato",
-                            "fecha_dato": current_date,
-                        })
-
-    # Control de precio absurdo en frescos (< 1/3 o > 3x de la mediana de las otras cadenas)
-    fresh_by_ing = defaultdict(list)
-    for row in md_rows:
-        if row.get("ingrediente") in FRESH_INGREDIENTS and isinstance(row.get("precio"), (int, float)) and row["precio"] > 0:
-            fresh_by_ing[row["ingrediente"]].append(row)
-
-    absurd_fresh_alerts = []
-    for ing_name, rows_ing in fresh_by_ing.items():
-        if len(rows_ing) < 2:
-            continue
-        orig_by_chain = {r["cadena"]: r["precio"] for r in rows_ing}
-        for row in rows_ing:
-            others = [p for c_other, p in orig_by_chain.items() if c_other != row["cadena"] and isinstance(p, (int, float)) and p > 0]
-            if not others:
-                continue
-            med = statistics.median(others)
-            if med > 0 and (row["precio"] < med / 3.0 or row["precio"] > med * 3.0):
-                bad_p = row["precio"]
-                row["precio"] = "sin dato"
-                absurd_fresh_alerts.append({
-                    "tipo": "precio_absurdo_fresco",
-                    "ingrediente": ing_name,
-                    "cadena": row["cadena"],
-                    "codigo": row.get("ean"),
-                    "precio_descartado": bad_p,
-                    "mediana_otras_cadenas": round(med, 2),
-                    "fecha_dato": row.get("fecha_dato", current_date),
-                })
-                for fr in frescos_rows:
-                    if fr.get("ingrediente") == ing_name and fr.get("cadena") == row["cadena"]:
-                        fr["precio_por_kilo"] = "sin dato"
-                        fr["motivo_descarte"] = f"absurdo ({bad_p} vs mediana {round(med, 2)})"
-
-    if absurd_fresh_alerts:
-        revision_alerts.extend(absurd_fresh_alerts)
-
-    # Control de estado por cadena (avisar solo al desaparecer, volver o vencer >7 dias)
+    # Guardar estado por cadena
     prev_state_doc = load_existing_json(STATE_PATH)
     prev_chains_state = prev_state_doc.get("chains", {}) if isinstance(prev_state_doc, dict) else {}
     new_chains_state = {}
     chain_events = []
-
-    for c in CHAIN_CONFIG:
-        old_info = prev_chains_state.get(c, {})
+    for ch in ALL_CHAINS:
+        old_info = prev_chains_state.get(ch, {})
         old_status = old_info.get("status", "present")
-        if chain_present.get(c):
+        if chain_present.get(ch):
             new_status = "present"
             last_seen = current_date
             if old_status in ("missing", "expired"):
-                chain_events.append(f"{c}: VOLVIO ({current_date})")
+                chain_events.append(f"{ch}: VOLVIO ({current_date})")
         else:
-            last_seen = old_info.get("last_seen")
-            if not last_seen:
-                for row in md_rows:
-                    if row.get("cadena") == c and isinstance(row.get("precio"), (int, float)):
-                        last_seen = row.get("fecha_dato", current_date)
-                        break
-            last_seen = last_seen or current_date
+            last_seen = old_info.get("last_seen") or current_date
             age = days_between(last_seen, current_date)
             if age > 7:
                 new_status = "expired"
                 if old_status != "expired":
-                    chain_events.append(f"{c}: DATO VENCIDO (>{age} dias, ultimo {last_seen})")
+                    chain_events.append(f"{ch}: DATO VENCIDO (>{age}d)")
             else:
                 new_status = "missing"
                 if old_status == "present":
-                    chain_events.append(f"{c}: DESAPARECIO (ultimo dato {last_seen})")
+                    chain_events.append(f"{ch}: DESAPARECIO (ultimo {last_seen})")
+        new_chains_state[ch] = {"status": new_status, "last_seen": last_seen}
 
-        new_chains_state[c] = {
-            "status": new_status,
-            "last_seen": last_seen,
-            "sucursales_caba": chain_caba_branches.get(c, 0),
-        }
-
-    missing_chains = [c for c, ok in chain_present.items() if not ok]
     data_age_days = days_between(current_date, datetime.now(timezone.utc).strftime("%Y-%m-%d"))
     is_stale = data_age_days > 3
-    prev_stale = prev_state_doc.get("stale", False) if isinstance(prev_state_doc, dict) else False
-    if is_stale and not prev_stale:
-        chain_events.append(f"GLOBAL: DATO VIEJO ({data_age_days} dias, fecha {current_date})")
-
     with open(STATE_PATH, "w", encoding="utf-8") as f:
         json.dump({"updated_at": current_date, "stale": is_stale, "chains": new_chains_state}, f, ensure_ascii=False, indent=2)
 
     set_github_output("stale", "true" if is_stale else "false")
     set_github_output("missing_chains", ",".join(missing_chains))
     set_github_output("chain_events", " | ".join(chain_events))
-    set_github_output("absurd_count", str(len(absurd_fresh_alerts)))
+    set_github_output("absurd_count", str(len(revision_alerts)))
     set_github_output("data_date", current_date)
     set_github_output("age_days", str(data_age_days))
 
-    duration_sec = round(time.time() - t_start, 2)
-
-    dp_doc = {
-        "metadata": {
-            "fuente": "datos.produccion.gob.ar/dataset/sepa-precios",
-            "zona": "CABA",
-            "metodo_precio": "moda estadistica por sucursales CABA (sin Express ni Maxi)",
-            "fecha_dato_zip": current_date,
-            "peso_zip_mb": zip_mb,
-            "duracion_segundos": duration_sec,
-            "cadenas_faltantes_hoy": missing_chains,
-            "sucursales_caba_hoy": chain_caba_branches,
-            "total_filas": len(dp_rows),
-        },
-        "productos": dp_rows,
-    }
-
-    md_doc = {
-        "metadata": {
-            "fuente": "datos.produccion.gob.ar/dataset/sepa-precios",
-            "zona": "CABA",
-            "metodo_precio": "moda estadistica por sucursales CABA (sin Express ni Maxi)",
-            "fecha_dato_zip": current_date,
-            "cadenas_faltantes_hoy": missing_chains,
-            "sucursales_caba_hoy": chain_caba_branches,
-            "ingredientes": len(menu_ingredients),
-        },
-        "productos": md_rows,
-    }
-
-    with open(DATAPRECIOS_PATH, "w", encoding="utf-8") as f:
-        json.dump(dp_doc, f, ensure_ascii=False, separators=(",", ":"))
-    with open(MENUDATA_PATH, "w", encoding="utf-8") as f:
-        json.dump(md_doc, f, ensure_ascii=False, indent=2)
-    with open(FRESCOS_PATH, "w", encoding="utf-8") as f:
-        json.dump(frescos_rows, f, ensure_ascii=False, indent=2)
-
-    # Generar indice liviano y 100 shards para DataPrecios (evita bajar 14 MB en celular)
+    # DataPrecios index + 100 shards
     os.makedirs(DP_SHARDS_DIR, exist_ok=True)
     dp_by_ean = defaultdict(list)
     dp_meta_by_ean = {}
@@ -832,70 +844,28 @@ def main() -> int:
         if e not in dp_meta_by_ean:
             dp_meta_by_ean[e] = (row.get("producto", ""), row.get("tamanio", "1 u"))
         dp_by_ean[e].append(row)
-
     index_items = []
     shards = {f"{i:02d}": {} for i in range(100)}
     for e in sorted(dp_by_ean.keys()):
         rows_e = dp_by_ean[e]
-        valid_prices = [r["precio"] for r in rows_e if isinstance(r.get("precio"), (int, float)) and r["precio"] > 0]
-        min_p = min(valid_prices) if valid_prices else None
+        valid_p = [r["precio"] for r in rows_e if isinstance(r.get("precio"), (int, float)) and r["precio"] > 0]
         prod_name, prod_size = dp_meta_by_ean[e]
-        index_items.append([e, prod_name, prod_size, min_p, len(valid_prices)])
-
+        index_items.append([e, prod_name, prod_size, min(valid_p) if valid_p else None, len(valid_p)])
         bucket_id = f"{int(e) % 100:02d}" if e.isdigit() else f"{sum(ord(ch) for ch in e) % 100:02d}"
-        shards[bucket_id][e] = [
-            {
-                "c": r["cadena"],
-                "p": r["precio"],
-                "f": r["fecha_dato"],
-                "s": r["sucursales_caba"],
-            }
-            for r in rows_e
-        ]
-
-    generated_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        shards[bucket_id][e] = [{"c": r["cadena"], "p": r["precio"], "f": r["fecha_dato"], "s": r["sucursales_caba"]} for r in rows_e]
     with open(DP_INDEX_PATH, "w", encoding="utf-8") as f:
-        json.dump(
-            {"fecha_dato_zip": current_date, "generated_at": generated_ts, "total_eans": len(index_items), "productos": index_items},
-            f,
-            ensure_ascii=False,
-            separators=(",", ":"),
-        )
+        json.dump({"fecha_dato_zip": current_date, "generated_at": generated_ts, "total_eans": len(index_items), "productos": index_items}, f, ensure_ascii=False, separators=(",", ":"))
     for bucket_id, bucket_data in shards.items():
         with open(os.path.join(DP_SHARDS_DIR, f"{bucket_id}.json"), "w", encoding="utf-8") as f:
             json.dump({"fecha_dato_zip": current_date, "generated_at": generated_ts, "productos": bucket_data}, f, ensure_ascii=False, separators=(",", ":"))
-
-    with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
-        json.dump(
-            {
-                "version": generated_ts,
-                "fecha_dato_zip": current_date,
-                "cadenas_faltantes_hoy": missing_chains,
-                "sucursales_caba_hoy": chain_caba_branches,
-            },
-            f,
-            ensure_ascii=False,
-            indent=2,
-        )
 
     if revision_alerts:
         with open(REVISION_PATH, "w", encoding="utf-8") as f:
             json.dump({"fecha_dato": current_date, "items": revision_alerts}, f, ensure_ascii=False, indent=2)
 
-    dp_kb = round(os.path.getsize(DATAPRECIOS_PATH) / 1024, 1)
-    dp_idx_kb = round(os.path.getsize(DP_INDEX_PATH) / 1024, 1)
-    md_kb = round(os.path.getsize(MENUDATA_PATH) / 1024, 1)
-    print(f"OK! Generados en {duration_sec}s:")
-    print(f"  precios_menudata.json: {md_kb} KB")
-    print(f"  precios_dataprecios.json: {dp_kb} KB")
-    print(f"  dp_index.json: {dp_idx_kb} KB + 100 shards en data/dp_shards/")
-    print(f"  Cadenas faltantes hoy (conservando ultimo dato hasta 7d): {missing_chains}")
-    if chain_events:
-        print(f"  Eventos de cadena hoy: {chain_events}")
-    if absurd_fresh_alerts:
-        print(f"  Precios absurdos descartados hoy: {len(absurd_fresh_alerts)}")
-    if fail_on_alert and (chain_events or absurd_fresh_alerts):
-        print("ALERTA: job marcado como fallido para notificacion nativa de GitHub.")
+    duration_sec = round(time.time() - t_start, 2)
+    print(f"OK! 25 zonas generadas en {duration_sec}s | missing={missing_chains} | absurdos={len(revision_alerts)}")
+    if fail_on_alert and (chain_events or revision_alerts):
         return 1
     return 0
 
