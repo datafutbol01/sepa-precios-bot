@@ -1,6 +1,31 @@
 $ErrorActionPreference = "Stop"
 $RepoDir = "C:\Users\gonza\sepa-precios-bot"
 $LogFile = Join-Path $RepoDir "data\windows_task.log"
+$SuccessFlagFile = Join-Path $RepoDir "data\last_success_run.txt"
+$TodayStr = Get-Date -Format "yyyy-MM-dd"
+
+# Lock de instancia unica para que nunca corran dos a la vez
+$createdNew = $false
+$mutex = New-Object System.Threading.Mutex($false, "Global\SEPA-Precios-Bot-Diario-Lock", [ref]$createdNew)
+$hasLock = $false
+try {
+    $hasLock = $mutex.WaitOne(0)
+} catch [System.Threading.AbandonedMutexException] {
+    $hasLock = $true
+}
+if (-not $hasLock) {
+    Add-Content -Path $LogFile -Value "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') Otra instancia en ejecucion. Saliendo. ==="
+    exit 0
+}
+
+try {
+    if (Test-Path $SuccessFlagFile) {
+        $lastOkDay = (Get-Content $SuccessFlagFile -Raw).Trim()
+        if ($lastOkDay -eq $TodayStr) {
+            Add-Content -Path $LogFile -Value "=== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') Hoy ($TodayStr) ya se actualizo con exito. No se vuelve a correr. ==="
+            exit 0
+        }
+    }
 
 function Show-WindowsAlert {
     param(
@@ -43,7 +68,10 @@ try {
 }
 
 if ($botExit -ne 0) {
-    Show-WindowsAlert -Title "SEPA Bot: Fallo la actualizacion" -Message "No se pudieron bajar/procesar los precios SEPA. Revisa data\windows_task.log." -IconType "Error"
+    $curHour = (Get-Date).Hour
+    if ($curHour -eq 9 -or $curHour -eq 23) {
+        Show-WindowsAlert -Title "SEPA Bot: Fallo la actualizacion" -Message "No se pudieron bajar/procesar los precios SEPA. Revisa data\windows_task.log." -IconType "Error"
+    }
     exit $botExit
 }
 
@@ -72,7 +100,7 @@ if ($chainEvents) {
 
 # Subir cambios a GitHub sin inflar historial
 try {
-    & git add data/precios_menudata.json data/precios_dataprecios.json data/frescos_revision_manual.json data/dp_index.json data/dp_shards data/manifest.json data/chain_status.json 2>&1 | Out-Null
+    & git add data/precios_menudata.json data/precios_dataprecios.json data/frescos_revision_manual.json data/dp_index.json data/dp_shards data/zonas data/manifest.json data/chain_status.json 2>&1 | Out-Null
     if (Test-Path (Join-Path $RepoDir "data\precios_revision.json")) {
         & git add data/precios_revision.json 2>&1 | Out-Null
     }
@@ -91,11 +119,17 @@ try {
             exit 1
         }
     }
+    Set-Content -Path $SuccessFlagFile -Value $TodayStr -NoNewline
     Add-Content -Path $LogFile -Value "=== Fin OK ($dataDate) ==="
 } catch {
     Add-Content -Path $LogFile -Value "EXCEPCION GIT: $_"
     Show-WindowsAlert -Title "SEPA Bot: Error subiendo a GitHub" -Message "$_" -IconType "Error"
     exit 1
+}
+
+} finally {
+    if ($hasLock) { $mutex.ReleaseMutex() }
+    $mutex.Dispose()
 }
 
 exit 0

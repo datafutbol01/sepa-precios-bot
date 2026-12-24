@@ -574,24 +574,28 @@ def main() -> int:
             prev_map[(row.get("ingrediente", ""), row.get("cadena", ""))] = row
         prev_branches = (prev_z.get("metadata") or {}).get("sucursales_zona", {})
 
-        # Cadenas activas en esta zona (presentes hoy o con dato previo <= 7d)
+        # Cadenas activas en esta zona (presentes hoy o con dato previo < 7d)
         z_chains = []
         z_suc_counts = {}
+        z_expired = []
+        prev_expired = set((prev_z.get("metadata") or {}).get("cadenas_vencidas", []))
         for ch in ALL_CHAINS:
             cnt_today = zone_chain_branches[z_slug].get(ch, 0)
             if chain_present.get(ch) and cnt_today > 0:
                 z_chains.append(ch)
                 z_suc_counts[ch] = cnt_today
-            elif not chain_present.get(ch) and prev_branches.get(ch, 0) > 0:
-                # Cadena ausente hoy en el ZIP (ej. Coto entre dom y mie): conservar sucursales previas si hay dato <= 7d
+            elif not chain_present.get(ch) and (prev_branches.get(ch, 0) > 0 or ch in prev_expired):
+                # Cadena ausente hoy en el ZIP (ej. Coto entre dom y mie): conservar sucursales previas si hay dato < 7d
                 has_recent = any(
                     isinstance(prev_map.get((it["name"], ch), {}).get("precio"), (int, float))
-                    and days_between(prev_map[(it["name"], ch)].get("fecha_dato", ""), current_date) <= 7
+                    and days_between(prev_map[(it["name"], ch)].get("fecha_dato", ""), current_date) < 7
                     for it in menu_ingredients
                 )
                 if has_recent:
                     z_chains.append(ch)
                     z_suc_counts[ch] = prev_branches[ch]
+                else:
+                    z_expired.append(ch)
 
         md_rows = []
         for item in menu_ingredients:
@@ -661,7 +665,7 @@ def main() -> int:
                         })
                         continue
                     old_row = prev_map.get((ing_name, ch))
-                    if old_row and isinstance(old_row.get("precio"), (int, float)) and days_between(old_row.get("fecha_dato", ""), current_date) <= 7:
+                    if old_row and isinstance(old_row.get("precio"), (int, float)) and days_between(old_row.get("fecha_dato", ""), current_date) < 7:
                         md_rows.append(old_row)
                     else:
                         md_rows.append({
@@ -711,6 +715,7 @@ def main() -> int:
                 "metodo_precio": "moda estadistica por sucursales de la zona",
                 "fecha_dato_zip": current_date,
                 "cadenas_faltantes_hoy": missing_chains,
+                "cadenas_vencidas": z_expired,
                 "sucursales_zona": z_suc_counts,
                 "ingredientes": len(menu_ingredients),
             },
@@ -813,10 +818,10 @@ def main() -> int:
         else:
             last_seen = old_info.get("last_seen") or current_date
             age = days_between(last_seen, current_date)
-            if age > 7:
+            if age >= 7:
                 new_status = "expired"
                 if old_status != "expired":
-                    chain_events.append(f"{ch}: DATO VENCIDO (>{age}d)")
+                    chain_events.append(f"{ch}: DATO VENCIDO ({age}d)")
             else:
                 new_status = "missing"
                 if old_status == "present":
