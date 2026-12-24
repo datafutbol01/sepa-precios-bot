@@ -86,10 +86,16 @@ if (Test-Path $ghOut) {
     Remove-Item $ghOut -Force
 }
 
+$dataUpdated = $outMap["data_updated"]
 $dataDate = $outMap["data_date"]
 $stale = $outMap["stale"]
 $ageDays = $outMap["age_days"]
 $chainEvents = $outMap["chain_events"]
+
+if ($dataUpdated -ne "true") {
+    Add-Content -Path $LogFile -Value "=== Sin datos nuevos ($dataDate). No se publica ni se cierra el dia; seguira reintentando cada hora. ==="
+    exit 0
+}
 
 if ($stale -eq "true") {
     Show-WindowsAlert -Title "SEPA Bot: Dato viejo ($ageDays dias)" -Message "El ultimo archivo SEPA disponible es del $dataDate." -IconType "Warning"

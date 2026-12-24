@@ -400,6 +400,13 @@ def main() -> int:
         tmp_zip = local_zip_path
         current_date = override_date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
         res_info = {"name": os.path.basename(local_zip_path), "date": current_date}
+        prev_manifest = load_existing_json(MANIFEST_PATH)
+        prev_pub_date = prev_manifest.get("fecha_dato_zip", "") if isinstance(prev_manifest, dict) else ""
+        if prev_pub_date and current_date <= prev_pub_date:
+            print(f"Sin datos nuevos: fecha_dato={current_date} <= publicada={prev_pub_date}. No se republica; seguira reintentando cada hora.")
+            set_github_output("data_updated", "false")
+            set_github_output("data_date", current_date)
+            return 0
         zip_mb = round(os.path.getsize(tmp_zip) / (1024 * 1024), 2)
     else:
         try:
@@ -411,6 +418,13 @@ def main() -> int:
 
         current_date = res_info["date"]
         print(f"Archivo SEPA: {res_info['name']} | fecha_dato={current_date}")
+        prev_manifest = load_existing_json(MANIFEST_PATH)
+        prev_pub_date = prev_manifest.get("fecha_dato_zip", "") if isinstance(prev_manifest, dict) else ""
+        if prev_pub_date and current_date <= prev_pub_date:
+            print(f"Sin datos nuevos: fecha_dato={current_date} <= publicada={prev_pub_date}. No se descarga ni republica; seguira reintentando cada hora.")
+            set_github_output("data_updated", "false")
+            set_github_output("data_date", current_date)
+            return 0
         try:
             req = urllib.request.Request(
                 res_info["url"],
@@ -837,6 +851,7 @@ def main() -> int:
     set_github_output("missing_chains", ",".join(missing_chains))
     set_github_output("chain_events", " | ".join(chain_events))
     set_github_output("absurd_count", str(len(revision_alerts)))
+    set_github_output("data_updated", "true")
     set_github_output("data_date", current_date)
     set_github_output("age_days", str(data_age_days))
 
