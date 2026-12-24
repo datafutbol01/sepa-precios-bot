@@ -1,9 +1,6 @@
 name: Bot Diario SEPA (CABA · Publico y Aislado)
 
 on:
-  schedule:
-    # Todos los dias a las 11:00 UTC (08:00 AM Argentina)
-    - cron: '0 11 * * *'
   workflow_dispatch:
 
 permissions:
