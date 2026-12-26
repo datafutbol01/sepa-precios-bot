@@ -1,8 +1,6 @@
 name: Bot Diario Promos Bancarias (5 Súper · Aislado)
 
 on:
-  schedule:
-    - cron: '30 9 * * *'
   workflow_dispatch:
 
 permissions:
