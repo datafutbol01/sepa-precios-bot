@@ -467,6 +467,9 @@ def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any]
         ]:
             if re.search(bank_pat, low_legal) and not re.search(bank_pat, low_card):
                 return None, f"legal_limita_otro_banco ({bank_kw})"
+    if legal_text and re.search(r"(?:con\s+qr(?:\s+de)?|a\s+trav[eé]s\s+de|desde\s+(?:la\s+)?app)\s+modo\b|\bapp\s+modo\b", low_legal) and not re.search(r"excepto\s+modo", low_legal):
+        if not re.search(r"\bmodo\b|buepp", low_card):
+            return None, "legal_limita_otro_banco (MODO)"
 
     # 4d. Regla 5: Si el legal tiene varios tramos o carteras, % y tope deben coincidir con la cartera nombrada en tarjeta
     tier_match = re.search(r"(?:cartera\s+(?:patagonia\s+)?(plus|singular|cl[aá]sica)|plan\s+(sueldo|inicial|turbo|[eé]pico))", low_card)
@@ -506,11 +509,11 @@ def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any]
     if ini_legal is not None and today < ini_legal:
         return None, f"no_iniciada_legal ({ini_legal.isoformat()})"
 
-    # 6. Medio de pago y compra mínima: copiar texto de la tarjeta tal cual (en Día: del legal)
+    # 6. Medio de pago y compra mínima: copiar texto de la tarjeta tal cual sin cortar palabras ni frases
     if is_dia_image_mode:
         medio_pago = "no informado"
         m_mp = re.search(
-            r"(?:abonando|pagando|compras\s+realizadas|v[aá]lido\s+para\s+pagos)\s+(?:exclusivamente\s+)?(?:con|a\s+trav[eé]s\s+de|mediante)\s+([^.;]{8,140})",
+            r"(?:abonando|pagando|compras\s+realizadas|v[aá]lido\s+para\s+pagos)\s+(?:exclusivamente\s+)?(?:con|a\s+trav[eé]s\s+de|mediante)\s+([^\n;]{8,400})",
             legal_text,
             re.I,
         )
@@ -518,12 +521,24 @@ def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any]
             medio_pago = clean_text(m_mp.group(1))
         compra_min = extract_compra_minima(legal_text) or "no informado"
     else:
-        medio_pago = clean_text(raw.get("card_medio_pago") or card_text[:140]) or "no informado"
+        raw_mp = clean_text(raw.get("card_medio_pago") or card_text)
+        # Sacar repetición del porcentaje al principio (ej. "10% · de descuento · ", "25% DE DESCUENTO ")
+        raw_mp = re.sub(
+            r"^(?:\d{1,2}(?:[.,]\d+)?\s*%\s*(?:·\s*)?(?:de\s+(?:descuento|reintegro|ahorro)\s*(?:·\s*)?)?)+",
+            "",
+            raw_mp,
+            flags=re.I,
+        ).strip(" ·-")
+        raw_mp = re.sub(r"\s*(?:Ver\s+exclusiones(?:\s+en\s+el\s+legal)?|Ver\s+legales?)\.?\s*$", "", raw_mp, flags=re.I).strip()
+        medio_pago = raw_mp or "no informado"
         compra_min = extract_compra_minima(card_text) or extract_compra_minima(legal_text) or "no informado"
 
-    # Regla 3: Si no se sabe cómo hay que pagar ("no informado"), ocultarla
-    if medio_pago == "no informado":
-        return None, "sin_medio_pago"
+    # Regla 3: Si no se sabe cómo hay que pagar, ocultarla
+    if medio_pago == "no informado" or not re.search(
+        r"tarjeta|cr[eé]dito|d[eé]bito|prepaga|\bqr\b|\bmodo\b|mercado\s*pago|billetera|cuenta\s*(?:digital|dni)|efectivo|\bnfc\b|buepp|\bdni\b|mi\s*carrefour|m[aâ]s\s*club|masclub|club\s*la\s*naci[oó]n|personal\s*pay|naranja\s*x|cencopay|todos\s+los\s+medios|desde\s+(?:tu\s+)?app|desde\s+app",
+        medio_pago.lower(),
+    ):
+        return None, "sin_medio_pago_explicito"
 
     # Tipo: si un lado dice "descuento" y el otro "reintegro", poner "reintegro"
     combined_low = f"{low_card} {low_legal}"
@@ -547,9 +562,13 @@ def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any]
     if not is_dia_image_mode:
         if re.search(r"jubilados|pensionados", low_card) and not re.search(r"adicional\s+(?:si\s+sos\s+|para\s+)?jubilado", low_card):
             cond_parts.append("Jubilados y pensionados")
-        if re.search(r"plan\s+sueldo|cobren\s+sus\s+haberes", low_card):
+        if re.search(r"plan\s+sueldo\s+plus", low_card):
+            cond_parts.append("Plan Sueldo Plus")
+        elif re.search(r"plan\s+sueldo|cobren\s+sus\s+haberes", low_card):
             cond_parts.append("Plan Sueldo")
-        if re.search(r"\banses\b", low_card):
+        if re.search(r"anses.*mayor(?:es)?\s+de\s+60|mayor(?:es)?\s+de\s+60.*anses", low_card):
+            cond_parts.append("Beneficiarios ANSES o mayores de 60 años")
+        elif re.search(r"\banses\b", low_card):
             cond_parts.append("Beneficiarios ANSES")
         if re.search(r"empleados\s+p[uú]blicos|municipales\s+y\s+provinciales", low_card):
             cond_parts.append("Empleados Públicos")
@@ -625,7 +644,7 @@ def scrape_carrefour(ctx: BrowserContext) -> list[dict[str, Any]]:
                     card_days_text: lines[0] || '',
                     card_bank_text: cardPart,
                     card_bank_hint: imgsTxt,
-                    card_medio_pago: lines.slice(2).join(' · ').slice(0, 160),
+                    card_medio_pago: lines.slice(2).join(' · '),
                     legal_text: (parts.slice(1).join(' ') || '').trim(),
                     link: location.href,
                 });
@@ -732,7 +751,7 @@ def scrape_jumbo() -> list[dict[str, Any]]:
             "card_text": card_text,
             "card_bank_hint": bank_hint,
             "card_days": days,
-            "card_medio_pago": medio_jumbo[:160],
+            "card_medio_pago": medio_jumbo,
             "legal_text": legals,
             "forced_end_date": forced_end,
             "forced_start_date": forced_start,
@@ -780,7 +799,7 @@ def scrape_changomas() -> list[dict[str, Any]]:
             "card_bank_text": f"{title} {sub}",
             "card_bank_hint": img_card,
             "card_days": days,
-            "card_medio_pago": clean_text(f"{title} · {sub}")[:160],
+            "card_medio_pago": clean_text(f"{title} · {sub}"),
             "legal_text": legal,
             "forced_end_date": forced_end,
             "forced_start_date": forced_start,
@@ -872,7 +891,7 @@ def scrape_coto(ctx: BrowserContext) -> list[dict[str, Any]]:
                         "card_bank_text": txt,
                         "card_bank_hint": item["imgs"],
                         "card_days": [day_word] if day_word else [],
-                        "card_medio_pago": txt[:160],
+                        "card_medio_pago": txt,
                         "legal_text": matched_legal,
                         "link": url,
                     })

@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-26T14:28:28.801378-03:00",
-  "total_visibles": 31,
-  "total_ocultas": 169,
+  "generated_at": "2026-12-26T14:40:51.117838-03:00",
+  "total_visibles": 28,
+  "total_ocultas": 172,
   "ocultas": [
     {
       "super": "Carrefour",
@@ -22,6 +22,11 @@
       "super": "Carrefour",
       "card_preview": "Todos los Miércoles de Diciembre Comprando en: 15% de Ahorro 15% de Ahorro con tarjeta de débito y en un pago con tarjeta de credito Visa, M",
       "motivo": "porcentaje_contradictorio (15% vs 20%)"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Lunes y Martes de Diciembre Comprando en: 15% de descuento 15% de descuento en tu compra. ¡Sin tope! y en el acto No acumulable con otras pr",
+      "motivo": "sin_medio_pago_explicito"
     },
     {
       "super": "Carrefour",
@@ -91,7 +96,7 @@
     {
       "super": "Dia",
       "card_preview": "ONLINE TIENDAS Ver Legales",
-      "motivo": "sin_medio_pago"
+      "motivo": "sin_medio_pago_explicito"
     },
     {
       "super": "Dia",
@@ -106,12 +111,12 @@
     {
       "super": "Dia",
       "card_preview": "ONLINE TIENDAS Ver Legales",
-      "motivo": "sin_medio_pago"
+      "motivo": "sin_medio_pago_explicito"
     },
     {
       "super": "Dia",
       "card_preview": "ONLINE TIENDAS Ver Legales",
-      "motivo": "sin_medio_pago"
+      "motivo": "sin_medio_pago_explicito"
     },
     {
       "super": "Dia",
@@ -146,7 +151,7 @@
     {
       "super": "Dia",
       "card_preview": "TIENDAS Ver Legales",
-      "motivo": "sin_medio_pago"
+      "motivo": "sin_medio_pago_explicito"
     },
     {
       "super": "Dia",
@@ -166,7 +171,7 @@
     {
       "super": "Dia",
       "card_preview": "TIENDAS Ver Legales",
-      "motivo": "sin_medio_pago"
+      "motivo": "sin_medio_pago_explicito"
     },
     {
       "super": "Dia",
@@ -266,12 +271,12 @@
     {
       "super": "Jumbo",
       "card_preview": "25.00% Válido en compras presenciales. Promoción válida los lunes desde el 02/02/26 hasta el 30/04/26. Quedan excluidas aquellas tarjetas de",
-      "motivo": "vencida (2026-04-30)"
+      "motivo": "legal_limita_otro_banco (MODO)"
     },
     {
       "super": "Jumbo",
       "card_preview": "18.00% y 12 PROMOCIÓN VÁLIDA DEL 11/05/2025 AL 17/05/2026 INCLUSIVE. No incluye pequeños electros, calefacción y ventilación.",
-      "motivo": "vencida (2026-05-17)"
+      "motivo": "legal_limita_otro_banco (MODO)"
     },
     {
       "super": "Jumbo",
@@ -744,6 +749,11 @@
       "motivo": "solo_online"
     },
     {
+      "super": "Jumbo",
+      "card_preview": "30.00% % PUBLICIDAD CARTERA CONSUMO. PROMOCIÓN VÁLIDA EN LA REPÚBLICA ARGENTINA COMPRANDO DE FORMA PRESENCIAL Y ONLINE LOS MIÉRCOLES 23/12/2",
+      "motivo": "legal_limita_otro_banco (MODO)"
+    },
+    {
       "super": "ChangoMas",
       "card_preview": "30% Plan Épico - Con Crédito NaranjaX o débito Visa Tope: $12.000 semanal. (NX3)* Todos los Martes",
       "motivo": "porcentaje_contradictorio (30% vs 20%)"
@@ -842,6 +852,11 @@
       "super": "ChangoMas",
       "card_preview": "30% Con Singular Crédito Visa y MasterCard Tope: $15.000 mensual. (P3)* Todos los sábados",
       "motivo": "porcentaje_contradictorio (30% vs 15%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "30% Con Tarjeta de débito y crédito Visa Tope: $25.000 por cliente (H23)* Miércoles 23 y 30 de diciembre",
+      "motivo": "legal_limita_otro_banco (MODO)"
     },
     {
       "super": "ChangoMas",
