@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Bot diario de promociones bancarias y billeteras (5 supermercados, presencial CABA/GBA).
-Totalmente aislado del bot de precios SEPA.
-Lee los 5 sitios oficiales respetando robots.txt, aplica reglas estrictas de
-consistencia tarjeta vs. legal y guarda data/promos.json + data/promos_registro.json.
+Bot diario de promociones bancarias y billeteras (5 supermercados, presencial CABA/GBA) - v2.
+Regla central: copiar banco, días, porcentaje, medio de pago, tope y mínimo de la TARJETA
+(en Día: banco del alt de imagen, resto del legal solo si está completo y claro).
+El legal se usa SOLO para: vencimiento, zona (CABA/GBA), sucursal, validar % y tope, y detectar Maxi/MasGo.
 """
 
 from __future__ import annotations
 
+import calendar
 import html as html_mod
 import json
 import re
@@ -45,7 +46,6 @@ JUMBO_DAY_MAP = {
     "1": "lunes", "2": "martes", "3": "miércoles", "4": "jueves",
     "5": "viernes", "6": "sábado", "7": "domingo", "0": "domingo",
 }
-
 MONTHS_ES = {
     "enero": 1, "febrero": 2, "marzo": 3, "abril": 4,
     "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
@@ -95,8 +95,7 @@ def check_robots_allowed(url: str) -> tuple[bool, str]:
             continue
         low = line.lower()
         if low.startswith("user-agent:"):
-            agent = line.split(":", 1)[1].strip().lower()
-            in_star = agent == "*"
+            in_star = line.split(":", 1)[1].strip().lower() == "*"
         elif in_star and low.startswith("disallow:"):
             path = line.split(":", 1)[1].strip()
             if path:
@@ -159,7 +158,6 @@ def parse_dates_from_text(text: str, ref_year: int) -> tuple[date | None, date |
         except ValueError:
             pass
 
-    # "meses de noviembre y diciembre de 2026"
     for m in re.finditer(
         r"mes(?:es)?\s+de\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre)(?:\s+y\s+(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre))?\s+(?:de|del)\s+(\d{4})",
         text,
@@ -170,7 +168,6 @@ def parse_dates_from_text(text: str, ref_year: int) -> tuple[date | None, date |
         y = int(m.group(3))
         if not (2024 <= y <= 2030):
             continue
-        import calendar
         last_day = calendar.monthrange(y, mo2)[1]
         found.append(date(y, mo1, 1))
         found.append(date(y, mo2, last_day))
@@ -179,7 +176,6 @@ def parse_dates_from_text(text: str, ref_year: int) -> tuple[date | None, date |
         return None, None
     mn, mx = min(found), max(found)
     if mn == mx:
-        # Si solo figura una fecha (ej. "hasta el 31/12/2026"), es vencimiento y no fecha de inicio
         return None, mx
     return mn, mx
 
@@ -238,13 +234,14 @@ def extract_tope(text: str) -> tuple[str | None, int | None, str | None]:
         return "Sin tope", 0, "sin_tope"
 
     m = re.search(
-        r"(?:tope(?:\s+(?:m[aá]ximo|de\s+(?:reintegro|descuento|devoluci[oó]n)|mensual|semanal|diario|\u00fanico))*\s*(?:de|:|hasta)?\s*\$\s*([\d\.]+))|"
+        r"(?:tope[^$\d]{0,55}\$\s*([\d\.]+))|"
+        r"(?:tope\s+([\d\.]{4,}))|"
         r"(?:\$\s*([\d\.]+)\s*(?:de\s+tope|por\s+(?:mes|semana|d[ií]a|transacci[oó]n|evento|s[aá]bado|mi[eé]rcoles|fin\s+de\s+semana)))",
         low,
     )
     if not m:
         return None, None, None
-    num_str = (m.group(1) or m.group(2) or "").replace(".", "")
+    num_str = (m.group(1) or m.group(2) or m.group(3) or "").replace(".", "")
     monto = int(num_str) if num_str.isdigit() else None
     ctx = low[max(0, m.start() - 20) : min(len(low), m.end() + 55)]
     freq = None
@@ -276,10 +273,10 @@ def extract_compra_minima(text: str) -> str | None:
     if not text:
         return None
     low = text.lower()
-    if re.search(r"sin\s+m[ií]nimo\s+de\s+compra|sin\s+compra\s+m[ií]nima", low):
+    if re.search(r"sin\s+m[ií]nimo\s+de\s+compra|sin\s+compra\s+m[ií]nima|\bsin\s+m[ií]nimo\b", low):
         return "Sin mínimo"
     m = re.search(
-        r"(?:compra\s+m[ií]nima|compras?\s+(?:iguales\s+o\s+)?(?:superiores|mayores)\s+a|a\s+partir\s+de)\s*(?:de\s*)?\$\s*([\d\.]+)",
+        r"(?:compra\s+m[ií]nima|m[ií]nimo\s+(?:de\s+)?compra|compras?\s+(?:iguales\s+o\s+)?(?:superiores|mayores)\s+a|a\s+partir\s+de)\s*(?:de|:)?\s*\$?\s*([\d\.]{4,})",
         low,
     )
     if m:
@@ -288,19 +285,16 @@ def extract_compra_minima(text: str) -> str | None:
     return None
 
 
-def detect_tipo_beneficio(card_text: str, legal_text: str) -> str:
-    combined = f"{card_text} {legal_text}".lower()
-    if re.search(r"reintegro|cashback|bonificaci[oó]n\s+en\s+(?:el\s+)?resumen|se\s+acreditar[aá]", combined):
-        return "reintegro"
-    return "descuento"
-
-
-def detect_banco_billetera(text: str) -> str:
-    low = text.lower()
-    rules = [
-        ("Cuenta DNI", r"cuenta\s*dni"),
+def detect_bank_from_card(card_text: str, img_hint: str = "") -> str | None:
+    """Detecta banco o billetera EXCLUSIVAMENTE a partir de la tarjeta (título/texto primero, luego logo). Nunca del legal."""
+    bank_wallet_rules = [
+        ("Club La Nación", r"club\s*la\s*naci[oó]n"),
+        ("CencoPay", r"cencopay"),
+        ("Carrefour Banco", r"carrefour[\s_-]*banco|tarjeta\s*carrefour|cuenta\s*digital\s*(?:de\s*)?carrefour"),
+        ("Mi Carrefour", r"mi\s*carrefour"),
         ("Banco Provincia", r"banco\s*(?:de\s*la\s*)?provincia"),
-        ("Banco Nación", r"banco\s*naci[oó]n|\bbna\+?\b"),
+        ("Cuenta DNI", r"cuenta[\s_-]*dni"),
+        ("Banco Nación", r"banco\s*(?:de\s*la\s*)?naci[oó]n|\bbna\+?\b"),
         ("Banco Ciudad", r"banco\s*ciudad|\bbuepp\b"),
         ("Banco Credicoop", r"credicoop"),
         ("Banco Galicia", r"galicia"),
@@ -315,76 +309,151 @@ def detect_banco_billetera(text: str) -> str:
         ("Banco Columbia", r"columbia"),
         ("Banco Supervielle", r"supervielle"),
         ("Banco del Sol", r"banco\s*del\s*sol"),
-        ("Mercado Pago", r"mercado\s*pago"),
+        ("Banco Entre Ríos", r"entre\s*r[ií]os"),
+        ("Mercado Pago", r"mercado[\s_-]*pago"),
         ("MODO", r"\bmodo\b"),
-        ("Personal Pay", r"personal\s*pay"),
-        ("Naranja X", r"naranja\s*x"),
-        ("CencoPay", r"cencopay"),
-        ("Carrefour Banco", r"carrefour\s*banco|tarjeta\s*carrefour|cuenta\s*digital\s*carrefour"),
-        ("Mi Carrefour", r"mi\s*carrefour"),
-        ("Club La Nación", r"club\s*la\s*naci[oó]n"),
-        ("Comunidad Coto", r"comunidad\s*coto"),
+        ("Personal Pay", r"personal[\s_-]*pay"),
+        ("Naranja X", r"naranja[\s_-]*x|\bnaranja\b"),
+        ("Comunidad Coto", r"comunidad"),
         ("MâsClub", r"m[aâ]s\s*club|masclub"),
+        ("Ciudadanía Porteña", r"ciudadan[ií]a\s*porte[nñ]a|tarjeta\s*ba"),
+        ("Credicuotas", r"credicuotas"),
+    ]
+    segment_network_rules = [
         ("ANSES", r"\banses\b"),
         ("Jubilados", r"jubilados|pensionados"),
-        ("Ciudadanía Porteña", r"ciudadan[ií]a\s*porte[nñ]a"),
         ("Empleados Públicos", r"empleados\s*p[uú]blicos|municipales\s*y\s*provinciales"),
         ("American Express", r"american\s*express|\bamex\b"),
         ("Visa NFC", r"visa.*nfc|nfc.*visa"),
-        ("Credicuotas", r"credicuotas"),
     ]
-    for label, pat in rules:
-        if re.search(pat, low):
-            return label
-    return "Otro"
+    # 1ra pasada: bancos/billeteras en texto o logo
+    for source in (card_text, img_hint):
+        low = (source or "").lower()
+        if not low:
+            continue
+        for label, pat in bank_wallet_rules:
+            if re.search(pat, low):
+                return label
+    # 2da pasada: nombres de archivos de logo en Coto/Carrefour
+    low_img = (img_hint or "").lower()
+    if "isologo" in low_img:
+        return "Banco Provincia"
+    if "ciudad" in low_img:
+        return "Banco Ciudad"
+    if "_mp" in low_img or "logo_mp" in low_img:
+        return "Mercado Pago"
+    # 3ra pasada: segmentos/redes (Jubilados, ANSES, Visa NFC, Amex) si no hubo banco específico
+    for source in (card_text, img_hint):
+        low = (source or "").lower()
+        if not low:
+            continue
+        for label, pat in segment_network_rules:
+            if re.search(pat, low):
+                return label
+    return None
+
+
+def is_outside_caba_gba(legal_text: str) -> bool:
+    """Regla 5: si el legal limita la promo a otras ciudades o provincias (ej. Jumbo Rosario, Empleados Públicos interior), excluir."""
+    low = (legal_text or "").lower()
+    if not low:
+        return False
+    # Casos explícitos de alcance acotado al interior sin CABA/GBA
+    interior_only_patterns = [
+        r"jumbo\s+rosario",
+        r"jumbo\s+nuevocentro",
+        r"venado\s+tuerto",
+        r"exclusivo\s+(?:en\s+)?tiendas\s+de\s+entre\s+r[ií]os",
+        r"solo\s+para\s+tiendas\s+de\s+corrientes",
+        r"club\s+r[ií]o\s+negro",
+        r"club\s+la\s+gaceta",
+        r"andes\s+pass",
+        r"club\s+la\s+voz",
+        r"club\s+la\s+capital",
+        r"v[aá]lid[oa]\s+[uú]nicamente\s+en\s+(?:las\s+)?(?:sucursales|tiendas)\s+de\s+(?!caba|buenos\s+aires|amba|gran\s+buenos\s+aires)",
+        r"exclusivo\s+(?:para\s+)?(?:sucursales|tiendas)\s+de\s+(?:c[oó]rdoba|mendoza|tucum[aá]n|rosario|santa\s+fe|salta|jujuy|neuqu[eé]n|mar\s+del\s+plata)",
+    ]
+    if any(re.search(p, low) for p in interior_only_patterns):
+        if not re.search(r"\bcaba\b|capital\s+federal|\bgba\b|gran\s+buenos\s+aires|rep[uú]blica\s+argentina|todo\s+el\s+pa[ií]s", low):
+            return True
+    # Empleados públicos Carrefour: lista ciudades/provincias del interior sin CABA ni PBA/GBA
+    if "empleados" in low and ("provincias" in low or "municipales" in low or "públicos" in low):
+        if not re.search(r"\bcaba\b|capital\s+federal|\bgba\b|gran\s+buenos\s+aires|provincia\s+de\s+buenos\s+aires|buenos\s+aires", low):
+            return True
+    return False
 
 
 def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any] | None, str | None]:
     super_name = raw["super"]
     card_text = clean_text(raw.get("card_text", ""))
     legal_text = clean_text(raw.get("legal_text", ""))
-    full_text = f"{card_text} {legal_text}"
-    low_full = full_text.lower()
     low_card = card_text.lower()
     low_legal = legal_text.lower()
+    is_dia_image_mode = bool(raw.get("is_dia_image_mode"))
 
+    # 1. Banco o billetera SOLO de la tarjeta (logo / título / campo propio). Nunca del legal.
+    banco = raw.get("card_bank") or detect_bank_from_card(
+        raw.get("card_bank_text", "") or card_text,
+        raw.get("card_bank_hint", ""),
+    )
+    if not banco:
+        return None, "sin_banco_en_tarjeta"
+
+    # Cuotas sin interés (sin % descuento) -> excluir
     if re.search(r"cuotas\s+sin\s+inter[eé]s", low_card) and not extract_percentage(card_text):
         return None, "solo_cuotas_sin_interes"
-    if re.search(r"exclusivo\s+online|solo\s+online|no\s+aplica\s+para\s+venta\s+presencial|no\s+v[aá]lido\s+en\s+tiendas|no\s+v[aá]lido\s+en\s+sucursales", low_full) and not re.search(r"presencial|sucursales|hipermercados|tiendas\s+f[ií]sicas|locales\s+habilitados", low_legal):
-        return None, "solo_online"
-    if re.search(r"exclusivo\s+(?:en\s+)?tiendas\s+de\s+entre\s+r[ií]os|solo\s+para\s+tiendas\s+de\s+corrientes|c[oó]rdoba.*santiago\s+del\s+estero.*tucum[aá]n|club\s+r[ií]o\s+negro|club\s+la\s+gaceta|andes\s+pass|club\s+la\s+voz|club\s+la\s+capital|venado\s+tuerto|mardel\s+plata|mar\s+del\s+plata", low_full) and not re.search(r"\bcaba\b|\bgba\b|buenos\s+aires|rep[uú]blica\s+argentina|todo\s+el\s+pa[ií]s", low_full):
+
+    # Legal: verificar si vale en sucursal (excluir solo online)
+    if re.search(r"exclusivo\s+online|solo\s+online|no\s+aplica\s+para\s+venta\s+presencial|no\s+v[aá]lido\s+en\s+tiendas|no\s+v[aá]lido\s+en\s+sucursales", f"{low_card} {low_legal}"):
+        if not re.search(r"presencial|sucursales|hipermercados|tiendas\s+f[ií]sicas|locales\s+habilitados", low_legal):
+            return None, "solo_online"
+
+    # Legal: verificar zona CABA/GBA (Regla 5)
+    if is_outside_caba_gba(legal_text):
         return None, "fuera_de_caba_gba"
 
-    banco_card = detect_banco_billetera(card_text)
-    banco_legal = detect_banco_billetera(legal_text)
-    if legal_text and banco_card != "Otro" and banco_legal != "Otro":
-        if (banco_card == "Ciudadanía Porteña" and banco_legal == "Naranja X") or (
-            banco_card == "Banco Credicoop" and "visa nfc" in low_legal and "credicoop" not in low_legal
+    # Legal: detectar si el legal pertenece a otra promo
+    if legal_text:
+        if (banco == "Ciudadanía Porteña" and "naranja x" in low_legal) or (
+            banco == "Banco Credicoop" and "visa nfc" in low_legal and "credicoop" not in low_legal
         ):
             return None, "legal_otra_promo"
+        if super_name == "Carrefour" and banco == "Mercado Pago" and "no válida" in low_legal and "aplicación de mercado pago" in low_legal:
+            return None, "legal_contradictorio_mercado_pago"
 
-    # Carrefour MP jueves legal contradictorio
-    if super_name == "Carrefour" and "mercado pago" in low_card and "no válida" in low_legal and "aplicación de mercado pago" in low_legal:
-        return None, "legal_contradictorio_mercado_pago"
+    # 2. Días: solo del encabezado / campo días de la tarjeta (en Día: del legal)
+    if is_dia_image_mode:
+        dias = extract_days_of_week(legal_text)
+    else:
+        dias = raw.get("card_days") or extract_days_of_week(raw.get("card_days_text", "") or card_text)
+    if not dias:
+        return None, "sin_dias_en_tarjeta"
 
-    pct_card = extract_percentage(card_text) if not raw.get("skip_card_pct") else None
+    # 3. Porcentaje: de la tarjeta (en Día: del legal), y comprobar que el legal no contradiga
+    pct_card = None if is_dia_image_mode else extract_percentage(card_text)
     pct_legal = extract_percentage(legal_text)
-    if super_name == "Dia" and pct_legal is None:
-        return None, "falta_porcentaje_en_legal"
-    if pct_card is None and pct_legal is None:
-        return None, "falta_porcentaje"
-    if pct_card is not None and pct_legal is not None and pct_card != pct_legal:
-        return None, f"porcentaje_contradictorio ({pct_card}% vs {pct_legal}%)"
-    porcentaje = pct_legal if pct_legal is not None else pct_card
+    if is_dia_image_mode:
+        if pct_legal is None:
+            return None, "falta_porcentaje_en_legal"
+        porcentaje = pct_legal
+    else:
+        if pct_card is None:
+            return None, "falta_porcentaje_en_tarjeta"
+        if pct_legal is not None and pct_card != pct_legal:
+            return None, f"porcentaje_contradictorio ({pct_card}% vs {pct_legal}%)"
+        porcentaje = pct_card
 
-    tope_card_lbl, tope_card_m, tope_card_f = extract_tope(card_text)
+    # 4. Tope: copiar de la tarjeta (en Día: del legal), validar contra legal si ambos informan
+    tope_card_lbl, tope_card_m, tope_card_f = (None, None, None) if is_dia_image_mode else extract_tope(card_text)
     tope_legal_lbl, tope_legal_m, tope_legal_f = extract_tope(legal_text)
-    if tope_card_m is not None and tope_legal_m is not None and tope_card_m != tope_legal_m:
-        return None, f"tope_monto_contradictorio ({tope_card_m} vs {tope_legal_m})"
-    if tope_card_f is not None and tope_legal_f is not None and tope_card_f != tope_legal_f:
-        return None, f"tope_frecuencia_contradictoria ({tope_card_f} vs {tope_legal_f})"
-    tope_final = tope_legal_lbl or tope_card_lbl or "no informado"
+    if not is_dia_image_mode:
+        if tope_card_m is not None and tope_legal_m is not None and tope_card_m != tope_legal_m:
+            return None, f"tope_monto_contradictorio ({tope_card_m} vs {tope_legal_m})"
+        if tope_card_f is not None and tope_legal_f is not None and tope_card_f != tope_legal_f:
+            return None, f"tope_frecuencia_contradictoria ({tope_card_f} vs {tope_legal_f})"
+    tope_final = (tope_legal_lbl if is_dia_image_mode else (tope_card_lbl or tope_legal_lbl)) or "no informado"
 
+    # 5. Vencimiento: del legal (o campo propio de fin de vigencia)
     ini_card, fin_card = parse_dates_from_text(card_text, today.year)
     ini_legal, fin_legal = parse_dates_from_text(legal_text, today.year)
     if raw.get("forced_end_date"):
@@ -397,23 +466,16 @@ def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any]
         return None, "sin_vencimiento"
     if vencimiento < today:
         return None, f"vencida ({vencimiento.isoformat()})"
-
     if fin_card is not None and fin_legal is not None and fin_card != fin_legal:
         return None, f"fecha_fin_contradictoria ({fin_card.isoformat()} vs {fin_legal.isoformat()})"
-
     if ini_card is not None and today < ini_card:
         return None, f"no_iniciada_card ({ini_card.isoformat()})"
     if ini_legal is not None and today < ini_legal:
         return None, f"no_iniciada_legal ({ini_legal.isoformat()})"
 
-    dias = raw.get("forced_days") or extract_days_of_week(legal_text) or extract_days_of_week(card_text)
-    if not dias and raw.get("day_hint"):
-        dias = [raw["day_hint"]]
-
-    compra_min = extract_compra_minima(legal_text) or extract_compra_minima(card_text) or "no informado"
-
-    medio_pago = "no informado"
-    if legal_text:
+    # 6. Medio de pago y compra mínima: copiar texto de la tarjeta tal cual (en Día: del legal)
+    if is_dia_image_mode:
+        medio_pago = "no informado"
         m_mp = re.search(
             r"(?:abonando|pagando|compras\s+realizadas|v[aá]lido\s+para\s+pagos)\s+(?:exclusivamente\s+)?(?:con|a\s+trav[eé]s\s+de|mediante)\s+([^.;]{8,140})",
             legal_text,
@@ -421,41 +483,47 @@ def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any]
         )
         if m_mp:
             medio_pago = clean_text(m_mp.group(1))
-    if medio_pago == "no informado" and card_text:
-        medio_pago = clean_text(card_text[:120])
+        compra_min = extract_compra_minima(legal_text) or "no informado"
+    else:
+        medio_pago = clean_text(raw.get("card_medio_pago") or card_text[:140]) or "no informado"
+        compra_min = extract_compra_minima(card_text) or extract_compra_minima(legal_text) or "no informado"
 
+    # Tipo: si un lado dice "descuento" y el otro "reintegro", poner "reintegro"
+    combined_low = f"{low_card} {low_legal}"
+    tipo = "reintegro" if re.search(r"reintegro|cashback|bonificaci[oó]n\s+en\s+(?:el\s+)?resumen", combined_low) else "descuento"
+
+    # Solo Maxi o MasGo (detectado en legal/tarjeta)
+    solo_formato = None
+    if super_name == "Carrefour" and re.search(r"exclusiv[oa][^.\n]{0,40}carrefour\s+maxi", combined_low):
+        solo_formato = "Carrefour Maxi"
+    elif super_name == "ChangoMas" and (
+        re.search(r"exclusiv[oa]\s+(?:en\s+)?(?:todas\s+las\s+)?(?:tiendas|locales)?\s*(?:f[ií]sicas\s+)?masgo", combined_low)
+        or (re.search(r"\bmasgo\b", combined_low) and not re.search(r"changom[aâ]s", combined_low))
+    ):
+        solo_formato = "MasGo"
+
+    # Exclusiones y condición especial (solo si figuran claras)
     exclusiones = "no informado"
-    m_exc = re.search(r"(?:se\s+)?excluy(?:e|en)\s*:?\s*([^.]{10,220})", legal_text, re.I)
+    m_exc = re.search(r"(?:se\s+)?excluy(?:e|en)\s*:?\s*([^.]{10,200})", legal_text, re.I)
     if not m_exc:
-        m_exc = re.search(r"no\s+(?:aplica|incluye|v[aá]lido)\s+(?:para\s+)?([^.]{10,220})", legal_text, re.I)
+        m_exc = re.search(r"no\s+(?:aplica|incluye|v[aá]lido)\s+(?:para\s+)?([^.]{10,200})", legal_text, re.I)
     if m_exc:
         exclusiones = clean_text(m_exc.group(1))
 
     cond_parts: list[str] = []
-    if re.search(r"jubilados|pensionados", low_full):
+    if re.search(r"jubilados|pensionados", combined_low):
         cond_parts.append("Jubilados y pensionados")
-    if re.search(r"plan\s+sueldo|cobren\s+sus\s+haberes|sueldo", low_full):
-        cond_parts.append("Plan Sueldo / haberes")
-    if re.search(r"\banses\b", low_full):
+    if re.search(r"plan\s+sueldo|cobren\s+sus\s+haberes", combined_low):
+        cond_parts.append("Plan Sueldo")
+    if re.search(r"\banses\b", combined_low):
         cond_parts.append("Beneficiarios ANSES")
-    if re.search(r"plan\s+[eé]pico", low_full):
+    if re.search(r"plan\s+[eé]pico", combined_low):
         cond_parts.append("Plan Épico")
-    elif re.search(r"plan\s+turbo", low_full):
+    elif re.search(r"plan\s+turbo", combined_low):
         cond_parts.append("Plan Turbo")
-    elif re.search(r"plan\s+inicial", low_full):
+    elif re.search(r"plan\s+inicial", combined_low):
         cond_parts.append("Plan Inicial")
-    if re.search(r"android.*nfc|nfc.*android", low_full):
-        cond_parts.append("Solo Android NFC")
     condicion_especial = "; ".join(cond_parts) if cond_parts else "no informado"
-
-    solo_formato = None
-    if super_name == "Carrefour" and re.search(r"exclusiv[oa]\s+(?:en\s+)?(?:tiendas|sucursales|locales)?\s*carrefour\s+maxi", low_full):
-        solo_formato = "Carrefour Maxi"
-    elif super_name == "ChangoMas" and re.search(r"exclusiv[oa]\s+(?:en\s+)?(?:tiendas|locales)?\s*(?:f[ií]sicas\s+)?masgo", low_full):
-        solo_formato = "MasGo"
-
-    tipo = detect_tipo_beneficio(card_text, legal_text)
-    banco = raw.get("forced_bank") or (banco_legal if banco_legal != "Otro" else banco_card)
 
     return {
         "super": super_name,
@@ -463,7 +531,7 @@ def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any]
         "tipo": tipo,
         "porcentaje": porcentaje,
         "medio_pago": medio_pago,
-        "dias": dias if dias else list(DAY_NAMES),
+        "dias": dias,
         "tope": tope_final,
         "compra_minima": compra_min,
         "exclusiones": exclusiones,
@@ -487,7 +555,7 @@ def scrape_carrefour(ctx: BrowserContext) -> list[dict[str, Any]]:
             page.wait_for_timeout(1000)
         page.wait_for_timeout(1500)
 
-        raw_cards = page.evaluate("""async () => {
+        return page.evaluate("""async () => {
             const btns = [...document.querySelectorAll('button, [role="button"], a')].filter(b => /^ver legal$/i.test((b.innerText || '').trim()));
             for (const b of btns) { try { b.click(); } catch {} }
             await new Promise(r => setTimeout(r, 900));
@@ -497,11 +565,13 @@ def scrape_carrefour(ctx: BrowserContext) -> list[dict[str, Any]]:
             for (const b of legalBtns) {
                 let card = b.parentElement;
                 let chosen = null;
+                let imgsTxt = '';
                 for (let k = 0; k < 7 && card; k++) {
                     const t = (card.innerText || '').trim();
                     const parts = t.split(/(?:ver|ocultar) legal/i);
                     if (parts.length >= 2 && /%/.test(parts[0]) && parts[1].trim().length > 40 && t.length < 5000) {
                         chosen = t;
+                        imgsTxt = [...card.querySelectorAll('img')].map(im => (im.alt || '') + ' ' + (im.src || '').split('/').pop()).join(' ');
                         break;
                     }
                     card = card.parentElement;
@@ -511,16 +581,21 @@ def scrape_carrefour(ctx: BrowserContext) -> list[dict[str, Any]]:
                 if (seen.has(key)) continue;
                 seen.add(key);
                 const parts = chosen.split(/(?:ver|ocultar) legal/i);
+                const cardPart = (parts[0] || chosen).trim();
+                const lines = cardPart.split('\\n').map(s => s.trim()).filter(Boolean);
                 results.push({
                     super: 'Carrefour',
-                    card_text: (parts[0] || chosen).trim(),
+                    card_text: cardPart,
+                    card_days_text: lines[0] || '',
+                    card_bank_text: cardPart,
+                    card_bank_hint: imgsTxt,
+                    card_medio_pago: lines.slice(2).join(' · ').slice(0, 160),
                     legal_text: (parts.slice(1).join(' ') || '').trim(),
                     link: location.href,
                 });
             }
             return results;
         }""")
-        return raw_cards
     finally:
         page.close()
 
@@ -541,37 +616,43 @@ def scrape_dia(ctx: BrowserContext) -> list[dict[str, Any]]:
 
         results: list[dict[str, Any]] = []
         btns = page.locator("button, a").filter(has_text=re.compile(r"^Ver Legales$", re.I))
-        total = btns.count()
         seen = set()
-        for i in range(total):
+        for i in range(btns.count()):
             try:
                 btn = btns.nth(i)
-                card_text = btn.evaluate("el => (el.closest('div[class*=\"card\"]') || el.parentElement?.parentElement || el.parentElement)?.innerText || ''")
+                info = btn.evaluate("""el => {
+                    const card = el.closest('div[class*="card"]') || el.parentElement?.parentElement || el.parentElement;
+                    const imgs = [...(card?.querySelectorAll('img') || [])].map(i => i.alt || '').join(' ');
+                    return { cardText: (card?.innerText || '').trim(), imgAlt: imgs };
+                }""")
                 btn.click(timeout=4000)
                 page.wait_for_timeout(450)
                 legal_text = page.evaluate("""() => {
                     const m = document.querySelector('[class*="card_detail__modal"], [role="dialog"]');
                     return m ? m.innerText : '';
                 }""")
-                # Cerrar modal haciendo clic en su botón de cierre (o Escape)
                 closed = page.evaluate("""() => {
                     const m = document.querySelector('[class*="card_detail__modal"], [role="dialog"]');
                     if (!m) return false;
-                    const btn = m.querySelector('button, [role="button"], [class*="close"]');
-                    if (btn) { btn.click(); return true; }
+                    const closeBtn = m.querySelector('button, [role="button"], [class*="close"]');
+                    if (closeBtn) { closeBtn.click(); return true; }
                     return false;
                 }""")
                 if not closed:
                     page.keyboard.press("Escape")
                 page.wait_for_timeout(200)
-                sig = clean_text(card_text)[:80] + "|" + clean_text(legal_text)[:80]
+
+                # Regla 6: banco del texto alternativo de la imagen ("Promoción bancaria: <banco>")
+                alt_raw = re.sub(r"promoci[oó]n\s+bancaria\s*:\s*", "", info["imgAlt"], flags=re.I).strip()
+                sig = clean_text(alt_raw) + "|" + clean_text(legal_text)[:100]
                 if sig not in seen and legal_text:
                     seen.add(sig)
                     results.append({
                         "super": "Dia",
-                        "card_text": card_text,
+                        "is_dia_image_mode": True,
+                        "card_text": info["cardText"],
+                        "card_bank_hint": alt_raw,
                         "legal_text": legal_text,
-                        "skip_card_pct": True,  # En Día el % está en imagen; debe venir de Ver Legales
                         "link": url,
                     })
             except Exception:
@@ -593,14 +674,15 @@ def scrape_jumbo() -> list[dict[str, Any]]:
         if websites and not any("jumbo" in w for w in websites):
             continue
         disc_txt = str(it.get("discountText") or "")
+        if "cuota" in disc_txt.lower():
+            continue
         info = strip_html(str(it.get("info") or ""))
         legals = strip_html(str(it.get("legals") or ""))
         pct = str(it.get("discount") or "")
-        if "cuota" in disc_txt.lower():
-            continue
         card_text = f"{pct}% {disc_txt} {info}".strip()
+
         banks = it.get("banks") or []
-        bank_name = banks[0].get("name") if banks and isinstance(banks[0], dict) else None
+        bank_hint = " ".join(str(b.get("name") or "") + " " + str(b.get("refId") or "") for b in banks if isinstance(b, dict))
         days = [JUMBO_DAY_MAP[str(d)] for d in (it.get("days") or []) if str(d) in JUMBO_DAY_MAP]
 
         end_ts = int(it.get("dateEnd") or 0)
@@ -611,11 +693,12 @@ def scrape_jumbo() -> list[dict[str, Any]]:
         results.append({
             "super": "Jumbo",
             "card_text": card_text,
-            "legal_text": legals or info,
-            "forced_days": days,
+            "card_bank_hint": bank_hint,
+            "card_days": days,
+            "card_medio_pago": clean_text(f"{disc_txt} {info}")[:160],
+            "legal_text": legals,
             "forced_end_date": forced_end,
             "forced_start_date": forced_start,
-            "forced_bank": bank_name,
             "link": "https://www.jumbo.com.ar/descuentos-del-dia",
         })
     return results
@@ -627,7 +710,6 @@ def scrape_changomas() -> list[dict[str, Any]]:
     for it in items:
         if it.get("active") is False:
             continue
-        # Excluir solo online
         if it.get("ecommerce") and not (it.get("hyper") or it.get("market") or it.get("express") or it.get("maxi")):
             continue
         pct = it.get("discount_percentage")
@@ -637,31 +719,32 @@ def scrape_changomas() -> list[dict[str, Any]]:
         sub = strip_html(str(it.get("sub_title") or ""))
         valid_txt = strip_html(str(it.get("validText") or ""))
         legal = strip_html(str(it.get("legal") or ""))
+        img_card = str(it.get("img_card") or it.get("img") or "")
         card_text = f"{pct}% {title} {sub} {valid_txt}".strip()
 
-        days = []
-        for idx, eng in enumerate(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]):
-            if it.get(eng):
-                days.append(DAY_NAMES[idx])
+        days = [DAY_NAMES[idx] for idx, eng in enumerate(["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]) if it.get(eng)]
+        def parse_ar_iso(val: Any) -> date | None:
+            if not val:
+                return None
+            s = str(val).strip()
+            try:
+                if "T" in s:
+                    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(TZ_AR).date()
+                return date.fromisoformat(s[:10])
+            except ValueError:
+                return None
 
-        forced_end = None
-        forced_start = None
-        if it.get("active_to"):
-            try:
-                forced_end = date.fromisoformat(str(it["active_to"])[:10])
-            except ValueError:
-                pass
-        if it.get("active_from"):
-            try:
-                forced_start = date.fromisoformat(str(it["active_from"])[:10])
-            except ValueError:
-                pass
+        forced_end = parse_ar_iso(it.get("active_to"))
+        forced_start = parse_ar_iso(it.get("active_from"))
 
         results.append({
             "super": "ChangoMas",
             "card_text": card_text,
+            "card_bank_text": f"{title} {sub}",
+            "card_bank_hint": img_card,
+            "card_days": days,
+            "card_medio_pago": clean_text(f"{title} · {sub}")[:160],
             "legal_text": legal,
-            "forced_days": days,
             "forced_end_date": forced_end,
             "forced_start_date": forced_start,
             "link": "https://www.masonline.com.ar/promociones-bancarias",
@@ -671,36 +754,13 @@ def scrape_changomas() -> list[dict[str, Any]]:
 
 def scrape_coto(ctx: BrowserContext) -> list[dict[str, Any]]:
     term_json = fetch_json("https://www.coto.com.ar/sitios/cdigi/terminos-descuentos?format=json")
-    term_html = ""
-    for m in term_json.get("Main", []):
-        if m.get("content"):
-            term_html += "\n" + str(m["content"])
-
+    term_html = "".join("\n" + str(m["content"]) for m in term_json.get("Main", []) if m.get("content"))
     legal_blocks: list[tuple[str, str]] = []
     parts = re.split(r'<div[^>]*id=["\'](legal-[^"\']+)["\'][^>]*>', term_html, flags=re.I)
     for idx in range(1, len(parts) - 1, 2):
-        leg_id = parts[idx]
         leg_body = strip_html(parts[idx + 1].split("<!--")[0])
         if leg_body:
-            legal_blocks.append((leg_id.replace("-", " "), leg_body))
-
-    if not legal_blocks:
-        plain_terms = re.sub(r"<br\s*/?>", "\n", term_html, flags=re.I)
-        plain_terms = re.sub(r"</(?:p|div|h[1-6]|li|tr)>", "\n", plain_terms, flags=re.I)
-        plain_terms = html_mod.unescape(re.sub(r"<[^>]+>", " ", plain_terms))
-        lines = [clean_text(l) for l in plain_terms.splitlines() if clean_text(l)]
-        curr_title = ""
-        curr_body: list[str] = []
-        for ln in lines:
-            if len(ln) < 100 and ln.isupper() and any(k in ln for k in ("BANCO", "MODO", "MERCADO", "NARANJA", "ANSES", "JUBILADOS", "CIUDAD", "VISA", "COMUNIDAD", "SUPERAPP", "DESCUENTO", "PROGRAMA")):
-                if curr_title and curr_body:
-                    legal_blocks.append((curr_title, " ".join(curr_body)))
-                curr_title = ln
-                curr_body = []
-            else:
-                curr_body.append(ln)
-        if curr_title and curr_body:
-            legal_blocks.append((curr_title, " ".join(curr_body)))
+            legal_blocks.append((parts[idx].replace("-", " "), leg_body))
 
     url = "https://www.coto.com.ar/descuentos"
     page = ctx.new_page()
@@ -728,18 +788,16 @@ def scrape_coto(ctx: BrowserContext) -> list[dict[str, Any]]:
                     tab_texts.append(t)
             except Exception:
                 pass
-        if not tab_texts:
-            tab_texts = [""]
 
         for t_lbl in tab_texts[:7]:
             try:
-                if t_lbl:
-                    page.get_by_text(t_lbl, exact=True).first.click(timeout=3000)
-                    page.wait_for_timeout(900)
+                page.get_by_text(t_lbl, exact=True).first.click(timeout=3000)
+                page.wait_for_timeout(900)
                 cards = page.evaluate("""() => {
                     const out = [];
                     const els = [...document.querySelectorAll('div, article, li')];
                     for (const c of els) {
+                        if (c.offsetParent === null) continue;
                         const txt = (c.innerText || '').trim();
                         if (/%/.test(txt) && txt.length >= 45 && txt.length <= 700 && /descuento|reintegro/i.test(txt) && !/Sabado 26.*Domingo 27/i.test(txt)) {
                             const imgs = [...c.querySelectorAll('img')].map(im => (im.alt || '') + ' ' + (im.src || '').split('/').pop()).join(' ');
@@ -748,37 +806,37 @@ def scrape_coto(ctx: BrowserContext) -> list[dict[str, Any]]:
                     }
                     return out;
                 }""")
-                tab_label = t_lbl.lower().split()[0] if t_lbl else ""
+                day_word = DAY_ASCII.get(t_lbl.lower().split()[0], "")
                 for item in cards:
-                    raw_txt = item["txt"]
-                    imgs_txt = item["imgs"]
-                    txt = re.sub(r"^(?:L\s+M\s+M\s+J\s+V\s+S\s+D\s*)+", "", clean_text(raw_txt)).strip()
+                    txt = re.sub(r"^(?:L\s+M\s+M\s+J\s+V\s+S\s+D\s*)+", "", clean_text(item["txt"])).strip()
                     if re.search(r"\bOnline\b", txt) and not re.search(r"\bSucursal\b", txt):
                         continue
-                    sig = txt[:100]
+                    sig = f"{day_word}|{txt[:90]}"
                     if sig in seen_coto:
                         continue
                     seen_coto.add(sig)
-                    banco_c = detect_banco_billetera(f"{txt} {imgs_txt}")
+                    banco_c = detect_bank_from_card(txt, item["imgs"])
                     matched_legal = ""
-                    for lt, lb in legal_blocks:
-                        if "online" in lt.lower() and "presencial" not in lt.lower():
-                            continue
-                        if banco_c != "Otro" and banco_c.lower().split()[0] in lt.lower():
-                            matched_legal = lb
-                            break
-                    if not matched_legal:
+                    if banco_c:
+                        b_tok = banco_c.lower().split()[0]
                         for lt, lb in legal_blocks:
                             if "online" in lt.lower() and "presencial" not in lt.lower():
                                 continue
-                            if banco_c != "Otro" and banco_c.lower().split()[0] in lb[:180].lower():
+                            if b_tok in lt.lower():
                                 matched_legal = lb
                                 break
+                    # Si el legal indica días específicos (ej. "LOS DÍAS JUEVES"), validar que coincida con la pestaña actual
+                    legal_days = extract_days_of_week(matched_legal)
+                    if day_word and legal_days and day_word not in legal_days:
+                        continue
                     results.append({
                         "super": "Coto",
-                        "card_text": f"{banco_c} {txt}".strip() if banco_c != "Otro" else txt,
-                        "legal_text": matched_legal or txt,
-                        "day_hint": DAY_ASCII.get(tab_label, ""),
+                        "card_text": txt,
+                        "card_bank_text": txt,
+                        "card_bank_hint": item["imgs"],
+                        "card_days": [day_word] if day_word else [],
+                        "card_medio_pago": txt[:160],
+                        "legal_text": matched_legal,
                         "link": url,
                     })
             except Exception:
@@ -828,7 +886,6 @@ def main() -> int:
             allowed, r_msg = check_robots_allowed(url)
             prev_list = prev_promos_by_super.get(super_name, [])
             if not allowed:
-                print(f"[{super_name}] robots.txt bloqueó ({r_msg}) -> conservando anterior ({len(prev_list)})", flush=True)
                 final_promos.extend(prev_list)
                 fecha_lectura_por_super[super_name] = prev_dates.get(super_name, today_iso)
                 estado_por_super[super_name] = {"status": "robots_blocked_preserved", "count": len(prev_list), "detail": r_msg}
@@ -838,7 +895,7 @@ def main() -> int:
                 raw_list = fn()
                 kept: list[dict[str, Any]] = []
                 hidden: list[dict[str, Any]] = []
-                seen_keys = set()
+                by_dedup: dict[tuple, dict[str, Any]] = {}
 
                 for raw in raw_list:
                     norm, motivo = evaluate_raw_promo(raw, today)
@@ -853,14 +910,18 @@ def main() -> int:
                             norm["super"],
                             norm["banco_billetera"],
                             norm["porcentaje"],
-                            ",".join(sorted(norm["dias"])),
                             norm["tope"],
                             norm["solo_formato"] or "",
+                            norm["medio_pago"],
                         )
-                        if dedup_key not in seen_keys:
-                            seen_keys.add(dedup_key)
-                            kept.append(norm)
+                        if dedup_key in by_dedup:
+                            for d in norm["dias"]:
+                                if d not in by_dedup[dedup_key]["dias"]:
+                                    by_dedup[dedup_key]["dias"].append(d)
+                        else:
+                            by_dedup[dedup_key] = norm
 
+                kept = list(by_dedup.values())
                 prev_cnt = len(prev_list)
                 curr_cnt = len(kept)
                 drop_too_much = (not is_start_of_month) and prev_cnt > 0 and curr_cnt < (prev_cnt / 2)
