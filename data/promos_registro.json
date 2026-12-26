@@ -1,0 +1,752 @@
+{
+  "generated_at": "2026-12-26T13:20:36.916240-03:00",
+  "total_visibles": 50,
+  "total_ocultas": 149,
+  "ocultas": [
+    {
+      "super": "Carrefour",
+      "card_preview": "Todos los Jueves de Diciembre Comprando en: 20% De descuento 20% de descuento en un pago con Cuenta Digital de Carrefour Banco Descuento apl",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Comprando todos los Jueves de Diciembre Comprando en: 20% de descuento 20% de descuento en un pago con tarjeta de crédito de Carrefour Banco",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Lunes 21 y Lunes 28 de Diciembre Comprando en: 10% de Ahorro 10% de descuento en tu compra ¡Sin Tope! Exclusivo con dinero en cuenta. Ver ex",
+      "motivo": "fecha_fin_contradictoria (2026-12-28 vs 2026-12-31)"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Todos los Miércoles de Diciembre Comprando en: 15% de Ahorro 15% de Ahorro con tarjeta de débito y en un pago con tarjeta de credito Visa, M",
+      "motivo": "porcentaje_contradictorio (15% vs 20%)"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Todos los jueves de Diciembre Comprando en: 15% de descuento Si sos empleado/a público todos los jueves En Alimentos secos, Congelados, Láct",
+      "motivo": "fuera_de_caba_gba"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Todos los Miércoles de Diciembre Comprando en: 30% de Ahorro 30% de Ahorro con tarjeta de débito y en un pago con tarjeta de credito Visa, M",
+      "motivo": "porcentaje_contradictorio (30% vs 20%)"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Diciembre Comprando en: 20% de descuento 20% de descuento en un pago con tarj",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Comprando los días Lunes, Miércoles, Viernes, Sábado y Domingos de Diciembre Comprando en: 15% de descuento 15% de descuento en tu compra de",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Jueves de Diciembre Comprando en: 10% de descuento 10% OFF Todos los Medios de Pago - EXCLUSIVO ONLINE Tope de descuento de $8000 por semana",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Diciembre Comprando en: 35% de descuento 35% de descuento en un pago con tarj",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Diciembre Comprando en: 25% De descuento 25% de descuento en un pago con tarj",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Martes a Domingo de Diciembre Comprando en: 10% de descuento 10% de descuento con Club LA NACION (Solo Entrega Inmediata) ¡Sin Tope!",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE Ver Legales",
+      "motivo": "falta_porcentaje_en_legal"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "falta_porcentaje_en_legal"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "falta_porcentaje_en_legal"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "vencida (2026-12-13)"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "falta_porcentaje_en_legal"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "falta_porcentaje_en_legal"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "falta_porcentaje_en_legal"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "TIENDAS Ver Legales",
+      "motivo": "vencida (2026-11-30)"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "TIENDAS Ver Legales",
+      "motivo": "falta_porcentaje_en_legal"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "TIENDAS Ver Legales",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "TIENDAS Ver Legales",
+      "motivo": "vencida (2026-11-30)"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "TIENDAS Ver Legales",
+      "motivo": "falta_porcentaje_en_legal"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Mercado Pago 20% DE DESCUENTO Exclusivo en sucursales. Utilizando todos los medios de pago dentro de la app No válido para venta online (Cot",
+      "motivo": "porcentaje_contradictorio (20% vs 30%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "MODO 25% DE DESCUENTO Exclusivo en sucursales. Pagando con MODO desde la app de Ciudad con tarjetas de crédito del banco Tope de reintegro $",
+      "motivo": "porcentaje_contradictorio (25% vs 20%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "10% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de crédito y débito. Sin tope de reintegro. Aplican exclusiones. Ver legal",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "MODO 25% DE DESCUENTO Exclusivo en sucursales. Pagando con QR desde la app de tu banco o app MODO Sin tope de reintegro. Aplica para compras",
+      "motivo": "porcentaje_contradictorio (25% vs 20%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Banco Credicoop 30% DE DESCUENTO Exclusivo en sucursales. Abonando con tarjetas de débito y crédito Cabal y crédito Visa Credicoop exclusivo",
+      "motivo": "porcentaje_contradictorio (30% vs 25%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Banco Columbia 30% DE DESCUENTO Exclusivo en sucursales. Pagando con MODO desde la app de Columbia con tarjetas de débito y crédito del banc",
+      "motivo": "porcentaje_contradictorio (30% vs 25%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Banco Comafi 35% DE DESCUENTO Exclusivo en sucursales. Pagando con MODO desde la app de Comafi con tarjetas de débito y crédito del banco Si",
+      "motivo": "porcentaje_contradictorio (35% vs 25%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Ciudadanía Porteña 15% DE DESCUENTO Exclusivo en sucursales. Programa ciudadanía porteña Sin tope de reintegro. Aplican exclusiones. Ver leg",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Naranja X 30% DE DESCUENTO En un pago con tarjeta de crédito Naranja X o tarjeta Débito Naranja X VISA. Tope de reintegro $12.000 por semana",
+      "motivo": "porcentaje_contradictorio (30% vs 20%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Naranja X 25% DE DESCUENTO En un pago con tarjeta de crédito Naranja X o tarjeta Débito Naranja X VISA. Tope de reintegro $ 9.500 por semana",
+      "motivo": "porcentaje_contradictorio (25% vs 20%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Naranja X 20% DE DESCUENTO En un pago con tarjeta de crédito Naranja X o tarjeta Débito Naranja X VISA. Tope de reintegro: $3.000 por semana",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Comunidad Coto 20% DE DESCUENTO Exclusivo en sucursales. En un pago si sos miembro de nuestra Comunidad. Con todos los medios de pago Siendo",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Banco Columbia 30% DE DESCUENTO En un pago con tarjetas de crédito Visa y Mastercard. Sin tope de reintegro. Aplican exclusiones. Ver legale",
+      "motivo": "porcentaje_contradictorio (30% vs 25%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "20% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de Visa débito. Sin tope de reintegro. Aplican exclusiones. Ver legales. S",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "Mercado Pago 25% DE DESCUENTO Exclusivo en sucursales. Utilizando todos los medios de pago dentro de la app Sin tope de reintegro. Aplican e",
+      "motivo": "porcentaje_contradictorio (25% vs 30%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% PROMOCIÓN VÁLIDA TODOS LOS MIÉRCOLES DEL 1/03/2023 AL 30/06/2023. VÁLIDO PARA COMPRAS ABONADAS CON TARJETA PRESENTE O A TRAVÉS DE BIL",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% Realizando la compra en tienda o programando la entrega para el Día Martes - Valido para compras realizadas en Jumbo Rosario Valido p",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Válido en compras presenciales. Promoción válida los lunes desde el 02/02/26 hasta el 30/04/26. Quedan excluidas aquellas tarjetas de",
+      "motivo": "vencida (2026-04-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "18.00% y 12 PROMOCIÓN VÁLIDA DEL 11/05/2025 AL 17/05/2026 INCLUSIVE. No incluye pequeños electros, calefacción y ventilación.",
+      "motivo": "vencida (2026-05-17)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% VÁLIDO EXCLUSIVO EN COMPRA PRESENCIAL - LOCALES ADHERIDOS. PAGANDO A TRAVÉS DE LA APP HSBC ARGENTINA O APP MODO. Realizando tu compra",
+      "motivo": "vencida (2022-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Válido en Tiendas Físicas sólo por el jueves 30/01/2025. POR REINTEGRO - POR CUENTA POR DIA $8.000 para clientes no premium y $12.000",
+      "motivo": "vencida (2025-01-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% EXCLUSIVO PARA CLIENTES NO ADHERIDOS A PLANES DE SUSCRIPCION NARANJA X. 15% de reintegro pagando con Tarjeta de Crédito Naranja X, Ta",
+      "motivo": "vencida (2026-03-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% VÁLIDO PRESENCIAL LOS JUEVES | Promoción exclusiva abonando con tus Tarjetas Galicia Visa Débito y Visa Crédito. (Excluye tarjetas Ma",
+      "motivo": "vencida (2025-10-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Programando tu entrega para el Sábado. Válido para tarjetas VISA DEBITO CARTERA GENERAL Tope de reintegro $3.000 por cuenta por mes. ",
+      "motivo": "vencida (2023-01-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "35.00% DESCUENTO VÁLIDO DESDE EL 01/12/2025 HASTA EL 04/12/2025. 35% EN PAN DULCE, BUDINES, POSTRES DE MANÍ, TURRONES Y CONFITURAS NAVIDEÑAS",
+      "motivo": "vencida (2025-12-04)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Participan Banco Santander (solo con Visa), Banco Nación, Banco Galicia, Banco BBVA, Banco Macro, Banco Santa Fe, Banco Entre Ríos, B",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Realizá tu compra el día que prefieras programando tu entrega los días Miércoles. Promoción válida para Tarjetas: VISA Débito y Crédi",
+      "motivo": "vencida (2025-10-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% PROMOCIÓN VÁLIDA REALIZANDO TU COMPRA EL DÍA QUE PREFIERAS DESDE EL SITIO WEB Y PROGRAMANDO TU ENTREGA PARA EL DÍA JUEVES CON RETIRO ",
+      "motivo": "vencida (2024-04-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% VÁLIDO EN COMPRAS PRESENCIALES. Promoción válida los días LUNES, desde 01/01/2025 al 30/11/2025 20% de descuento con tope de $20.000 ",
+      "motivo": "vencida (2025-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "10.00% % de reintegro Con tope de $5.000 por transacción y tope de $15.000 por banco. Aplica solo a tarjetas de crédito, de forma presencial",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% CLIENTES MOVE. 20% de descuento Tope de reintegro para clientes: $10.000, por cliente, por mes. Tope de reintegro adicional para clie",
+      "motivo": "vencida (2024-10-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% UNICAMENTE VÁLIDO PARA LA PROVINCIA DE BS AS | VÁLIDO PRESENCIAL 13 y 14 de Noviembre 2023, para compras realizadas a través de la fu",
+      "motivo": "vencida (2023-11-15)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% y 18 EXCLUYE CALEFACCIÓN, VENTILACIÓN Y PEQUEÑOS ELECTROS. PROMOCIÓN VÁLIDA DESDE EL 01/05/2026 AL 30/06/2026.",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% PROMOCIÓN VÁLIDA SOLO EL MIÉRCOLES 09/04/2025 PARA COMPRAS REALIZADAS CON TARJETA DE CRÉDITO FÍSICA CENCOPAY. NO INCLUYE ELECTRODOMÉS",
+      "motivo": "vencida (2025-04-09)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% VÁLIDO PRESENCIAL Y ONLINE | Realizando tu compra en la Tienda o Programando tu entrega para los días MARTES 17 Y MIERCOLES 18 DE OCT",
+      "motivo": "vencida (2026-10-18)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% Promoción válida en la República Argentina los días martes del 26 de mayo de 2025 al 30 de Noviembre de 2025, únicamente para las com",
+      "motivo": "vencida (2025-11-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% VÁLIDO PRESENCIAL | Todos los Martes 25% de descuento con tarjeta de debito y crédito – Desde App Hipotecario o App Modo. TOPE DE REI",
+      "motivo": "vencida (2024-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Realizá tu compra el día que prefieras y programá tu entrega para LOS DÍAS JUEVES. Válido Tarjetas Personales emitidas y administrada",
+      "motivo": "vencida (2026-01-29)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% EN LOS LOCALES HABILITADOS DEL PAÍS, O REALIZANDO TU COMPRA EL DÍA QUE PREFIERAS DESDE LOS SITIOS WEB. ABONANDO CON LA CUENTA DIGITAL",
+      "motivo": "vencida (2025-02-28)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% 4 cuotas + 20% de descuento, tope de reintegro $10.000 en el resumen del cliente. Válido todos los Jueves de Junio de 2026.",
+      "motivo": "vencida (2026-07-01)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Válido compras presenciales | Promoción exclusiva abonando con tus Tarjetas de DEBITO Y CREDITO Banco Ciudad VISA. Aplica sólo a pago",
+      "motivo": "vencida (2024-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "10.00% HASTA 3 CUOTAS SIN INTERÉS. EN LINEA DE CAJAS VÁLIDO SOLO PARA VENTA PRESENCIAL | JUMBO NEUQUEN.",
+      "motivo": "solo_cuotas_sin_interes"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Comprando los días Jueves.Válido para compras presenciales. Tope de reintegro 500 Mensual por Cuenta Se Excluye el Rubro Electro, Car",
+      "motivo": "vencida (2022-09-29)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% DESDE EL 01/09/2026 HASTA EL 31/12/26, EN EL LOCAL JUMBO NEUQUEN, JUAN JULIÁN LASTRA 2400, NEUQUEN Y EN EL SITIO WEB WWW.JUMBO.COM.AR",
+      "motivo": "fuera_de_caba_gba"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% Válido en compras presenciales y Online, generando tu pedido los días Lunes y Jueves. PRESENTANDO LA TARJETA CLARÍN 365 O 365 PLUS Y ",
+      "motivo": "vencida (2025-09-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Programando tu compra para los días Miércoles. Tope de reintegro $1.300 POR DÍA Y POR CUENTA. Tarjeta Crédito VISA, Visa Chicas Y MAS",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Comprando en los locales o Programando tu compra para los días Miércoles. Valido solo para Tarjeta Debito y Tarjeta de Crédito Único ",
+      "motivo": "vencida (2022-08-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% PROMOCIÓN EXCLUSIVO ONLINE | Haciendo tu compra los días Martes 23 y Miércoles 24 de Abril programando la entrega para el día que pre",
+      "motivo": "vencida (2024-04-24)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% Haciendo tus compra el día Miércoles y Jueves programando la entrega para el día que prefieras. VER EXCLUSIONES: NO INCLUYE ELECTRODO",
+      "motivo": "vencida (2024-05-16)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% PROMOCIÓN VÁLIDA CON LA TARJETA DE CRÉDITO FÍSICA CENCOPAY SOLO LOS DÍAS MIÉRCOLES DESDE EL 10/09/2025 AL 24/09/2025 . EXCLUSIVO ROSA",
+      "motivo": "vencida (2025-09-24)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% VÁLIDO PRESENCIAL | TODOS LOS MARTES DESDE EL 01/01/2026 HASTA EL 30/11/2026 25% de descuento con tarjeta de debito– Desde App Hipote",
+      "motivo": "vencida (2026-11-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "10.00% Tope de reintegro $5.000 por transacción y $15.000 por banco para compras mayor o iguales a $40.000. Este beneficio es acumulable con",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% MARTES JUBILADOS Válido para compras presenciales 25% de ahorro con tope mensual por cuenta de $25.000 para pagos con TD de jubilados",
+      "motivo": "porcentaje_contradictorio (25% vs 20%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Tope mensual por cuenta de $25.000. Vigente en la República Argentina los días martes del 1 de diciembre de 2025 al 28 de febrero de ",
+      "motivo": "vencida (2026-02-28)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "12.00% y 6 FINANCIACIÓN NO DISPONIBLES EN MEGAOFERTAS DE LA CACE. Productos seleccionados de electro y linea blanca. Todos los días del 3 al",
+      "motivo": "vencida (2025-11-09)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% VÁLIDO PRESENCIAL: EXCLUSIVO APP SUPERVIELLE Y APP MODO: Todos los martes, 20% de descuento con tarjeta de Crédito Y Débito Tope mens",
+      "motivo": "vencida (2026-02-28)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% Todos los miércoles, 15% de descuento para Jubilados y mayores de 60 años presentando tu Jumbo+. Válido para compras presenciales, en",
+      "motivo": "vencida (2026-09-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% % en un pago ó 18 CSI 25% EN UN PAGO Ó 18 CSI EN ELECTRODOMÉSTICOS. COMPRAS REALIZADAS CON TARJETA DE CRÉDITO FÍSICA CENCOPAY. SOLO L",
+      "motivo": "vencida (2025-07-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "10.00% Válido para compras presenciales en BsAs y GBA, comprando los días Miércoles Tarjeta de crédito: Visa y MasterCard de Banco de Corrie",
+      "motivo": "vencida (2024-10-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% Beneficio exclusivo para compras telefónicas llamando al 0810-999-58626. Promoción vigente hasta el 31 de diciembre de 2025. NO INCLU",
+      "motivo": "vencida (2025-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Descuento válido únicamente para compras presenciales en Jumbo Madero, Mendoza y Chacras. Tope de reintegro $1500 por transacción. Se",
+      "motivo": "vencida (2022-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% Programando tu compra para los días Lunes y Jueves. Descuento válido únicamente en Jumbo Puerto Madero, Mendoza y Chacras Haciendo la",
+      "motivo": "tope_monto_contradictorio (3000 vs 1500)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% Válido en compras presenciales y Online, generando tu pedido los días Lunes y Jueves. PRESENTANDO LA TARJETA CLARÍN 365 O 365 PLUS Y ",
+      "motivo": "vencida (2026-09-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "19.97% PROMOCIONES VÁLIDAS LOS MIÉRCOLES DEL 01/12/2026 AL 31/12/2026 EN LA REPÚBLICA ARGENTINA EXCLUSIVO CON PAGOS CON QR Y TARJETA FISICA ",
+      "motivo": "porcentaje_contradictorio (19% vs 20%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Promoción válida en la República Argentina los días martes del 26 de mayo de 2025 al 30 de Noviembre de 2025, únicamente para las com",
+      "motivo": "vencida (2025-11-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% VÁLIDO EN JUMBO ROSARIO, LOS MARTES Y JUEVES DESDE EL 26/08/2025 HASTA EL 31/12/2025. NO INCLUYE CARNES, ELECTRODOMÉSTICOS, RODADOS, ",
+      "motivo": "vencida (2025-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "10.00% VÁLIDO EN COMPRAS PRESENCIALES. | BENEFICIO GENERAL: 10% de descuento TARJETAS DE CRÉDITO CARTERA GENERAL, tope de reintegro $5.000 p",
+      "motivo": "porcentaje_contradictorio (10% vs 20%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Promoción válida para compras online y presencial. Para compras ONLINE realiza tu pedido el día que prefieras y programá tu entrega p",
+      "motivo": "vencida (2026-09-25)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% Realizá tu compra el día que prefieras programando tu entrega los días Miércoles. Promoción válida todos los miércoles. Tarjetas: VIS",
+      "motivo": "vencida (2025-05-01)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "10.00% Todos los miércoles, 10% de descuento para Jubilados y mayores de 60 años presentando tu Jumbo+. Válido para compras presenciales, en",
+      "motivo": "vencida (2026-09-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% PROMOCIÓN VÁLIDA EN LA REPÚBLICA ARGENTINA LOS SÁBADOS DESDE EL 04/04/2026 AL 31/10/2026. RECIBIRÁ UN 30% DE DESCUENTO CON TODAS LAS ",
+      "motivo": "vencida (2026-10-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "18.00% CSI o 15% y 12CSI 18 CSI Ó 12 CSI Y 15% EN UN PAGO EN COMPRAS REALIZADAS CON TARJETA DE CRÉDITO FÍSICA CENCOPAY. SOLO LOS DÍAS JUEVES",
+      "motivo": "porcentaje_contradictorio (18% vs 15%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% SIN TOPE DE REINTEGRO. NO INCLUYE ELECTRODOMÉSTICOS. EL REINTEGRO PODRÁ APLICAR HASTA 10 DÍAS HÁBILES POSTERIORES A LA COMPRA. ESTA P",
+      "motivo": "vencida (2025-04-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Promoción válida en compras online y presencial Válido del Martes 29 de Octubre al Martes 31 de Diciembre del 2024. Para Compras ONLI",
+      "motivo": "porcentaje_contradictorio (25% vs 15%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% Promoción válida en compras online y presencial Válido del Martes 29 de Octubre al Martes 31 de Diciembre del 2024. Para Compras ONLI",
+      "motivo": "vencida (2024-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Genera tu pedido los lunes o jueves y programá la entrega del pedido para el día que prefieras Descargate la app de Club y accedé. 20",
+      "motivo": "vencida (2022-10-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% PROMOCIÓN VÁLIDA REALIZANDO TU COMPRA EL DÍA QUE PREFIERAS DESDE EL SITIO WEB Y PROGRAMANDO TU ENTREGA PARA EL DÍA JUEVES CON RETIRO ",
+      "motivo": "vencida (2025-01-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% Válido para compras presenciales- Válido en nuestras TIENDAS 15% con tarjeta 365 + 5% adicional con Tarjeta Cencosud |Presentando la ",
+      "motivo": "vencida (2022-11-20)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Tope de reintegro $20.000 por Usuario de Mercado Pago, Descuento no acumulativo con otras promociones y/o beneficios vigentes en los ",
+      "motivo": "vencida (2026-05-13)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% 25% de descuento con Billetera Cuenta DNI, de Banco Provincia. Vigencia: lunes 23 y lunes 30 de Diciembre del 2024. pagando con la AP",
+      "motivo": "vencida (2024-12-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Comprando los días Jueves- Válido para compras presenciales. Tope de reintegro $1.500. Valido para las sucursales: Vea San Francisco ",
+      "motivo": "vencida (2022-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "40.00% VÁLIDO DESDE EL 18/07/2025 HASTA EL 20/07/25 INCLUSIVE PARA COMPRAS EN LOCALES HABILITADOS Y SITIO WEB. PRESENTEN LA TARJETA CLARÍN 3",
+      "motivo": "vencida (2025-07-20)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% SOLO LOS DÍAS JUEVES DESDE EL 23/10/2025 AL 31/12/2025. 25% DTO EN SELECCIONADOS DE: FIDEOS, PASTAS FRESCAS, ARROZ, BEBIDAS SIN ALCOH",
+      "motivo": "vencida (2026-12-25)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% Consulte locales adheridos y canal de venta, en https://www.bancosanjuan.com/personas/beneficios\" y para conocer cómo utilizar MODO d",
+      "motivo": "vencida (2025-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Válido en Tiendas Físicas sólo por el jueves 29/01/2026. POR REINTEGRO - POR CUENTA POR DIA $15.000 para clientes no premium y $20.00",
+      "motivo": "vencida (2026-01-29)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% DESDE EL 01/09/2026 HASTA EL 31/12/26 EN EL LOCAL JUMBO NUEVOCENTRO Y EN EL SITIO WEB WWW.JUMBO.COM.AR. NO INCLUYE ELECTRODOMÉSTICOS,",
+      "motivo": "fuera_de_caba_gba"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% Válido para compras presenciales o programando tu entrega para los días Jueves. Tope de reintegro: CASH BACK AUTOMATICO $16.000 SEMAN",
+      "motivo": "vencida (2025-12-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% PROMOCIÓN VÁLIDA CON LA TARJETA DE CRÉDITO FÍSICA CENCOPAY MIERCOLES 14/05/2025. EXCLUYE ELECTRODOMESTICOS.",
+      "motivo": "vencida (2025-05-14)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "10.00% Válido en compras presenciales y Online, generando tu pedido los días Lunes y Jueves. PRESENTANDO LA TARJETA CLARÍN 365 O 365 PLUS Y ",
+      "motivo": "porcentaje_contradictorio (5% vs 10%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Válido únicamente en compras ONLINE. Los días Lunes y Jueves. PRESENTANDO LA TARJETA CLARÍN 365 O 365 PLUS Y SEAN SOCIOS DEL PROGRAMA",
+      "motivo": "vencida (2023-04-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "10.00% Válido en compras presenciales y Online, generando tu pedido los días Lunes y Jueves. PRESENTANDO LA TARJETA CLARÍN 365 O 365 PLUS Y ",
+      "motivo": "porcentaje_contradictorio (5% vs 10%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% CARTERA EMINENT - VÁLIDO PRESENCIAL los días Jueves | Promoción exclusiva abonando con Tarjetas Galicia Visa Débito y Visa Crédito. A",
+      "motivo": "vencida (2025-05-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% VÁLIDO DESDE EL 17/02 HASTA 31/03. LOS DESCUENCTOS NO SON ACUMULABLES CON OTRAS OFERTAS Y/O PROMOCIONES VIGENTES. NO PARTICIPAN PRODU",
+      "motivo": "porcentaje_contradictorio (30% vs 10%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% VÁLIDO DESDE EL 17/02 HASTA 31/03. LOS DESCUENCTOS NO SON ACUMULABLES CON OTRAS OFERTAS Y/O PROMOCIONES VIGENTES. NO PARTICIPAN PRODU",
+      "motivo": "porcentaje_contradictorio (20% vs 10%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "35.00% Se aplicará un descuento del 35% en Vinos, Dulce de leche, Alfajores y Chocolates para taza. No aplicable en cajas de autoservicio. D",
+      "motivo": "vencida (2025-05-29)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% PROMOCIÓN VÁLIDA CON LA TARJETA DE CRÉDITO FÍSICA CENCOPAY SOLO EL DÍA JUEVES 15/05/2025. NO INCLUYE ELECTRODOMÉSTICOS, RODADOS, LIBR",
+      "motivo": "vencida (2025-05-15)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Válido en Argentina del 11/5/2026 al 17/5/2026. Play Digital S.A., CUIT 30-71682943-6, La Pampa 1445 13°, CABA. PARA MÁS INFORMACIÓN ",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Realiza tu compra los días Miércoles y programa la entrega para el día que prefieras. NO INCLUYE ELECTRODOMÉSTICOS, RODADOS, LIBRERÍA",
+      "motivo": "vencida (2025-11-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% PROMOCIÓN VÁLIDA EN EL LOCAL DE JUMBO COMODORO, OBTENIENDO UN 25% DE DESCUENTO EN COMESTIBLES, BEBIDAS Y PRODUCTOS FRESCOS. NO INCLUY",
+      "motivo": "vencida (2026-09-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% PROMOCIÓN VÁLIDA EN LA REPÚBLICA ARGENTINA LOS VIERNES DESDE EL 01/07/2026 AL 31/10/2026 EN LAS COMPRAS PRESENCIALES. TOPE 40.000 POR",
+      "motivo": "vencida (2026-10-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% DESDE EL 01/09/2026 HASTA EL 31/12/26 EN EL LOCAL JUMBO TUCUMAN Y EN EL SITIO WEB WWW.JUMBO.COM.AR. NO INCLUYE ELECTRODOMÉSTICOS, CAR",
+      "motivo": "fuera_de_caba_gba"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "100.00% mil $ VÁLIDO HACIENDO TU COMPRA CUALQUIER DÍA Y PROGRAMANDO LA ENTREGA LOS DÍAS JUEVES DEL MES, EN EL CASO DE COMPRAS ONLINE. VÁLIDO",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "35.00% PROMOCIÓN VÁLIDA EN LA REPÚBLICA ARGENTINA LOS SÁBADOS DESDE EL 04/04/2026 AL 31/10/2026. EN LAS COMPRAS EN SUPERMERCADOS. RECIBIRÁ U",
+      "motivo": "vencida (2026-10-31)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% Promoción válida los días martes del mes de Noviembre y Diciembre de 2026 o hasta agotar un stock total de 80.000 reintegros, lo que ",
+      "motivo": "fecha_fin_contradictoria (2026-12-31 vs 2027-01-01)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "15.00% DESDE EL 01/09/2026 HASTA EL 31/12/26, EN LOS LOCALES JUMBO VISTA PUEBLO Y JUMBO GODOY CRUZ, Y EN EL SITIO WEB WWW.JUMBO.COM.AR. NO I",
+      "motivo": "fuera_de_caba_gba"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% % Hacé tus compras los días martes y jueves, del 01/06/2026 al 31/12/2026 y podes programar o el envío o retirar tu pedido el día que",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "39.93% % VÁLIDAS PARA COMPRAS REALIZADAS VIERNES, SÁBADOS Y DOMINGOS DEL 01/12/2026 AL 31/12/2026 EN LA REPÚBLICA ARGENTINA EXCLUSIVO CON PA",
+      "motivo": "porcentaje_contradictorio (39% vs 40%)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% % PROMOCIÓN VÁLIDA PARA COMPRAS REALIZADAS SOLO POR EL 02/10/2026 EN LA REPÚBLICA ARGENTINA EXCLUSIVO CON PAGOS CON QR Y CUENTA DIGIT",
+      "motivo": "vencida (2026-10-02)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "30.00% % Aplica para pagos realizados el 12/10/2026 con entidades bancarias adheridas y en comercios adheridos. Tope de reintegro $30.000 po",
+      "motivo": "falta_porcentaje"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% % Tope de reintegro $15.000. Beneficio 20% de descuento. El descuento se verá reflejado en el resumen de cuenta dentro de los 60 días",
+      "motivo": "solo_online"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "30% Plan Épico - Con Crédito NaranjaX o débito Visa Tope: $12.000 semanal. (NX3)* Todos los Martes",
+      "motivo": "porcentaje_contradictorio (30% vs 20%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "30% Con tarjetas de Crédito y débito (Cuenta Sueldo) Tope: $15.000 semanal. (ICS)* Todos los Jueves",
+      "motivo": "porcentaje_contradictorio (30% vs 20%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "15% Carnicería y panadería | ¡SIN TOPE! Promoción exclusiva para socios de masclub. No acumulable con otras promociones. Consulte detalles y",
+      "motivo": "vencida (2026-10-07)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% SIN TOPE DE REINTEGRO Pagando con QR de todas las billeteras virtuales. No acumulable con otras promociones. Aplican exclusiones. (BV) V",
+      "motivo": "vencida (2026-11-27)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "10% Todos los medios de pago. Tope: $12.000 por transacción. No acumulable con otras promociones. Aplican exclusiones.(A)* Todos los días",
+      "motivo": "tope_frecuencia_contradictoria (por_transaccion vs mensual)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Con tarjeta de crédito SOL Tope: $10.000 semanal. Válido en las provincias de Córdoba, Santiago del Estero, Tucumán, Catamarca, Salta y ",
+      "motivo": "fuera_de_caba_gba"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% En tu primera compra Pagando con la linea de credito desde la app. Tope: $6.000 (CD)* Todos los días",
+      "motivo": "tope_monto_contradictorio (6000 vs 8000)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% SIN TOPE DE REINTEGRO Válido para Buenos Aires, CABA y Viedma. No acumulable con otras promociones bancarias. Aplican exclusiones. (CDNI",
+      "motivo": "vencida (2026-02-03)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Crédito Visa y Mastercard o Visa débito Tope: $12.000 semanal para Comafi Ahorro, Global, y/o Classic, Premium y/o Platinum. Tope: $15.0",
+      "motivo": "tope_monto_contradictorio (12000 vs 20000)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Con tarjetas de Crédito Visa y MasterCard Tope: $15.000 semanal. (IC1)* Sábado 26 y domingo 27 de diciembre",
+      "motivo": "tope_frecuencia_contradictoria (semanal vs fin_de_semana)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Con tarjeta de Crédito MasterCard Tope: $15.000 semanal. (Y2)* Sábado 26 y domingo 27 de diciembre",
+      "motivo": "tope_frecuencia_contradictoria (semanal vs fin_de_semana)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "25% Plan Turbo - Con Crédito NaranjaX o débito Visa Tope: $9.500 semanal. (NX) Todos los martes",
+      "motivo": "porcentaje_contradictorio (25% vs 20%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Con Plus Crédito Visa y MasterCard Tope: $10.000 mensual. (P2)* Todos los sábados",
+      "motivo": "porcentaje_contradictorio (20% vs 15%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "30% Con Singular Crédito Visa y MasterCard Tope: $15.000 mensual. (P3)* Todos los sábados",
+      "motivo": "porcentaje_contradictorio (30% vs 15%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "50% SIN TOPE DE REINTEGRO En compras superiores a $60.000. VÁLIDO EN LAS PROVINCIAS DE SANTIAGO DEL ESTERO, CÓRDOBA, TUCUMÁN, CATAMARCA, SAL",
+      "motivo": "fuera_de_caba_gba"
+    }
+  ]
+}

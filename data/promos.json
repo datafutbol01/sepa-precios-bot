@@ -1,0 +1,972 @@
+{
+  "generated_at": "2026-12-26T13:20:36.916240-03:00",
+  "fecha_lectura_general": "2026-12-26",
+  "fecha_lectura_por_super": {
+    "Carrefour": "2026-12-26",
+    "Dia": "2026-12-26",
+    "Coto": "2026-12-26",
+    "Jumbo": "2026-12-26",
+    "ChangoMas": "2026-12-26"
+  },
+  "estado_por_super": {
+    "Carrefour": {
+      "status": "ok",
+      "count": 12,
+      "hidden_count": 12
+    },
+    "Dia": {
+      "status": "ok",
+      "count": 9,
+      "hidden_count": 12
+    },
+    "Coto": {
+      "status": "ok",
+      "count": 3,
+      "hidden_count": 15
+    },
+    "Jumbo": {
+      "status": "ok",
+      "count": 6,
+      "hidden_count": 95
+    },
+    "ChangoMas": {
+      "status": "ok",
+      "count": 20,
+      "hidden_count": 15
+    }
+  },
+  "promos": [
+    {
+      "super": "Carrefour",
+      "banco_billetera": "MODO",
+      "tipo": "descuento",
+      "porcentaje": 10,
+      "medio_pago": "Miércoles 23 y 30 Diciembre Comprando en: 10% de descuento 10% Acumulable pagando desde tu app tope 10.000 por banco por",
+      "dias": [
+        "miércoles"
+      ],
+      "tope": "no informado",
+      "compra_minima": "no informado",
+      "exclusiones": "EN CARREFOUR MAXI NI EN CARREFOUR",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-30",
+      "vencimiento_formatted": "30/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Cuenta DNI",
+      "tipo": "reintegro",
+      "porcentaje": 25,
+      "medio_pago": "TARJETAS DE CRÉDITO VISA Y MASTERCARD DEL BANCO PROVINCIA EN TODAS LAS TIENDAS HIPERMERCADOS CARREFOUR, CARREFOUR MARKET, CARREFOUR EXPRESS",
+      "dias": [
+        "sábado"
+      ],
+      "tope": "no informado",
+      "compra_minima": "no informado",
+      "exclusiones": "N DE LA PROMOCIÓN ELECTRO, BAZAR, TEXTIL, CAJAS NAVIDEÑAS, OFERTÓN POR BULTO, PACK FAMILIAR, “PRECIO SÚPER BAJO” NI PRODUCTO DE LA CAMPAÑA “BAJAMOS LOS PRECIOS”",
+      "condicion_especial": "Jubilados y pensionados",
+      "solo_formato": null,
+      "vencimiento": "2026-12-26",
+      "vencimiento_formatted": "26/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Carrefour Banco",
+      "tipo": "descuento",
+      "porcentaje": 15,
+      "medio_pago": "CUENTA DIGITAL DE CARREFOUR BANCO",
+      "dias": [
+        "viernes"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "AQUELLOS PRODUCTOS CUYA LEYENDA INDIQUE QUE SON VENDIDOS Y ENTREGADOS DIRECTAMENTE POR EL DISTRIBUIDOR/FABRICANTE, A TRAVÉS DE LA PLATAFORMA MARKETPLACE DE CARREFOUR",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-30",
+      "vencimiento_formatted": "30/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Mi Carrefour",
+      "tipo": "descuento",
+      "porcentaje": 10,
+      "medio_pago": "Lunes, Martes, Miércoles de Diciembre Comprando en: 10% de descuento 10% de descuento si sos parte de Mi Carrefour y ben",
+      "dias": [
+        "lunes",
+        "martes",
+        "miércoles"
+      ],
+      "tope": "$35.000 por mes",
+      "compra_minima": "no informado",
+      "exclusiones": "ELECTRO, MOTOS, CUATRICICLOS, BICICLETAS MOTORIZADAS, TRACTORES, * LA PROMOCIÓN NO INCLUYE LAS SIGUIENTES BODEGAS Y MARCAS: ÁLAMOS, ALTALAND, ANGÉLICA ZAPATA, ARUMA, BIRTH OF CABERNET, CARO, CASA DE HERRERO, CHANDON, CUC",
+      "condicion_especial": "Beneficiarios ANSES",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Carrefour Banco",
+      "tipo": "descuento",
+      "porcentaje": 10,
+      "medio_pago": "CUENTA DIGITAL DE CARREFOUR BANCO",
+      "dias": [
+        "sábado",
+        "domingo"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "AQUELLOS PRODUCTOS CUYA LEYENDA INDIQUE QUE SON VENDIDOS Y ENTREGADOS DIRECTAMENTE POR EL DISTRIBUIDOR/FABRICANTE, A TRAVÉS DE LA PLATAFORMA MARKETPLACE DE CARREFOUR",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Club La Nación",
+      "tipo": "descuento",
+      "porcentaje": 15,
+      "medio_pago": "PLATAFORMAS DIGITALES DE PAGO",
+      "dias": [
+        "lunes"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "EN CARREFOUR MAXI",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Carrefour Banco",
+      "tipo": "descuento",
+      "porcentaje": 20,
+      "medio_pago": "TARJETA DE CRÉDITO DE CARREFOUR BANCO",
+      "dias": [
+        "martes"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Otro",
+      "tipo": "descuento",
+      "porcentaje": 15,
+      "medio_pago": "PLATAFORMAS DIGITALES DE PAGO",
+      "dias": [
+        "lunes",
+        "martes"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "ABONANDO A TRAVÉS DE PLATAFORMAS DIGITALES DE PAGO",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Banco Patagonia",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "TARJETA DE DÉBITO Y EN 1 PAGO CON TARJETAS DE CRÉDITO VISA EMITIDAS POR EL BANCO PATAGONIA QUE COBREN SUS HABERES EN LA ENTIDAD",
+      "dias": [
+        "miércoles"
+      ],
+      "tope": "$15.000 por mes",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "Plan Sueldo / haberes",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Cuenta DNI",
+      "tipo": "reintegro",
+      "porcentaje": 10,
+      "medio_pago": "LA FUNCIONALIDAD \"PAGO CLAVE DNI\" Y/O QR DE LA APLICACIÓN CUENTA DNI EN TODAS LAS TIENDAS HIPERMERCADOS CARREFOUR, CARREFOUR MARKET Y CARREF",
+      "dias": [
+        "lunes",
+        "martes",
+        "miércoles",
+        "jueves",
+        "viernes",
+        "sábado",
+        "domingo"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "N DE LA PROMOCIÓN NO INCLUYE CARNICERÍA, HUEVOS DE GALLINA, FRUTAS, VERDURAS,FIAMBRERIA, ELECTROS, BAZAR, TEXTIL, OFERTÓN POR BULTO, PACK FAMILIAR, PRECIO SÚPER BAJO TODOS LOS DÍAS, NI PRODUCTOS DE LA CAMPAÑA \"BAJAMOS LO",
+      "condicion_especial": "Jubilados y pensionados",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Otro",
+      "tipo": "descuento",
+      "porcentaje": 15,
+      "medio_pago": "Todos los miércoles de Diciembre Comprando en: 15% de descuento Si sos empleada/o público todos los miércoles En Aliment",
+      "dias": [
+        "miércoles"
+      ],
+      "tope": "$20.000 por mes",
+      "compra_minima": "no informado",
+      "exclusiones": "EN CARREFOUR EXPRESS, CARREFOUR MAXI NI EN CARREFOUR",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Mercado Pago",
+      "tipo": "reintegro",
+      "porcentaje": 15,
+      "medio_pago": "Todos los jueves de Diciembre Comprando en: 15% de descuento 15% de descuento SIN TOPE en tu compra. Acumulable con toda",
+      "dias": [
+        "jueves"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "CAJAS NAVIDEÑAS",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Dia",
+      "banco_billetera": "Cuenta DNI",
+      "tipo": "reintegro",
+      "porcentaje": 25,
+      "medio_pago": "TARJETA A TRAVÉS DE MPOS Y/O BOTÓN DE PAGO S",
+      "dias": [
+        "sábado"
+      ],
+      "tope": "$20.000 por transacción",
+      "compra_minima": "no informado",
+      "exclusiones": "N DE LA PROMOCIÓN ELECTRODOMÉSTICOS",
+      "condicion_especial": "Solo Android NFC",
+      "solo_formato": null,
+      "vencimiento": "2026-12-26",
+      "vencimiento_formatted": "26/12/2026",
+      "link": "https://diaonline.supermercadosdia.com.ar/medios-de-pago-y-promociones"
+    },
+    {
+      "super": "Dia",
+      "banco_billetera": "Mercado Pago",
+      "tipo": "descuento",
+      "porcentaje": 15,
+      "medio_pago": "ONLINE TIENDAS Ver Legales",
+      "dias": [
+        "miércoles"
+      ],
+      "tope": "no informado",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-27",
+      "vencimiento_formatted": "27/12/2026",
+      "link": "https://diaonline.supermercadosdia.com.ar/medios-de-pago-y-promociones"
+    },
+    {
+      "super": "Dia",
+      "banco_billetera": "Personal Pay",
+      "tipo": "reintegro",
+      "porcentaje": 15,
+      "medio_pago": "TARJETA PREPAGA VISA DE PERSONAL PAY (FÍSICA O VIRTUAL), CÓDIGO QR, NFC Y/O CUALQUIER OTRO MEDIO DE PAGO HABILITADO POR PERSONAL PAY EN LA B",
+      "dias": [
+        "jueves"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://diaonline.supermercadosdia.com.ar/medios-de-pago-y-promociones"
+    },
+    {
+      "super": "Dia",
+      "banco_billetera": "Banco Columbia",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "ONLINE TIENDAS Ver Legales",
+      "dias": [
+        "lunes",
+        "viernes"
+      ],
+      "tope": "$10.000 por transacción",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2027-03-31",
+      "vencimiento_formatted": "31/03/2027",
+      "link": "https://diaonline.supermercadosdia.com.ar/medios-de-pago-y-promociones"
+    },
+    {
+      "super": "Dia",
+      "banco_billetera": "Banco del Sol",
+      "tipo": "reintegro",
+      "porcentaje": 25,
+      "medio_pago": "ONLINE TIENDAS Ver Legales",
+      "dias": [
+        "martes"
+      ],
+      "tope": "$10.000 por mes",
+      "compra_minima": "no informado",
+      "exclusiones": "SOBRE PRODUCTOS INCLUIDOS EN PROGRAMAS GUBERNAMENTALES",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://diaonline.supermercadosdia.com.ar/medios-de-pago-y-promociones"
+    },
+    {
+      "super": "Dia",
+      "banco_billetera": "Naranja X",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "TARJETA DE CRÉDITO NARANJAX Y TARJETA DE DÉBITO VISA NARANJAX EN TODOS LOS COMERCIOS ADHERIDOS A LA 'PROMO SUPERMERCADO NX', APLICANDO EL SI",
+      "dias": [
+        "martes"
+      ],
+      "tope": "$3.000 por semana",
+      "compra_minima": "no informado",
+      "exclusiones": "COMPRAS REALIZADAS CON NARANJA VISA, NARANJA MASTERCARD, NARANJA AMEX, NI PARA TRANSACCIONES EFECTUADAS EN AGRUPADORES Y BILLETERAS VIRTUALES QUE NO SEAN NARANJA X",
+      "condicion_especial": "Plan Épico",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://diaonline.supermercadosdia.com.ar/medios-de-pago-y-promociones"
+    },
+    {
+      "super": "Dia",
+      "banco_billetera": "Cuenta DNI",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "TIENDAS Ver Legales",
+      "dias": [
+        "lunes"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "Solo Android NFC",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://diaonline.supermercadosdia.com.ar/medios-de-pago-y-promociones"
+    },
+    {
+      "super": "Dia",
+      "banco_billetera": "Ciudadanía Porteña",
+      "tipo": "reintegro",
+      "porcentaje": 15,
+      "medio_pago": "TIENDAS Ver Legales",
+      "dias": [
+        "lunes",
+        "jueves"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "PAGOS REALIZADOS POR VÍA QR",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://diaonline.supermercadosdia.com.ar/medios-de-pago-y-promociones"
+    },
+    {
+      "super": "Dia",
+      "banco_billetera": "Mercado Pago",
+      "tipo": "reintegro",
+      "porcentaje": 5,
+      "medio_pago": "TIENDAS Ver Legales",
+      "dias": [
+        "miércoles",
+        "jueves"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "A PAGOS A TRAVÉS DE BILLETERAS VIRTUALES Y/O PLATAFORMAS DE PAGO ONLINE (POR EJEMPLO, ZOCO, TODO PAGO, MERCADO PAGO, UALÁ, ETC",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://diaonline.supermercadosdia.com.ar/medios-de-pago-y-promociones"
+    },
+    {
+      "super": "Coto",
+      "banco_billetera": "Otro",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "20% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de crédito Visa y Mastercard Sin tope de reintegro. Vá",
+      "dias": [
+        "sábado",
+        "domingo"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-27",
+      "vencimiento_formatted": "27/12/2026",
+      "link": "https://www.coto.com.ar/descuentos"
+    },
+    {
+      "super": "Coto",
+      "banco_billetera": "Banco Galicia",
+      "tipo": "reintegro",
+      "porcentaje": 30,
+      "medio_pago": "TARJETA VISA Y AMERICAN EXPRESS",
+      "dias": [
+        "lunes",
+        "martes",
+        "miércoles",
+        "jueves",
+        "viernes",
+        "sábado",
+        "domingo"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "COMPRAS REALIZADAS CON TARJETAS DE CREDITO VISA BUSINESS, VISA RURAL Y TARJETAS DE DÉBITO",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.coto.com.ar/descuentos"
+    },
+    {
+      "super": "Coto",
+      "banco_billetera": "Jubilados",
+      "tipo": "reintegro",
+      "porcentaje": 15,
+      "medio_pago": "Jubilados 15% DE DESCUENTO Exclusivo en sucursales. En un pago con todos los medios de pago, presentando DNI Para todos",
+      "dias": [
+        "jueves"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "ELECTRODOMÉSTICOS, NEUMÁTICOS NI RODADOS",
+      "condicion_especial": "Jubilados y pensionados",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.coto.com.ar/descuentos"
+    },
+    {
+      "super": "Jumbo",
+      "banco_billetera": " Tarjeta Naranja X",
+      "tipo": "reintegro",
+      "porcentaje": 25,
+      "medio_pago": "Tarjeta de Crédito Naranja X y Tarjeta de Débito Visa Naranja X, en los comercios adheridos a la “Promo Supermercado NX”, para usuarios Plan",
+      "dias": [
+        "martes"
+      ],
+      "tope": "$9.500 por semana",
+      "compra_minima": "no informado",
+      "exclusiones": "a compras realizadas con Naranja Visa, Naranja MasterCard, Naranja Amex, ni a transacciones efectuadas mediante agrupadores o billeteras virtuales distintas de Naranja X",
+      "condicion_especial": "Plan Turbo",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.jumbo.com.ar/descuentos-del-dia"
+    },
+    {
+      "super": "Jumbo",
+      "banco_billetera": "Tarjeta Marco Juarez",
+      "tipo": "reintegro",
+      "porcentaje": 15,
+      "medio_pago": "TARJETA MARCOS JUAREZ Y TARJETA LOCAL, SIN TOPE DE REINTEGRO",
+      "dias": [
+        "miércoles"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "ACOPIO, VENTA MAYORISTA, RETIRA CLIENTE Y PAGO SERVICIOS",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.jumbo.com.ar/descuentos-del-dia"
+    },
+    {
+      "super": "Jumbo",
+      "banco_billetera": "Club la capital",
+      "tipo": "descuento",
+      "porcentaje": 15,
+      "medio_pago": "15.00% DESDE EL 01/09/2026 HASTA EL 31/12/2026 EN JUMBO ROSARIO Y EN EL SITIO WEB WWW.JUMBO.COM.AR. NO INCLUYE CARNES, E",
+      "dias": [
+        "martes",
+        "jueves"
+      ],
+      "tope": "no informado",
+      "compra_minima": "no informado",
+      "exclusiones": "CARNES, ELECTRODOMÉSTICOS, RODADOS, Y VINOS DE BODEGAS (CHANDON, LA RURAL, LEONCIO ARIZU, CLOS DE LOS SIETE)",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.jumbo.com.ar/descuentos-del-dia"
+    },
+    {
+      "super": "Jumbo",
+      "banco_billetera": " Tarjeta Naranja X",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "Tarjeta de Crédito NaranjaX y Tarjeta de Débito Visa NaranjaX en todos los comercios adheridos a la Promo supermercado NX, aplicando el sigu",
+      "dias": [
+        "martes"
+      ],
+      "tope": "$3.000 por semana",
+      "compra_minima": "no informado",
+      "exclusiones": "compras realizadas con Naranja Visa, Naranja MasterCard, Naranja Amex, ni para transacciones efectuadas en agrupadores y billeteras virtuales que no sean Naranja X",
+      "condicion_especial": "Plan Épico",
+      "solo_formato": null,
+      "vencimiento": "2027-01-01",
+      "vencimiento_formatted": "01/01/2027",
+      "link": "https://www.jumbo.com.ar/descuentos-del-dia"
+    },
+    {
+      "super": "Jumbo",
+      "banco_billetera": "CencoPay Cuenta",
+      "tipo": "descuento",
+      "porcentaje": 25,
+      "medio_pago": "25.00% % PROMOCIONES VÁLIDAS PARA COMPRAS REALIZADAS LOS LUNES DEL 01/12/2026 AL 31/12/2026 EN LA REPÚBLICA ARGENTINA EX",
+      "dias": [
+        "lunes"
+      ],
+      "tope": "$15.000 por día",
+      "compra_minima": "Sin mínimo",
+      "exclusiones": "COMPRAS REALIZADAS EN LOS LOCALES \"VEA EXPRESS Y DISCO EXPRESS\"",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.jumbo.com.ar/descuentos-del-dia"
+    },
+    {
+      "super": "Jumbo",
+      "banco_billetera": "Banco Hipotecario",
+      "tipo": "reintegro",
+      "porcentaje": 30,
+      "medio_pago": "30.00% % PUBLICIDAD CARTERA CONSUMO. PROMOCIÓN VÁLIDA EN LA REPÚBLICA ARGENTINA COMPRANDO DE FORMA PRESENCIAL Y ONLINE L",
+      "dias": [
+        "miércoles"
+      ],
+      "tope": "no informado",
+      "compra_minima": "no informado",
+      "exclusiones": "A LAS OPERACIONES DE EXTRACCIÓN DE DINERO EN EFECTIVO REALIZADAS A TRAVÉS DE EXTRA, CASH",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-30",
+      "vencimiento_formatted": "30/12/2026",
+      "link": "https://www.jumbo.com.ar/descuentos-del-dia"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Ciudad",
+      "tipo": "reintegro",
+      "porcentaje": 35,
+      "medio_pago": "QR MODO A TRAVÉS DE APP CIUDAD O BUEPP CON TARJETAS DE CRÉDITO MASTERCARD BANCO CIUDAD",
+      "dias": [
+        "jueves"
+      ],
+      "tope": "$20.000 por mes",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Credicoop",
+      "tipo": "reintegro",
+      "porcentaje": 30,
+      "medio_pago": "QR A TRAVÉS DE CREDICOOP MÓVIL O MODO RECIBIRÁ UN REINTEGRO DE $9",
+      "dias": [
+        "jueves"
+      ],
+      "tope": "$9.000 por semana",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco ICBC",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "20% Con tarjetas de crédito y débito MasterCard Tope: 10.000 semanal. (Y)* Todos los Jueves",
+      "dias": [
+        "jueves"
+      ],
+      "tope": "$10.000 por semana",
+      "compra_minima": "no informado",
+      "exclusiones": "COMPRAS EFECTUADAS POR MERCADO PAGO, PAGO INMEDIATO O PAGO ENTRE PERSONAS",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "MODO",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "20% Desde APP MODO o APP de bancos aheridos Tope: $20.000 por cliente por mes. Mínmo de compra $30.000. Promoción exlusi",
+      "dias": [
+        "domingo"
+      ],
+      "tope": "$20.000",
+      "compra_minima": "$30.000",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Cuenta DNI",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "20% SIN TOPE | Abonando con NFC con Tarjeta de Crédito Visa Promoción no acumulable con otras promociones. Abonando sin",
+      "dias": [
+        "jueves"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "Solo Android NFC",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Empleados Públicos",
+      "tipo": "reintegro",
+      "porcentaje": 10,
+      "medio_pago": "10% Todos los medios de pago Tope: $12.000 por transacción. Excluye sucursal Luján. (EM)* Todos los días",
+      "dias": [
+        "lunes",
+        "martes",
+        "miércoles",
+        "jueves",
+        "viernes",
+        "sábado",
+        "domingo"
+      ],
+      "tope": "$12.000 por transacción",
+      "compra_minima": "no informado",
+      "exclusiones": "TIENDAS DE LUJAN)",
+      "condicion_especial": "Plan Sueldo / haberes",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Columbia",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "LAS TARJETAS DE CRÉDITO VISA Y MASTERCARD EMITIDAS POR BANCO COLUMBIA",
+      "dias": [
+        "martes",
+        "sábado"
+      ],
+      "tope": "$10.000",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2027-03-31",
+      "vencimiento_formatted": "31/03/2027",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "MODO",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "20% Desde APP MODO o APP de bancos adheridos Pagando con tarjetas de crédito y/o débito. No aplica para pagos con transf",
+      "dias": [
+        "lunes"
+      ],
+      "tope": "$25.000",
+      "compra_minima": "$75.000",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-28",
+      "vencimiento_formatted": "28/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Credicoop",
+      "tipo": "reintegro",
+      "porcentaje": 30,
+      "medio_pago": "QR a través de Credicoop Móvil o MODO recibirá un reintegro de $13",
+      "dias": [
+        "sábado"
+      ],
+      "tope": "$13.500 por semana",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-26",
+      "vencimiento_formatted": "26/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Patagonia",
+      "tipo": "reintegro",
+      "porcentaje": 15,
+      "medio_pago": "15% SIN TOPE DE REINTEGRO Pagando con QR. No acumulable con otras promociones. Aplican exclusiones. (MP)* Todos los Mart",
+      "dias": [
+        "martes"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2027-01-01",
+      "vencimiento_formatted": "01/01/2027",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Nación",
+      "tipo": "reintegro",
+      "porcentaje": 10,
+      "medio_pago": "TARJETAS DE CRÉDITO Y DÉBITO MASTERCARD DEL BANCO NACIÓN PAGANDO EXCLUSIVAMENTE CON BNA+ MODO ESCANEANDO QR MODO EN COMERCIOS ADHERIDOS DE L",
+      "dias": [
+        "lunes"
+      ],
+      "tope": "$7.500 por mes",
+      "compra_minima": "no informado",
+      "exclusiones": "A TRAVÉS DE OTRAS BILLETERAS O PLATAFORMAS DE PAGO, COMO TAMPOCO PARA PAGOS REALIZADOS MEDIANTE SALDO EN CUENTA",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Supervielle",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "20% Exclusivo Jubilados - Con Visa débito Tope: $25.000 mensual. (S2)* Todos los Martes",
+      "dias": [
+        "martes"
+      ],
+      "tope": "$25.000 por mes",
+      "compra_minima": "no informado",
+      "exclusiones": "a pagos realizados a través de billeteras virtuales o 'proveedores de servicios de pago', excepto MODO",
+      "condicion_especial": "Jubilados y pensionados",
+      "solo_formato": null,
+      "vencimiento": "2027-03-31",
+      "vencimiento_formatted": "31/03/2027",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Patagonia",
+      "tipo": "descuento",
+      "porcentaje": 15,
+      "medio_pago": "15% Presencial y online ¡SIN TOPE! Promoción exclusiva para socios de MasClub. No acumulable con otras promociones. Cons",
+      "dias": [
+        "miércoles",
+        "jueves"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Naranja X",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "TARJETA DE CRÉDITO NARANJAX Y TARJETA DE DÉBITO VISA NARANJAX EN TODOS LOS COMERCIOS ADHERIDOS A LA PROMO SUPERMERCADO",
+      "dias": [
+        "martes"
+      ],
+      "tope": "$3.000 por semana",
+      "compra_minima": "no informado",
+      "exclusiones": "COMPRAS REALIZADAS CON NARANJA VISA, NARANJA MASTERCARD, NARANJA AMEX, NI PARA TRANSACCIONES EFECTUADAS EN AGRUPADORES Y BILLETERAS VIRTUALES QUE NO SEAN NARANJA X",
+      "condicion_especial": "Plan Épico",
+      "solo_formato": null,
+      "vencimiento": "2027-01-01",
+      "vencimiento_formatted": "01/01/2027",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Nación",
+      "tipo": "descuento",
+      "porcentaje": 35,
+      "medio_pago": "MODO BNA+, ESCANEANDO EL QR DE MODO Y SELECCIONANDO COMO MEDIO DE PAGO LAS TARJETAS PARTICIPANTES, TARJETAS DE CRÉDITO FÍSICAS DEL BNA",
+      "dias": [
+        "miércoles"
+      ],
+      "tope": "$15.000 por semana",
+      "compra_minima": "no informado",
+      "exclusiones": "PAGOS CON SALDO EN CUENTA Y TAMPOCO APLICA PAGANDO CON LA MODALIDAD NFC",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2027-01-01",
+      "vencimiento_formatted": "01/01/2027",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "MâsClub",
+      "tipo": "descuento",
+      "porcentaje": 20,
+      "medio_pago": "20% Exclusivo MasGo ¡SIN TOPE! Promoción exclusiva para socios de masclub. No acumulable con otras promociones. Consulte",
+      "dias": [
+        "miércoles",
+        "jueves"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": "MasGo",
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Patagonia",
+      "tipo": "reintegro",
+      "porcentaje": 15,
+      "medio_pago": "15% SIN TOPE DE REINTEGRO Pagando con QR de todas las billeteras virtuales. No acumulable con otras promociones. Aplican",
+      "dias": [
+        "viernes",
+        "sábado",
+        "domingo"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "no informado",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Patagonia",
+      "tipo": "descuento",
+      "porcentaje": 15,
+      "medio_pago": "15% Con Clásica Crédito Visa y MasterCard Tope: $10.000 mensual. (P1)* Todos los sábados",
+      "dias": [
+        "sábado"
+      ],
+      "tope": "$10.000 por mes",
+      "compra_minima": "no informado",
+      "exclusiones": "AQUELLOS PAGOS Y/O CONSUMOS ABONADOS CON TARJETAS DE DÉBITO Y CRÉDITO EMITIDAS POR BANCO PATAGONIA S",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Hipotecario",
+      "tipo": "reintegro",
+      "porcentaje": 30,
+      "medio_pago": "30% Con Tarjeta de débito y crédito Visa Tope: $25.000 por cliente (H23)* Miércoles 23 y 30 de diciembre",
+      "dias": [
+        "miércoles"
+      ],
+      "tope": "$25.000",
+      "compra_minima": "no informado",
+      "exclusiones": "A LAS OPERACIONES DE EXTRACCIÓN DE DINERO EN EFECTIVO REALIZADAS A TRAVÉS DE EXTRA, CASH",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-30",
+      "vencimiento_formatted": "30/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Cuenta DNI",
+      "tipo": "reintegro",
+      "porcentaje": 25,
+      "medio_pago": "TARJETA A TRAVÉS DE MPOS Y/O BOTÓN DE PAGO S",
+      "dias": [
+        "sábado"
+      ],
+      "tope": "$20.000 por día",
+      "compra_minima": "no informado",
+      "exclusiones": "EN COMPRAS REALIZADAS CON TARJETA A TRAVÉS DE MPOS Y/O BOTÓN DE PAGO S",
+      "condicion_especial": "Solo Android NFC",
+      "solo_formato": null,
+      "vencimiento": "2026-12-26",
+      "vencimiento_formatted": "26/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    }
+  ]
+}

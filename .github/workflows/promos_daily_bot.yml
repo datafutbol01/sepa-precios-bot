@@ -1,0 +1,43 @@
+name: Bot Diario Promos Bancarias (5 Súper · Aislado)
+
+on:
+  schedule:
+    - cron: '30 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  promos-daily-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          pip install playwright
+          playwright install chromium --with-deps
+
+      - name: Ejecutar bot diario de promos
+        run: python -u scripts/run_promos_bot.py
+
+      - name: Publicar data/promos.json y registro interno
+        run: |
+          git config user.name "SEPA Promos Bot"
+          git config user.email "sepa-promos-bot@users.noreply.github.com"
+          git add data/promos.json data/promos_registro.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios en data/promos.json."
+            exit 0
+          fi
+          git commit -m "chore(promos): actualizar promos bancarias $(date -u +%Y-%m-%d) [skip ci]"
+          git push
