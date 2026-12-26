@@ -453,6 +453,39 @@ def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any]
             return None, f"tope_frecuencia_contradictoria ({tope_card_f} vs {tope_legal_f})"
     tope_final = (tope_legal_lbl if is_dia_image_mode else (tope_card_lbl or tope_legal_lbl)) or "no informado"
 
+    # 4b. Regla 2: Naranja X solo si la tarjeta dice el plan (Inicial, Turbo o Épico)
+    if banco == "Naranja X" and not re.search(r"plan\s+(?:inicial|turbo|[eé]pico)", low_card):
+        return None, "naranja_sin_plan_en_tarjeta"
+
+    # 4c. Regla 4: Si el legal limita la promo a un banco/billetera específico que la tarjeta no nombra, ocultarla
+    if legal_text and banco in ("Visa NFC", "American Express"):
+        for bank_kw, bank_pat in [
+            ("Cuenta DNI", r"cuenta\s*dni"),
+            ("Banco Provincia", r"banco\s*(?:de\s*la\s*)?provincia"),
+            ("Banco Ciudad", r"banco\s*ciudad"),
+            ("Banco Nación", r"banco\s*(?:de\s*la\s*)?naci[oó]n"),
+        ]:
+            if re.search(bank_pat, low_legal) and not re.search(bank_pat, low_card):
+                return None, f"legal_limita_otro_banco ({bank_kw})"
+
+    # 4d. Regla 5: Si el legal tiene varios tramos o carteras, % y tope deben coincidir con la cartera nombrada en tarjeta
+    tier_match = re.search(r"(?:cartera\s+(?:patagonia\s+)?(plus|singular|cl[aá]sica)|plan\s+(sueldo|inicial|turbo|[eé]pico))", low_card)
+    if tier_match and legal_text:
+        tier_name = (tier_match.group(1) or tier_match.group(2) or "").lower()
+        # Buscar tramo específico de esa cartera en el legal (dividiendo por "(1)", "(2)" o líneas/oraciones sin cortar en punto de miles)
+        tramos = re.split(r"(?=\(\d+\))", low_legal)
+        seg_txt = next((t for t in tramos if tier_name in t), "")
+        if not seg_txt:
+            seg_m = re.search(rf"([^\n;]{{0,240}}{re.escape(tier_name)}[^\n;]{{0,240}})", low_legal)
+            seg_txt = seg_m.group(1) if seg_m else ""
+        if seg_txt:
+            seg_pct = extract_percentage(seg_txt)
+            _, seg_tope_m, _ = extract_tope(seg_txt)
+            if seg_pct is not None and seg_pct != porcentaje:
+                return None, f"contradiccion_tramo_cartera ({tier_name}: card {porcentaje}% vs legal {seg_pct}%)"
+            if seg_tope_m is not None and tope_card_m is not None and seg_tope_m != tope_card_m:
+                return None, f"contradiccion_tope_cartera ({tier_name}: card {tope_card_m} vs legal {seg_tope_m})"
+
     # 5. Vencimiento: del legal (o campo propio de fin de vigencia)
     ini_card, fin_card = parse_dates_from_text(card_text, today.year)
     ini_legal, fin_legal = parse_dates_from_text(legal_text, today.year)
@@ -488,6 +521,10 @@ def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any]
         medio_pago = clean_text(raw.get("card_medio_pago") or card_text[:140]) or "no informado"
         compra_min = extract_compra_minima(card_text) or extract_compra_minima(legal_text) or "no informado"
 
+    # Regla 3: Si no se sabe cómo hay que pagar ("no informado"), ocultarla
+    if medio_pago == "no informado":
+        return None, "sin_medio_pago"
+
     # Tipo: si un lado dice "descuento" y el otro "reintegro", poner "reintegro"
     combined_low = f"{low_card} {low_legal}"
     tipo = "reintegro" if re.search(r"reintegro|cashback|bonificaci[oó]n\s+en\s+(?:el\s+)?resumen", combined_low) else "descuento"
@@ -502,27 +539,26 @@ def evaluate_raw_promo(raw: dict[str, Any], today: date) -> tuple[dict[str, Any]
     ):
         solo_formato = "MasGo"
 
-    # Exclusiones y condición especial (solo si figuran claras)
-    exclusiones = "no informado"
-    m_exc = re.search(r"(?:se\s+)?excluy(?:e|en)\s*:?\s*([^.]{10,200})", legal_text, re.I)
-    if not m_exc:
-        m_exc = re.search(r"no\s+(?:aplica|incluye|v[aá]lido)\s+(?:para\s+)?([^.]{10,200})", legal_text, re.I)
-    if m_exc:
-        exclusiones = clean_text(m_exc.group(1))
+    # Regla 6: No mostrar exclusiones extraídas del legal. En su lugar, en todas: "Tiene exclusiones. Ver condiciones"
+    exclusiones = "Tiene exclusiones. Ver condiciones"
 
+    # Regla 1: Condición especial solo si está en la tarjeta (nunca del legal). Si dice adicional para jubilados, la promo general es para todos.
     cond_parts: list[str] = []
-    if re.search(r"jubilados|pensionados", combined_low):
-        cond_parts.append("Jubilados y pensionados")
-    if re.search(r"plan\s+sueldo|cobren\s+sus\s+haberes", combined_low):
-        cond_parts.append("Plan Sueldo")
-    if re.search(r"\banses\b", combined_low):
-        cond_parts.append("Beneficiarios ANSES")
-    if re.search(r"plan\s+[eé]pico", combined_low):
-        cond_parts.append("Plan Épico")
-    elif re.search(r"plan\s+turbo", combined_low):
-        cond_parts.append("Plan Turbo")
-    elif re.search(r"plan\s+inicial", combined_low):
-        cond_parts.append("Plan Inicial")
+    if not is_dia_image_mode:
+        if re.search(r"jubilados|pensionados", low_card) and not re.search(r"adicional\s+(?:si\s+sos\s+|para\s+)?jubilado", low_card):
+            cond_parts.append("Jubilados y pensionados")
+        if re.search(r"plan\s+sueldo|cobren\s+sus\s+haberes", low_card):
+            cond_parts.append("Plan Sueldo")
+        if re.search(r"\banses\b", low_card):
+            cond_parts.append("Beneficiarios ANSES")
+        if re.search(r"empleados\s+p[uú]blicos|municipales\s+y\s+provinciales", low_card):
+            cond_parts.append("Empleados Públicos")
+        if re.search(r"plan\s+[eé]pico", low_card):
+            cond_parts.append("Plan Épico")
+        elif re.search(r"plan\s+turbo", low_card):
+            cond_parts.append("Plan Turbo")
+        elif re.search(r"plan\s+inicial", low_card):
+            cond_parts.append("Plan Inicial")
     condicion_especial = "; ".join(cond_parts) if cond_parts else "no informado"
 
     return {
@@ -690,12 +726,13 @@ def scrape_jumbo() -> list[dict[str, Any]]:
         forced_end = datetime.fromtimestamp(end_ts, TZ_AR).date() if end_ts > 0 else None
         forced_start = datetime.fromtimestamp(start_ts, TZ_AR).date() if start_ts > 0 else None
 
+        medio_jumbo = re.sub(r"^(?:[\d.,]+\s*%\s*|%\s*)+", "", clean_text(f"{disc_txt} {info}")).strip()
         results.append({
             "super": "Jumbo",
             "card_text": card_text,
             "card_bank_hint": bank_hint,
             "card_days": days,
-            "card_medio_pago": clean_text(f"{disc_txt} {info}")[:160],
+            "card_medio_pago": medio_jumbo[:160],
             "legal_text": legals,
             "forced_end_date": forced_end,
             "forced_start_date": forced_start,

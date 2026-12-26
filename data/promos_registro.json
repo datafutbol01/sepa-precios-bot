@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-26T14:07:14.450132-03:00",
-  "total_visibles": 39,
-  "total_ocultas": 161,
+  "generated_at": "2026-12-26T14:28:28.801378-03:00",
+  "total_visibles": 31,
+  "total_ocultas": 169,
   "ocultas": [
     {
       "super": "Carrefour",
@@ -91,6 +91,11 @@
     {
       "super": "Dia",
       "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "sin_medio_pago"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
       "motivo": "falta_porcentaje_en_legal"
     },
     {
@@ -101,6 +106,16 @@
     {
       "super": "Dia",
       "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "sin_medio_pago"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "sin_medio_pago"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
       "motivo": "falta_porcentaje_en_legal"
     },
     {
@@ -111,6 +126,11 @@
     {
       "super": "Dia",
       "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "naranja_sin_plan_en_tarjeta"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
       "motivo": "sin_dias_en_tarjeta"
     },
     {
@@ -122,6 +142,11 @@
       "super": "Dia",
       "card_preview": "TIENDAS Ver Legales",
       "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "TIENDAS Ver Legales",
+      "motivo": "sin_medio_pago"
     },
     {
       "super": "Dia",
@@ -137,6 +162,11 @@
       "super": "Dia",
       "card_preview": "TIENDAS Ver Legales",
       "motivo": "sin_dias_en_tarjeta"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "TIENDAS Ver Legales",
+      "motivo": "sin_medio_pago"
     },
     {
       "super": "Dia",
@@ -256,7 +286,7 @@
     {
       "super": "Jumbo",
       "card_preview": "15.00% EXCLUSIVO PARA CLIENTES NO ADHERIDOS A PLANES DE SUSCRIPCION NARANJA X. 15% de reintegro pagando con Tarjeta de Crédito Naranja X, Ta",
-      "motivo": "vencida (2026-03-31)"
+      "motivo": "naranja_sin_plan_en_tarjeta"
     },
     {
       "super": "Jumbo",
@@ -676,7 +706,12 @@
     {
       "super": "Jumbo",
       "card_preview": "30.00% Promoción válida los días martes del mes de Noviembre y Diciembre de 2026 o hasta agotar un stock total de 80.000 reintegros, lo que ",
-      "motivo": "fecha_fin_contradictoria (2026-12-31 vs 2027-01-01)"
+      "motivo": "naranja_sin_plan_en_tarjeta"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "20.00% Promoción válida los días martes del mes de Octubre a Diciembre de 2026 o hasta agotar un stock total de 80.000 reintegros, lo que oc",
+      "motivo": "naranja_sin_plan_en_tarjeta"
     },
     {
       "super": "Jumbo",
@@ -727,6 +762,11 @@
       "super": "ChangoMas",
       "card_preview": "30% Con tarjetas de Crédito y débito (Cuenta Sueldo) Tope: $15.000 semanal. (ICS)* Todos los Jueves",
       "motivo": "porcentaje_contradictorio (30% vs 20%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% SIN TOPE | Abonando con NFC con Tarjeta de Crédito Visa Promoción no acumulable con otras promociones. Abonando sin contacto (NFC) de di",
+      "motivo": "legal_limita_otro_banco (Cuenta DNI)"
     },
     {
       "super": "ChangoMas",
