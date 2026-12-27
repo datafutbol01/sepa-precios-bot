@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-26T14:40:51.117838-03:00",
-  "total_visibles": 28,
-  "total_ocultas": 172,
+  "generated_at": "2026-12-27T11:56:11.836752-03:00",
+  "total_visibles": 25,
+  "total_ocultas": 174,
   "ocultas": [
     {
       "super": "Carrefour",
@@ -190,16 +190,6 @@
     },
     {
       "super": "Coto",
-      "card_preview": "20% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de crédito Visa y Mastercard Sin tope de reintegro. Válido para el Sábado ",
-      "motivo": "sin_banco_en_tarjeta"
-    },
-    {
-      "super": "Coto",
-      "card_preview": "20% DE DESCUENTO Exclusivo en sucursales. Utilizando todos los medios de pago dentro de la app No válido para venta online (Coto Digital). A",
-      "motivo": "porcentaje_contradictorio (20% vs 30%)"
-    },
-    {
-      "super": "Coto",
       "card_preview": "10% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de crédito y débito. Sin tope de reintegro. Aplican exclusiones. Ver legal",
       "motivo": "sin_banco_en_tarjeta"
     },
@@ -257,6 +247,16 @@
       "super": "Coto",
       "card_preview": "25% DE DESCUENTO Exclusivo en sucursales. Utilizando todos los medios de pago dentro de la app Sin tope de reintegro. Aplican exclusiones. V",
       "motivo": "porcentaje_contradictorio (25% vs 30%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "20% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de crédito Visa y Mastercard Sin tope de reintegro. Válido para el Sábado ",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "20% DE DESCUENTO Exclusivo en sucursales. Utilizando todos los medios de pago dentro de la app No válido para venta online (Coto Digital). A",
+      "motivo": "porcentaje_contradictorio (20% vs 30%)"
     },
     {
       "super": "Jumbo",
@@ -810,6 +810,11 @@
     },
     {
       "super": "ChangoMas",
+      "card_preview": "30% Con tarjeta de Crédito Cabal Tope: $13.500 semanal (C2)* Sábado 26 de diciembre",
+      "motivo": "vencida (2026-12-26)"
+    },
+    {
+      "super": "ChangoMas",
       "card_preview": "20% SIN TOPE DE REINTEGRO Válido para Buenos Aires, CABA y Viedma. No acumulable con otras promociones bancarias. Aplican exclusiones. (CDNI",
       "motivo": "vencida (2026-02-03)"
     },
@@ -857,6 +862,11 @@
       "super": "ChangoMas",
       "card_preview": "30% Con Tarjeta de débito y crédito Visa Tope: $25.000 por cliente (H23)* Miércoles 23 y 30 de diciembre",
       "motivo": "legal_limita_otro_banco (MODO)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "25% Con tarjetas de crédito Visa y Mastercard (en un pago) Tope: $20.000 por día. (BP)* Sábado 19 y 26 de diciembre",
+      "motivo": "vencida (2026-12-26)"
     },
     {
       "super": "ChangoMas",

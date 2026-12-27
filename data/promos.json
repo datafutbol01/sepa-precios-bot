@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-26T14:40:51.117838-03:00",
-  "fecha_lectura_general": "2026-12-26",
+  "generated_at": "2026-12-27T11:56:11.836752-03:00",
+  "fecha_lectura_general": "2026-12-27",
   "fecha_lectura_por_super": {
-    "Carrefour": "2026-12-26",
-    "Dia": "2026-12-26",
-    "Coto": "2026-12-26",
-    "Jumbo": "2026-12-26",
-    "ChangoMas": "2026-12-26"
+    "Carrefour": "2026-12-27",
+    "Dia": "2026-12-27",
+    "Coto": "2026-12-27",
+    "Jumbo": "2026-12-27",
+    "ChangoMas": "2026-12-27"
   },
   "estado_por_super": {
     "Carrefour": {
       "status": "ok",
-      "count": 9,
+      "count": 8,
       "hidden_count": 15
     },
     "Dia": {
@@ -31,8 +31,8 @@
     },
     "ChangoMas": {
       "status": "ok",
-      "count": 14,
-      "hidden_count": 22
+      "count": 12,
+      "hidden_count": 24
     }
   },
   "promos": [
@@ -52,24 +52,6 @@
       "solo_formato": null,
       "vencimiento": "2026-12-30",
       "vencimiento_formatted": "30/12/2026",
-      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
-    },
-    {
-      "super": "Carrefour",
-      "banco_billetera": "Banco Provincia",
-      "tipo": "reintegro",
-      "porcentaje": 25,
-      "medio_pago": "EN TU COMPRA en un pago con Banco Provincia Con Tarjetas de Crédito Visa y Mastercard · No incluye Electro, Bazar ni Textil . Tope de devolución por evento por cliente de $20.000",
-      "dias": [
-        "sábado"
-      ],
-      "tope": "$20.000 por día",
-      "compra_minima": "no informado",
-      "exclusiones": "Tiene exclusiones. Ver condiciones",
-      "condicion_especial": "no informado",
-      "solo_formato": null,
-      "vencimiento": "2026-12-26",
-      "vencimiento_formatted": "26/12/2026",
       "link": "https://www.carrefour.com.ar/descuentos-bancarios"
     },
     {
@@ -384,24 +366,6 @@
     },
     {
       "super": "ChangoMas",
-      "banco_billetera": "Banco Credicoop",
-      "tipo": "reintegro",
-      "porcentaje": 30,
-      "medio_pago": "Con tarjeta de Crédito Cabal · Tope: $13.500 semanal (C2)*",
-      "dias": [
-        "sábado"
-      ],
-      "tope": "$13.500 por semana",
-      "compra_minima": "no informado",
-      "exclusiones": "Tiene exclusiones. Ver condiciones",
-      "condicion_especial": "no informado",
-      "solo_formato": null,
-      "vencimiento": "2026-12-26",
-      "vencimiento_formatted": "26/12/2026",
-      "link": "https://www.masonline.com.ar/promociones-bancarias"
-    },
-    {
-      "super": "ChangoMas",
       "banco_billetera": "Mercado Pago",
       "tipo": "reintegro",
       "porcentaje": 15,
@@ -526,24 +490,6 @@
       "solo_formato": null,
       "vencimiento": "2026-12-31",
       "vencimiento_formatted": "31/12/2026",
-      "link": "https://www.masonline.com.ar/promociones-bancarias"
-    },
-    {
-      "super": "ChangoMas",
-      "banco_billetera": "Banco Provincia",
-      "tipo": "reintegro",
-      "porcentaje": 25,
-      "medio_pago": "Con tarjetas de crédito Visa y Mastercard (en un pago) · Tope: $20.000 por día. (BP)*",
-      "dias": [
-        "sábado"
-      ],
-      "tope": "$20.000 por día",
-      "compra_minima": "no informado",
-      "exclusiones": "Tiene exclusiones. Ver condiciones",
-      "condicion_especial": "no informado",
-      "solo_formato": null,
-      "vencimiento": "2026-12-26",
-      "vencimiento_formatted": "26/12/2026",
       "link": "https://www.masonline.com.ar/promociones-bancarias"
     }
   ]
