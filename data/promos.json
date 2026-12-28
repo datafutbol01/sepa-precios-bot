@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-27T11:56:11.836752-03:00",
-  "fecha_lectura_general": "2026-12-27",
+  "generated_at": "2026-12-28T15:18:07.089839-03:00",
+  "fecha_lectura_general": "2026-12-28",
   "fecha_lectura_por_super": {
-    "Carrefour": "2026-12-27",
-    "Dia": "2026-12-27",
-    "Coto": "2026-12-27",
-    "Jumbo": "2026-12-27",
-    "ChangoMas": "2026-12-27"
+    "Carrefour": "2026-12-28",
+    "Dia": "2026-12-28",
+    "Coto": "2026-12-28",
+    "Jumbo": "2026-12-28",
+    "ChangoMas": "2026-12-28"
   },
   "estado_por_super": {
     "Carrefour": {
@@ -22,7 +22,7 @@
     "Coto": {
       "status": "ok",
       "count": 2,
-      "hidden_count": 16
+      "hidden_count": 12
     },
     "Jumbo": {
       "status": "ok",
@@ -31,8 +31,8 @@
     },
     "ChangoMas": {
       "status": "ok",
-      "count": 12,
-      "hidden_count": 24
+      "count": 13,
+      "hidden_count": 23
     }
   },
   "promos": [
@@ -485,6 +485,30 @@
       ],
       "tope": "$10.000 por mes",
       "compra_minima": "no informado",
+      "exclusiones": "Tiene exclusiones. Ver condiciones",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2026-12-31",
+      "vencimiento_formatted": "31/12/2026",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "MODO",
+      "tipo": "reintegro",
+      "porcentaje": 50,
+      "medio_pago": "En un pago a través de MODO · Promoción válida en compras superiores a $60.000, con un tope de reintegro de $30.000. Válida en las provincias de Santiago del Estero, Córdoba, Tucumán, Catamarca, Salta y Jujuy. (SOL)*",
+      "dias": [
+        "lunes",
+        "martes",
+        "miércoles",
+        "jueves",
+        "viernes",
+        "sábado",
+        "domingo"
+      ],
+      "tope": "$30.000",
+      "compra_minima": "$60.000",
       "exclusiones": "Tiene exclusiones. Ver condiciones",
       "condicion_especial": "no informado",
       "solo_formato": null,

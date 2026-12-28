@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-27T11:56:11.836752-03:00",
-  "total_visibles": 25,
-  "total_ocultas": 174,
+  "generated_at": "2026-12-28T15:18:07.089839-03:00",
+  "total_visibles": 26,
+  "total_ocultas": 169,
   "ocultas": [
     {
       "super": "Carrefour",
@@ -96,7 +96,7 @@
     {
       "super": "Dia",
       "card_preview": "ONLINE TIENDAS Ver Legales",
-      "motivo": "sin_medio_pago_explicito"
+      "motivo": "vencida (2026-12-27)"
     },
     {
       "super": "Dia",
@@ -180,16 +180,6 @@
     },
     {
       "super": "Coto",
-      "card_preview": "20% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de crédito Visa y Mastercard Sin tope de reintegro. Válido para el Sábado ",
-      "motivo": "sin_banco_en_tarjeta"
-    },
-    {
-      "super": "Coto",
-      "card_preview": "20% DE DESCUENTO Exclusivo en sucursales. Utilizando todos los medios de pago dentro de la app No válido para venta online (Coto Digital). A",
-      "motivo": "porcentaje_contradictorio (20% vs 30%)"
-    },
-    {
-      "super": "Coto",
       "card_preview": "10% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de crédito y débito. Sin tope de reintegro. Aplican exclusiones. Ver legal",
       "motivo": "sin_banco_en_tarjeta"
     },
@@ -247,16 +237,6 @@
       "super": "Coto",
       "card_preview": "25% DE DESCUENTO Exclusivo en sucursales. Utilizando todos los medios de pago dentro de la app Sin tope de reintegro. Aplican exclusiones. V",
       "motivo": "porcentaje_contradictorio (25% vs 30%)"
-    },
-    {
-      "super": "Coto",
-      "card_preview": "20% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de crédito Visa y Mastercard Sin tope de reintegro. Válido para el Sábado ",
-      "motivo": "sin_banco_en_tarjeta"
-    },
-    {
-      "super": "Coto",
-      "card_preview": "20% DE DESCUENTO Exclusivo en sucursales. Utilizando todos los medios de pago dentro de la app No válido para venta online (Coto Digital). A",
-      "motivo": "porcentaje_contradictorio (20% vs 30%)"
     },
     {
       "super": "Jumbo",
@@ -867,11 +847,6 @@
       "super": "ChangoMas",
       "card_preview": "25% Con tarjetas de crédito Visa y Mastercard (en un pago) Tope: $20.000 por día. (BP)* Sábado 19 y 26 de diciembre",
       "motivo": "vencida (2026-12-26)"
-    },
-    {
-      "super": "ChangoMas",
-      "card_preview": "50% SIN TOPE DE REINTEGRO En compras superiores a $60.000. VÁLIDO EN LAS PROVINCIAS DE SANTIAGO DEL ESTERO, CÓRDOBA, TUCUMÁN, CATAMARCA, SAL",
-      "motivo": "sin_banco_en_tarjeta"
     }
   ]
 }
