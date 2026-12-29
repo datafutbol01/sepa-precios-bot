@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28T15:18:07.089839-03:00",
-  "total_visibles": 26,
-  "total_ocultas": 169,
+  "generated_at": "2026-12-29T13:04:20.832354-03:00",
+  "total_visibles": 27,
+  "total_ocultas": 188,
   "ocultas": [
     {
       "super": "Carrefour",
@@ -185,11 +185,6 @@
     },
     {
       "super": "Coto",
-      "card_preview": "10% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de crédito y débito. Sin tope de reintegro. Aplican exclusiones. Ver legal",
-      "motivo": "sin_banco_en_tarjeta"
-    },
-    {
-      "super": "Coto",
       "card_preview": "15% DE DESCUENTO Exclusivo en sucursales. Programa ciudadanía porteña Sin tope de reintegro. Aplican exclusiones. Ver legal. Sucursal",
       "motivo": "sin_vencimiento"
     },
@@ -237,6 +232,11 @@
       "super": "Coto",
       "card_preview": "25% DE DESCUENTO Exclusivo en sucursales. Utilizando todos los medios de pago dentro de la app Sin tope de reintegro. Aplican exclusiones. V",
       "motivo": "porcentaje_contradictorio (25% vs 30%)"
+    },
+    {
+      "super": "Coto",
+      "card_preview": "10% DE DESCUENTO Exclusivo en sucursales. En un pago con tarjetas de crédito y débito. Sin tope de reintegro. Aplican exclusiones. Ver legal",
+      "motivo": "sin_banco_en_tarjeta"
     },
     {
       "super": "Jumbo",
@@ -780,6 +780,11 @@
     },
     {
       "super": "ChangoMas",
+      "card_preview": "20% Desde APP MODO o APP de bancos adheridos Pagando con tarjetas de crédito y/o débito. No aplica para pagos con transferencia (PCT) Tope: ",
+      "motivo": "vencida (2026-12-28)"
+    },
+    {
+      "super": "ChangoMas",
       "card_preview": "20% Con tarjeta de crédito SOL Tope: $10.000 semanal. Válido en las provincias de Córdoba, Santiago del Estero, Tucumán, Catamarca, Salta y ",
       "motivo": "sin_banco_en_tarjeta"
     },
@@ -797,11 +802,6 @@
       "super": "ChangoMas",
       "card_preview": "20% SIN TOPE DE REINTEGRO Válido para Buenos Aires, CABA y Viedma. No acumulable con otras promociones bancarias. Aplican exclusiones. (CDNI",
       "motivo": "vencida (2026-02-03)"
-    },
-    {
-      "super": "ChangoMas",
-      "card_preview": "20% Crédito Visa y Mastercard o Visa débito Tope: $12.000 semanal para Comafi Ahorro, Global, y/o Classic, Premium y/o Platinum. Tope: $15.0",
-      "motivo": "tope_monto_contradictorio (12000 vs 20000)"
     },
     {
       "super": "ChangoMas",
@@ -847,6 +847,101 @@
       "super": "ChangoMas",
       "card_preview": "25% Con tarjetas de crédito Visa y Mastercard (en un pago) Tope: $20.000 por día. (BP)* Sábado 19 y 26 de diciembre",
       "motivo": "vencida (2026-12-26)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "10% Todos los medios de pago Tope: $12.000 por transacción. No acumulable con otras promociones. Aplican exclusiones. (A) Todos los dias",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "10% Todos los medios de pago Tope: $12.000 por transacción. Excluye sucursal Luján. (EM) Todos los martes",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Con tarjeta de Crédito Tope: $10.000 semanal. Válido en las provincias de Córdoba, Santiago del Estero, Tucumán, Catamarca, Salta y Juju",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Plan Inicial - Con Crédito NaranjaX o débito Visa. Tope: $3.000 semanal.(NX) Todos los Martes",
+      "motivo": "no_iniciada_legal (2027-01-03)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "30% Plan Épico - Con Crédito NaranjaX o débito Visa Tope: $12.000 semanal. (NX) Todos los Martes",
+      "motivo": "porcentaje_contradictorio (30% vs 20%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "35% Con Crédito visa y mastercard Tope: $15.000 semanal. No acumulable con otras promociones. Aplican exclusiones. Todos los miércoles",
+      "motivo": "legal_limita_otro_banco (MODO)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "25% Plan Turbo - Con Crédito NaranjaX o débito Visa Tope: $9.500 semanal. (NX) Todos los Martes",
+      "motivo": "porcentaje_contradictorio (25% vs 20%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "30% Con Singular Crédito Visa y MasterCard Tope: $20.000 mensual. (P3)* Todos los sábados",
+      "motivo": "porcentaje_contradictorio (30% vs 15%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% SIN TOPE DE REINTEGRO Válido para Buenos Aires, CABA y Viedma. No acumulable con otras promociones bancarias. Aplican exclusiones. (CDNI",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Crédito Visa y Mastercard o Visa débito Tope: $12.000 semanal para Comafi Ahorro, Global, y/o Classic, Premium y/o Platinum. Tope: $15.0",
+      "motivo": "tope_monto_contradictorio (12000 vs 20000)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Con Plus Crédito Visa y MasterCard Tope: $10.000 mensual. (P2)* Todos los sábados",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "15% Con Clásica Crédito Visa y MasterCard Tope: $10.000 mensual. (P1)* Todos los sábados",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "15% Paga con QR de todas las billeteras virtuales SIN TOPE DE REINTEGRO (BV) Viernes, Sábados y Domingos",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Desde APP MODO o APP de bancos aheridos. \" Pagando con tarjetas de crédito y/o débito. No aplica para pagos con transferencia (PCT) Tope",
+      "motivo": "no_iniciada_legal (2026-12-31)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "30% Con tarjetas de Crédito y débito Cabal Tope: $9.000 semanal. Todos los jueves",
+      "motivo": "no_iniciada_legal (2027-01-01)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "10% Con App MODO o App BNA+ \" Pagando con tarjetas de crédito y/o débito MasterCard. No aplica para pagos con transferencia (PCT) Tope: $7.5",
+      "motivo": "no_iniciada_legal (2026-12-31)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "15% SIN TOPE DE REINTEGRO Pagando con QR. No acumulable con otras promociones. Aplican exclusiones.(MP) Todos los Martes",
+      "motivo": "no_iniciada_legal (2026-12-31)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "15% ¡SIN TOPE DE REINTEGRO! Todos los miércoles y jueves",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% ¡SIN TOPE DE REINTEGRO! Promoción exclusiva para las tiendas de MASGO para socios de masclub. No acumulable con otras promociones. Consu",
+      "motivo": "no_iniciada_legal (2026-12-31)"
     }
   ]
 }
