@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-29T13:04:20.832354-03:00",
-  "fecha_lectura_general": "2026-12-29",
+  "generated_at": "2026-12-30T12:39:03.681295-03:00",
+  "fecha_lectura_general": "2026-12-30",
   "fecha_lectura_por_super": {
-    "Carrefour": "2026-12-29",
-    "Dia": "2026-12-29",
+    "Carrefour": "2026-12-30",
+    "Dia": "2026-12-30",
     "Coto": "2026-12-29",
-    "Jumbo": "2026-12-29",
-    "ChangoMas": "2026-12-29"
+    "Jumbo": "2026-12-30",
+    "ChangoMas": "2026-12-30"
   },
   "estado_por_super": {
     "Carrefour": {
@@ -17,12 +17,12 @@
     "Dia": {
       "status": "ok",
       "count": 1,
-      "hidden_count": 20
+      "hidden_count": 19
     },
     "Coto": {
-      "status": "ok",
+      "status": "robots_blocked_preserved",
       "count": 2,
-      "hidden_count": 12
+      "detail": "robots.txt error: HTTP Error 503: Service Unavailable"
     },
     "Jumbo": {
       "status": "ok",
@@ -31,8 +31,8 @@
     },
     "ChangoMas": {
       "status": "ok",
-      "count": 14,
-      "hidden_count": 42
+      "count": 13,
+      "hidden_count": 40
     }
   },
   "promos": [
@@ -275,6 +275,80 @@
     },
     {
       "super": "ChangoMas",
+      "banco_billetera": "Cuenta DNI",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "SIN TOPE | Abonando con NFC con Tarjeta de Crédito Visa · Promoción no acumulable con otras promociones. Abonando sin contacto (NFC) con tarjetas Visa crédito habilitadas en Cuenta DNI y dispositivos con sistema operativo Android. (BP-DNI)*",
+      "dias": [
+        "jueves"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "Tiene exclusiones. Ver condiciones",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2027-03-31",
+      "vencimiento_formatted": "31/03/2027",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Supervielle",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "Exclusivo Jubilados - Con Visa débito · Tope: $25.000 mensual. (S2)*",
+      "dias": [
+        "martes"
+      ],
+      "tope": "$25.000 por mes",
+      "compra_minima": "no informado",
+      "exclusiones": "Tiene exclusiones. Ver condiciones",
+      "condicion_especial": "Jubilados y pensionados",
+      "solo_formato": null,
+      "vencimiento": "2027-03-31",
+      "vencimiento_formatted": "31/03/2027",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Columbia",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "Con tarjetas de Crédito Visa y MasterCard · Tope: $10.000 semanal (BC)*",
+      "dias": [
+        "martes",
+        "sábado"
+      ],
+      "tope": "$10.000 por semana",
+      "compra_minima": "no informado",
+      "exclusiones": "Tiene exclusiones. Ver condiciones",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2027-03-31",
+      "vencimiento_formatted": "31/03/2027",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
+      "banco_billetera": "Banco Columbia",
+      "tipo": "reintegro",
+      "porcentaje": 20,
+      "medio_pago": "Con tarjetas de Crédito Visa y MasterCard · Tope: $10.000 semanal.",
+      "dias": [
+        "martes",
+        "sábado"
+      ],
+      "tope": "$10.000 por semana",
+      "compra_minima": "no informado",
+      "exclusiones": "Tiene exclusiones. Ver condiciones",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2027-03-31",
+      "vencimiento_formatted": "31/03/2027",
+      "link": "https://www.masonline.com.ar/promociones-bancarias"
+    },
+    {
+      "super": "ChangoMas",
       "banco_billetera": "Banco Ciudad",
       "tipo": "reintegro",
       "porcentaje": 35,
@@ -435,104 +509,6 @@
       "solo_formato": null,
       "vencimiento": "2026-12-31",
       "vencimiento_formatted": "31/12/2026",
-      "link": "https://www.masonline.com.ar/promociones-bancarias"
-    },
-    {
-      "super": "ChangoMas",
-      "banco_billetera": "MODO",
-      "tipo": "reintegro",
-      "porcentaje": 50,
-      "medio_pago": "En un pago a través de MODO · Promoción válida en compras superiores a $60.000, con un tope de reintegro de $30.000. Válida en las provincias de Santiago del Estero, Córdoba, Tucumán, Catamarca, Salta y Jujuy. (SOL)*",
-      "dias": [
-        "lunes",
-        "martes",
-        "miércoles",
-        "jueves",
-        "viernes",
-        "sábado",
-        "domingo"
-      ],
-      "tope": "$30.000",
-      "compra_minima": "$60.000",
-      "exclusiones": "Tiene exclusiones. Ver condiciones",
-      "condicion_especial": "no informado",
-      "solo_formato": null,
-      "vencimiento": "2026-12-31",
-      "vencimiento_formatted": "31/12/2026",
-      "link": "https://www.masonline.com.ar/promociones-bancarias"
-    },
-    {
-      "super": "ChangoMas",
-      "banco_billetera": "Cuenta DNI",
-      "tipo": "reintegro",
-      "porcentaje": 20,
-      "medio_pago": "SIN TOPE | Abonando con NFC con Tarjeta de Crédito Visa · Promoción no acumulable con otras promociones. Abonando sin contacto (NFC) con tarjetas Visa crédito habilitadas en Cuenta DNI y dispositivos con sistema operativo Android. (BP-DNI)*",
-      "dias": [
-        "jueves"
-      ],
-      "tope": "Sin tope",
-      "compra_minima": "no informado",
-      "exclusiones": "Tiene exclusiones. Ver condiciones",
-      "condicion_especial": "no informado",
-      "solo_formato": null,
-      "vencimiento": "2027-03-31",
-      "vencimiento_formatted": "31/03/2027",
-      "link": "https://www.masonline.com.ar/promociones-bancarias"
-    },
-    {
-      "super": "ChangoMas",
-      "banco_billetera": "Banco Supervielle",
-      "tipo": "reintegro",
-      "porcentaje": 20,
-      "medio_pago": "Exclusivo Jubilados - Con Visa débito · Tope: $25.000 mensual. (S2)*",
-      "dias": [
-        "martes"
-      ],
-      "tope": "$25.000 por mes",
-      "compra_minima": "no informado",
-      "exclusiones": "Tiene exclusiones. Ver condiciones",
-      "condicion_especial": "Jubilados y pensionados",
-      "solo_formato": null,
-      "vencimiento": "2027-03-31",
-      "vencimiento_formatted": "31/03/2027",
-      "link": "https://www.masonline.com.ar/promociones-bancarias"
-    },
-    {
-      "super": "ChangoMas",
-      "banco_billetera": "Banco Columbia",
-      "tipo": "reintegro",
-      "porcentaje": 20,
-      "medio_pago": "Con tarjetas de Crédito Visa y MasterCard · Tope: $10.000 semanal (BC)*",
-      "dias": [
-        "martes",
-        "sábado"
-      ],
-      "tope": "$10.000 por semana",
-      "compra_minima": "no informado",
-      "exclusiones": "Tiene exclusiones. Ver condiciones",
-      "condicion_especial": "no informado",
-      "solo_formato": null,
-      "vencimiento": "2027-03-31",
-      "vencimiento_formatted": "31/03/2027",
-      "link": "https://www.masonline.com.ar/promociones-bancarias"
-    },
-    {
-      "super": "ChangoMas",
-      "banco_billetera": "Banco Columbia",
-      "tipo": "reintegro",
-      "porcentaje": 20,
-      "medio_pago": "Con tarjetas de Crédito Visa y MasterCard · Tope: $10.000 semanal.",
-      "dias": [
-        "martes",
-        "sábado"
-      ],
-      "tope": "$10.000 por semana",
-      "compra_minima": "no informado",
-      "exclusiones": "Tiene exclusiones. Ver condiciones",
-      "condicion_especial": "no informado",
-      "solo_formato": null,
-      "vencimiento": "2027-03-31",
-      "vencimiento_formatted": "31/03/2027",
       "link": "https://www.masonline.com.ar/promociones-bancarias"
     }
   ]
