@@ -104,9 +104,14 @@ if ($chainEvents) {
     Show-WindowsAlert -Title "SEPA Bot: Novedad en cadenas" -Message $chainEvents -IconType "Info"
 }
 
-# Subir cambios a GitHub sin inflar historial
+# Subir cambios a GitHub sin inflar historial ni chocar con promos-v2
+$prevEAP = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 try {
-    & git add data/precios_menudata.json data/precios_dataprecios.json data/frescos_revision_manual.json data/dp_index.json data/dp_shards data/zonas data/manifest.json data/chain_status.json 2>&1 | Out-Null
+    & git fetch origin main 2>&1 | ForEach-Object { Add-Content -Path $LogFile -Value "$_" }
+    & git merge --no-edit -X ours origin/main 2>&1 | ForEach-Object { Add-Content -Path $LogFile -Value "$_" }
+
+    & git add data/precios_menudata.json data/dp_catalog.json data/dp_sucursales.json data/dp_zonas data/zonas data/manifest.json data/chain_status.json 2>&1 | Out-Null
     if (Test-Path (Join-Path $RepoDir "data\precios_revision.json")) {
         & git add data/precios_revision.json 2>&1 | Out-Null
     }
@@ -115,12 +120,14 @@ try {
         $lastMsg = (& git log -1 --pretty=%s 2>$null)
         if ($lastMsg -match "^chore\(sepa-snapshot\):") {
             & git commit --amend -m "chore(sepa-snapshot): $dataDate [skip ci]" 2>&1 | Out-Null
-            & git push --force-with-lease origin main 2>&1 | ForEach-Object { Add-Content -Path $LogFile -Value $_ }
+            $pushOut = & git push --force-with-lease origin main 2>&1
         } else {
             & git commit -m "chore(sepa-snapshot): $dataDate [skip ci]" 2>&1 | Out-Null
-            & git push origin main 2>&1 | ForEach-Object { Add-Content -Path $LogFile -Value $_ }
+            $pushOut = & git push origin main 2>&1
         }
-        if ($LASTEXITCODE -ne 0) {
+        $pushExit = $LASTEXITCODE
+        $pushOut | ForEach-Object { Add-Content -Path $LogFile -Value "$_" }
+        if ($pushExit -ne 0) {
             Show-WindowsAlert -Title "SEPA Bot: Fallo git push" -Message "Los precios se guardaron local, pero fallo la subida a GitHub." -IconType "Error"
             exit 1
         }
@@ -131,6 +138,8 @@ try {
     Add-Content -Path $LogFile -Value "EXCEPCION GIT: $_"
     Show-WindowsAlert -Title "SEPA Bot: Error subiendo a GitHub" -Message "$_" -IconType "Error"
     exit 1
+} finally {
+    $ErrorActionPreference = $prevEAP
 }
 
 } finally {

@@ -3,5 +3,7 @@ __pycache__/
 *.pyc
 .DS_Store
 
+.env
+data/historico_semana_actual.json
 data/windows_task.log
 data/_gh_out.txt

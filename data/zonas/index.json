@@ -1,20 +1,15 @@
 {
-  "fecha_dato_zip": "2026-12-23",
-  "generated_at": "2026-12-24T02:05:47Z",
+  "fecha_dato_zip": "2026-12-30",
+  "generated_at": "2026-12-30T19:04:01Z",
   "zonas": [
     {
       "slug": "caba",
       "nombre": "CABA",
       "cadenas": [
         {
-          "id": "Coto",
-          "nombre": "Coto",
-          "sucursales": 65
-        },
-        {
           "id": "Carrefour",
           "nombre": "Carrefour",
-          "sucursales": 34
+          "sucursales": 390
         },
         {
           "id": "Dia",
@@ -42,26 +37,23 @@
           "sucursales": 2
         }
       ],
-      "total_sucursales": 570
+      "cadenas_con_datos": 6,
+      "comparacion_pobre": false,
+      "total_sucursales": 861
     },
     {
       "slug": "gba",
       "nombre": "GBA (Gran Buenos Aires)",
       "cadenas": [
         {
-          "id": "Coto",
-          "nombre": "Coto",
-          "sucursales": 38
-        },
-        {
           "id": "Carrefour",
           "nombre": "Carrefour",
-          "sucursales": 47
+          "sucursales": 115
         },
         {
           "id": "Dia",
           "nombre": "DIA %",
-          "sucursales": 271
+          "sucursales": 289
         },
         {
           "id": "Jumbo",
@@ -76,44 +68,114 @@
         {
           "id": "Vea",
           "nombre": "Vea",
-          "sucursales": 14
+          "sucursales": 15
         },
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 16
+          "sucursales": 26
         },
         {
           "id": "La Anonima",
           "nombre": "La Anónima",
-          "sucursales": 2
+          "sucursales": 6
         },
         {
           "id": "Coop. Obrera",
           "nombre": "Coop. Obrera",
-          "sucursales": 4
+          "sucursales": 13
+        },
+        {
+          "id": "Toledo",
+          "nombre": "Toledo",
+          "sucursales": 3
         }
       ],
-      "total_sucursales": 421
+      "cadenas_con_datos": 9,
+      "comparacion_pobre": false,
+      "total_sucursales": 496
+    },
+    {
+      "slug": "la-plata",
+      "nombre": "La Plata",
+      "cadenas": [
+        {
+          "id": "Carrefour",
+          "nombre": "Carrefour",
+          "sucursales": 4
+        },
+        {
+          "id": "Disco",
+          "nombre": "Disco",
+          "sucursales": 3
+        },
+        {
+          "id": "Vea",
+          "nombre": "Vea",
+          "sucursales": 4
+        },
+        {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 1
+        },
+        {
+          "id": "Coop. Obrera",
+          "nombre": "Coop. Obrera",
+          "sucursales": 1
+        }
+      ],
+      "cadenas_con_datos": 5,
+      "comparacion_pobre": false,
+      "total_sucursales": 13
+    },
+    {
+      "slug": "mar-del-plata",
+      "nombre": "Mar del Plata",
+      "cadenas": [
+        {
+          "id": "Carrefour",
+          "nombre": "Carrefour",
+          "sucursales": 3
+        },
+        {
+          "id": "Disco",
+          "nombre": "Disco",
+          "sucursales": 5
+        },
+        {
+          "id": "Vea",
+          "nombre": "Vea",
+          "sucursales": 3
+        },
+        {
+          "id": "Coop. Obrera",
+          "nombre": "Coop. Obrera",
+          "sucursales": 5
+        },
+        {
+          "id": "Toledo",
+          "nombre": "Toledo",
+          "sucursales": 23
+        }
+      ],
+      "cadenas_con_datos": 5,
+      "comparacion_pobre": false,
+      "total_sucursales": 39
     },
     {
       "slug": "interior-pba",
       "nombre": "Interior de Buenos Aires",
       "cadenas": [
         {
-          "id": "Coto",
-          "nombre": "Coto",
-          "sucursales": 9
-        },
-        {
           "id": "Carrefour",
           "nombre": "Carrefour",
-          "sucursales": 17
+          "sucursales": 26
         },
         {
           "id": "Dia",
           "nombre": "DIA %",
-          "sucursales": 149
+          "sucursales": 131
         },
         {
           "id": "Disco",
@@ -123,25 +185,81 @@
         {
           "id": "Vea",
           "nombre": "Vea",
-          "sucursales": 18
+          "sucursales": 17
         },
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 4
+          "sucursales": 6
         },
         {
           "id": "La Anonima",
           "nombre": "La Anónima",
-          "sucursales": 21
+          "sucursales": 17
         },
         {
           "id": "Coop. Obrera",
           "nombre": "Coop. Obrera",
-          "sucursales": 88
+          "sucursales": 79
+        },
+        {
+          "id": "Toledo",
+          "nombre": "Toledo",
+          "sucursales": 25
+        },
+        {
+          "id": "Unicoop",
+          "nombre": "Unicoop",
+          "sucursales": 3
         }
       ],
-      "total_sucursales": 315
+      "cadenas_con_datos": 9,
+      "comparacion_pobre": false,
+      "total_sucursales": 313
+    },
+    {
+      "slug": "cordoba-capital",
+      "nombre": "Córdoba Capital",
+      "cadenas": [
+        {
+          "id": "Carrefour",
+          "nombre": "Carrefour",
+          "sucursales": 44
+        },
+        {
+          "id": "Dia",
+          "nombre": "DIA %",
+          "sucursales": 3
+        },
+        {
+          "id": "Jumbo",
+          "nombre": "Jumbo",
+          "sucursales": 1
+        },
+        {
+          "id": "Disco",
+          "nombre": "Disco",
+          "sucursales": 11
+        },
+        {
+          "id": "Vea",
+          "nombre": "Vea",
+          "sucursales": 12
+        },
+        {
+          "id": "La Anonima",
+          "nombre": "La Anónima",
+          "sucursales": 4
+        },
+        {
+          "id": "Mariano Max",
+          "nombre": "Mariano Max",
+          "sucursales": 5
+        }
+      ],
+      "cadenas_con_datos": 7,
+      "comparacion_pobre": false,
+      "total_sucursales": 80
     },
     {
       "slug": "cordoba",
@@ -150,7 +268,7 @@
         {
           "id": "Carrefour",
           "nombre": "Carrefour",
-          "sucursales": 6
+          "sucursales": 50
         },
         {
           "id": "Dia",
@@ -175,7 +293,7 @@
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 4
+          "sucursales": 7
         },
         {
           "id": "La Anonima",
@@ -186,19 +304,50 @@
           "id": "Coop. Obrera",
           "nombre": "Coop. Obrera",
           "sucursales": 1
+        },
+        {
+          "id": "Mariano Max",
+          "nombre": "Mariano Max",
+          "sucursales": 11
         }
       ],
-      "total_sucursales": 67
+      "cadenas_con_datos": 9,
+      "comparacion_pobre": false,
+      "total_sucursales": 125
+    },
+    {
+      "slug": "rosario",
+      "nombre": "Rosario",
+      "cadenas": [
+        {
+          "id": "Carrefour",
+          "nombre": "Carrefour",
+          "sucursales": 5
+        },
+        {
+          "id": "Jumbo",
+          "nombre": "Jumbo",
+          "sucursales": 1
+        },
+        {
+          "id": "Vea",
+          "nombre": "Vea",
+          "sucursales": 1
+        },
+        {
+          "id": "La Anonima",
+          "nombre": "La Anónima",
+          "sucursales": 1
+        }
+      ],
+      "cadenas_con_datos": 4,
+      "comparacion_pobre": true,
+      "total_sucursales": 8
     },
     {
       "slug": "santa-fe",
       "nombre": "Santa Fe",
       "cadenas": [
-        {
-          "id": "Coto",
-          "nombre": "Coto",
-          "sucursales": 7
-        },
         {
           "id": "Carrefour",
           "nombre": "Carrefour",
@@ -240,21 +389,47 @@
           "sucursales": 2
         }
       ],
-      "total_sucursales": 40
+      "cadenas_con_datos": 8,
+      "comparacion_pobre": false,
+      "total_sucursales": 33
+    },
+    {
+      "slug": "gran-mendoza",
+      "nombre": "Gran Mendoza",
+      "cadenas": [
+        {
+          "id": "Carrefour",
+          "nombre": "Carrefour",
+          "sucursales": 24
+        },
+        {
+          "id": "Jumbo",
+          "nombre": "Jumbo",
+          "sucursales": 1
+        },
+        {
+          "id": "Vea",
+          "nombre": "Vea",
+          "sucursales": 26
+        },
+        {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 3
+        }
+      ],
+      "cadenas_con_datos": 4,
+      "comparacion_pobre": false,
+      "total_sucursales": 54
     },
     {
       "slug": "mendoza",
       "nombre": "Mendoza",
       "cadenas": [
         {
-          "id": "Coto",
-          "nombre": "Coto",
-          "sucursales": 1
-        },
-        {
           "id": "Carrefour",
           "nombre": "Carrefour",
-          "sucursales": 9
+          "sucursales": 25
         },
         {
           "id": "Jumbo",
@@ -269,10 +444,12 @@
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 3
+          "sucursales": 5
         }
       ],
-      "total_sucursales": 51
+      "cadenas_con_datos": 4,
+      "comparacion_pobre": false,
+      "total_sucursales": 68
     },
     {
       "slug": "tucuman",
@@ -296,7 +473,7 @@
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 1
+          "sucursales": 5
         },
         {
           "id": "La Anonima",
@@ -304,7 +481,9 @@
           "sucursales": 2
         }
       ],
-      "total_sucursales": 19
+      "cadenas_con_datos": 5,
+      "comparacion_pobre": false,
+      "total_sucursales": 23
     },
     {
       "slug": "salta",
@@ -331,22 +510,24 @@
           "sucursales": 10
         },
         {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 4
+        },
+        {
           "id": "La Anonima",
           "nombre": "La Anónima",
           "sucursales": 1
         }
       ],
-      "total_sucursales": 39
+      "cadenas_con_datos": 6,
+      "comparacion_pobre": false,
+      "total_sucursales": 43
     },
     {
       "slug": "entre-rios",
       "nombre": "Entre Ríos",
       "cadenas": [
-        {
-          "id": "Coto",
-          "nombre": "Coto",
-          "sucursales": 1
-        },
         {
           "id": "Carrefour",
           "nombre": "Carrefour",
@@ -365,20 +546,22 @@
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 1
+          "sucursales": 2
+        },
+        {
+          "id": "La Agricola",
+          "nombre": "La Agrícola Regional",
+          "sucursales": 4
         }
       ],
-      "total_sucursales": 81
+      "cadenas_con_datos": 5,
+      "comparacion_pobre": false,
+      "total_sucursales": 85
     },
     {
       "slug": "neuquen",
       "nombre": "Neuquén",
       "cadenas": [
-        {
-          "id": "Coto",
-          "nombre": "Coto",
-          "sucursales": 1
-        },
         {
           "id": "Carrefour",
           "nombre": "Carrefour",
@@ -397,7 +580,7 @@
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 1
+          "sucursales": 2
         },
         {
           "id": "La Anonima",
@@ -410,6 +593,8 @@
           "sucursales": 22
         }
       ],
+      "cadenas_con_datos": 6,
+      "comparacion_pobre": true,
       "total_sucursales": 60
     },
     {
@@ -427,6 +612,11 @@
           "sucursales": 3
         },
         {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 4
+        },
+        {
           "id": "La Anonima",
           "nombre": "La Anónima",
           "sucursales": 31
@@ -437,7 +627,9 @@
           "sucursales": 26
         }
       ],
-      "total_sucursales": 62
+      "cadenas_con_datos": 5,
+      "comparacion_pobre": false,
+      "total_sucursales": 66
     },
     {
       "slug": "chubut",
@@ -461,7 +653,7 @@
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 2
+          "sucursales": 4
         },
         {
           "id": "La Anonima",
@@ -474,7 +666,9 @@
           "sucursales": 8
         }
       ],
-      "total_sucursales": 43
+      "cadenas_con_datos": 6,
+      "comparacion_pobre": false,
+      "total_sucursales": 45
     },
     {
       "slug": "santa-cruz",
@@ -491,6 +685,8 @@
           "sucursales": 27
         }
       ],
+      "cadenas_con_datos": 2,
+      "comparacion_pobre": true,
       "total_sucursales": 30
     },
     {
@@ -508,6 +704,8 @@
           "sucursales": 11
         }
       ],
+      "cadenas_con_datos": 2,
+      "comparacion_pobre": true,
       "total_sucursales": 14
     },
     {
@@ -520,6 +718,11 @@
           "sucursales": 2
         },
         {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 3
+        },
+        {
           "id": "La Anonima",
           "nombre": "La Anónima",
           "sucursales": 9
@@ -530,7 +733,9 @@
           "sucursales": 7
         }
       ],
-      "total_sucursales": 18
+      "cadenas_con_datos": 4,
+      "comparacion_pobre": false,
+      "total_sucursales": 21
     },
     {
       "slug": "san-juan",
@@ -554,7 +759,7 @@
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 1
+          "sucursales": 3
         },
         {
           "id": "La Anonima",
@@ -562,7 +767,9 @@
           "sucursales": 1
         }
       ],
-      "total_sucursales": 18
+      "cadenas_con_datos": 5,
+      "comparacion_pobre": false,
+      "total_sucursales": 20
     },
     {
       "slug": "san-luis",
@@ -581,10 +788,12 @@
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 1
+          "sucursales": 2
         }
       ],
-      "total_sucursales": 6
+      "cadenas_con_datos": 3,
+      "comparacion_pobre": true,
+      "total_sucursales": 7
     },
     {
       "slug": "corrientes",
@@ -608,7 +817,7 @@
         {
           "id": "ChangoMas",
           "nombre": "ChangoMás",
-          "sucursales": 1
+          "sucursales": 3
         },
         {
           "id": "La Anonima",
@@ -616,7 +825,9 @@
           "sucursales": 2
         }
       ],
-      "total_sucursales": 22
+      "cadenas_con_datos": 5,
+      "comparacion_pobre": true,
+      "total_sucursales": 24
     },
     {
       "slug": "chaco",
@@ -643,6 +854,8 @@
           "sucursales": 1
         }
       ],
+      "cadenas_con_datos": 4,
+      "comparacion_pobre": true,
       "total_sucursales": 4
     },
     {
@@ -650,12 +863,24 @@
       "nombre": "Misiones",
       "cadenas": [
         {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 2
+        },
+        {
           "id": "La Anonima",
           "nombre": "La Anónima",
           "sucursales": 1
+        },
+        {
+          "id": "California",
+          "nombre": "California",
+          "sucursales": 7
         }
       ],
-      "total_sucursales": 1
+      "cadenas_con_datos": 3,
+      "comparacion_pobre": true,
+      "total_sucursales": 10
     },
     {
       "slug": "jujuy",
@@ -665,9 +890,16 @@
           "id": "Vea",
           "nombre": "Vea",
           "sucursales": 3
+        },
+        {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 2
         }
       ],
-      "total_sucursales": 3
+      "cadenas_con_datos": 2,
+      "comparacion_pobre": true,
+      "total_sucursales": 5
     },
     {
       "slug": "santiago-del-estero",
@@ -679,12 +911,19 @@
           "sucursales": 3
         },
         {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 2
+        },
+        {
           "id": "La Anonima",
           "nombre": "La Anónima",
           "sucursales": 1
         }
       ],
-      "total_sucursales": 4
+      "cadenas_con_datos": 3,
+      "comparacion_pobre": true,
+      "total_sucursales": 6
     },
     {
       "slug": "catamarca",
@@ -699,9 +938,16 @@
           "id": "Vea",
           "nombre": "Vea",
           "sucursales": 4
+        },
+        {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 1
         }
       ],
-      "total_sucursales": 6
+      "cadenas_con_datos": 3,
+      "comparacion_pobre": true,
+      "total_sucursales": 7
     },
     {
       "slug": "la-rioja",
@@ -716,9 +962,16 @@
           "id": "Vea",
           "nombre": "Vea",
           "sucursales": 2
+        },
+        {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 1
         }
       ],
-      "total_sucursales": 3
+      "cadenas_con_datos": 3,
+      "comparacion_pobre": true,
+      "total_sucursales": 4
     },
     {
       "slug": "formosa",
@@ -728,9 +981,16 @@
           "id": "Carrefour",
           "nombre": "Carrefour",
           "sucursales": 2
+        },
+        {
+          "id": "ChangoMas",
+          "nombre": "ChangoMás",
+          "sucursales": 3
         }
       ],
-      "total_sucursales": 2
+      "cadenas_con_datos": 2,
+      "comparacion_pobre": true,
+      "total_sucursales": 5
     }
   ]
 }

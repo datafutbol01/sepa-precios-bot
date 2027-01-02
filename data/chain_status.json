@@ -1,42 +1,66 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-30",
   "stale": false,
   "chains": {
     "Coto": {
-      "status": "missing",
+      "status": "expired",
       "last_seen": "2026-12-19"
     },
     "Carrefour": {
       "status": "present",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-30"
     },
     "Dia": {
       "status": "present",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-30"
     },
     "Jumbo": {
       "status": "present",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-30"
     },
     "Disco": {
       "status": "present",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-30"
     },
     "Vea": {
       "status": "present",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-30"
     },
     "ChangoMas": {
       "status": "present",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-30"
     },
     "La Anonima": {
       "status": "present",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-30"
     },
     "Coop. Obrera": {
       "status": "present",
-      "last_seen": "2026-12-23"
+      "last_seen": "2026-12-30"
+    },
+    "Toledo": {
+      "status": "present",
+      "last_seen": "2026-12-30"
+    },
+    "Mariano Max": {
+      "status": "present",
+      "last_seen": "2026-12-30"
+    },
+    "California": {
+      "status": "present",
+      "last_seen": "2026-12-30"
+    },
+    "La Agricola": {
+      "status": "present",
+      "last_seen": "2026-12-30"
+    },
+    "Unicoop": {
+      "status": "present",
+      "last_seen": "2026-12-30"
+    },
+    "Comodin": {
+      "status": "missing",
+      "last_seen": "2026-12-29"
     }
   }
 }

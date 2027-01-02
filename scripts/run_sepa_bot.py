@@ -883,6 +883,13 @@ def main() -> int:
         with open(REVISION_PATH, "w", encoding="utf-8") as f:
             json.dump({"fecha_dato": current_date, "items": revision_alerts}, f, ensure_ascii=False, indent=2)
 
+    # Guardado diario en buffer local y consolidacion semanal (domingos) en Supabase (no bloqueante)
+    try:
+        from supabase_history import record_and_maybe_publish_weekly_history
+        record_and_maybe_publish_weekly_history(REPO_DIR, current_date, dp_zonas_dir)
+    except Exception as exc:
+        print(f"[Historico] Error no bloqueante en historico semanal: {exc}")
+
     duration_sec = round(time.time() - t_start, 2)
     print(f"OK! 25 zonas generadas en {duration_sec}s | missing={missing_chains} | absurdos={len(revision_alerts)}")
     if fail_on_alert and (chain_events or revision_alerts):

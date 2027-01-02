@@ -1,8 +1,9 @@
 {
-  "version": "2026-12-24T02:05:47Z",
-  "fecha_dato_zip": "2026-12-23",
+  "version": "2026-12-30T19:04:01Z",
+  "fecha_dato_zip": "2026-12-30",
   "cadenas_faltantes_hoy": [
-    "Coto"
+    "Coto",
+    "Comodin"
   ],
-  "zonas_count": 25
+  "zonas_count": 30
 }

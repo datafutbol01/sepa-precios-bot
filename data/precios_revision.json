@@ -1,5 +1,5 @@
 {
-  "fecha_dato": "2026-12-23",
+  "fecha_dato": "2026-12-30",
   "items": [
     {
       "tipo": "precio_absurdo_fresco",
@@ -7,8 +7,35 @@
       "ingrediente": "Calabaza cabutia o anco",
       "cadena": "ChangoMas",
       "precio_descartado": 699.0,
-      "mediana_otras_cadenas": 2344.5,
-      "fecha_dato": "2026-12-23"
+      "mediana_otras_cadenas": 2690.0,
+      "fecha_dato": "2026-12-30"
+    },
+    {
+      "tipo": "precio_absurdo_fresco",
+      "zona": "neuquen",
+      "ingrediente": "Calabaza cabutia o anco",
+      "cadena": "La Anonima",
+      "precio_descartado": 2690.0,
+      "mediana_otras_cadenas": 699.0,
+      "fecha_dato": "2026-12-30"
+    },
+    {
+      "tipo": "precio_absurdo_fresco",
+      "zona": "rio-negro",
+      "ingrediente": "Calabaza cabutia o anco",
+      "cadena": "ChangoMas",
+      "precio_descartado": 699.0,
+      "mediana_otras_cadenas": 2790.0,
+      "fecha_dato": "2026-12-30"
+    },
+    {
+      "tipo": "precio_absurdo_fresco",
+      "zona": "rio-negro",
+      "ingrediente": "Calabaza cabutia o anco",
+      "cadena": "La Anonima",
+      "precio_descartado": 2790.0,
+      "mediana_otras_cadenas": 699.0,
+      "fecha_dato": "2026-12-30"
     },
     {
       "tipo": "precio_absurdo_fresco",
@@ -17,7 +44,7 @@
       "cadena": "ChangoMas",
       "precio_descartado": 699.0,
       "mediana_otras_cadenas": 2690.0,
-      "fecha_dato": "2026-12-23"
+      "fecha_dato": "2026-12-30"
     },
     {
       "tipo": "precio_absurdo_fresco",
@@ -26,7 +53,7 @@
       "cadena": "La Anonima",
       "precio_descartado": 2690.0,
       "mediana_otras_cadenas": 699.0,
-      "fecha_dato": "2026-12-23"
+      "fecha_dato": "2026-12-30"
     },
     {
       "tipo": "precio_absurdo_fresco",
@@ -35,7 +62,7 @@
       "cadena": "ChangoMas",
       "precio_descartado": 699.0,
       "mediana_otras_cadenas": 2340.0,
-      "fecha_dato": "2026-12-23"
+      "fecha_dato": "2026-12-30"
     }
   ]
 }
