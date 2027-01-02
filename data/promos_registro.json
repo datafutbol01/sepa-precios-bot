@@ -1,82 +1,72 @@
 {
-  "generated_at": "2026-12-30T12:39:03.681295-03:00",
-  "total_visibles": 26,
-  "total_ocultas": 173,
+  "generated_at": "2027-01-01T13:12:32.760931-03:00",
+  "total_visibles": 21,
+  "total_ocultas": 171,
   "ocultas": [
     {
       "super": "Carrefour",
-      "card_preview": "Todos los Jueves de Diciembre Comprando en: 20% De descuento 20% de descuento en un pago con Cuenta Digital de Carrefour Banco Descuento apl",
+      "card_preview": "Todos los Jueves de Enero Comprando en: 20% De descuento 20% de descuento en un pago con Cuenta Digital de Carrefour Banco Descuento aplicad",
       "motivo": "sin_vencimiento"
     },
     {
       "super": "Carrefour",
-      "card_preview": "Comprando todos los Jueves de Diciembre Comprando en: 20% de descuento 20% de descuento en un pago con tarjeta de crédito de Carrefour Banco",
+      "card_preview": "Comprando todos los Jueves de Enero Comprando en: 20% de descuento 20% de descuento en un pago con Tarjeta de crédito de Carrefour Banco y C",
       "motivo": "sin_vencimiento"
     },
     {
       "super": "Carrefour",
-      "card_preview": "Lunes 21 y Lunes 28 de Diciembre Comprando en: 10% de Ahorro 10% de descuento en tu compra ¡Sin Tope! Exclusivo con dinero en cuenta. Ver ex",
-      "motivo": "fecha_fin_contradictoria (2026-12-28 vs 2026-12-31)"
-    },
-    {
-      "super": "Carrefour",
-      "card_preview": "Todos los Miércoles de Diciembre Comprando en: 15% de Ahorro 15% de Ahorro con tarjeta de débito y en un pago con tarjeta de credito Visa, M",
+      "card_preview": "Todos los Miércoles de Enero Comprando en: 15% de Ahorro 15% de Ahorro con tarjeta de débito y en un pago con tarjeta de credito Visa, Maste",
       "motivo": "porcentaje_contradictorio (15% vs 20%)"
     },
     {
       "super": "Carrefour",
-      "card_preview": "Lunes y Martes de Diciembre Comprando en: 15% de descuento 15% de descuento en tu compra. ¡Sin tope! y en el acto No acumulable con otras pr",
-      "motivo": "sin_medio_pago_explicito"
-    },
-    {
-      "super": "Carrefour",
-      "card_preview": "Todos los jueves de Diciembre Comprando en: 15% de descuento Si sos empleado/a público todos los jueves En Alimentos secos, Congelados, Láct",
+      "card_preview": "Todos los miércoles de Enero Comprando en: 15% de descuento Si sos empleada/o público todos los miércoles En Alimentos secos, Congelados, Lá",
       "motivo": "sin_banco_en_tarjeta"
     },
     {
       "super": "Carrefour",
-      "card_preview": "Todos los Miércoles de Diciembre Comprando en: 30% de Ahorro 30% de Ahorro con tarjeta de débito y en un pago con tarjeta de credito Visa, M",
-      "motivo": "porcentaje_contradictorio (30% vs 20%)"
-    },
-    {
-      "super": "Carrefour",
-      "card_preview": "Todos los miércoles de Diciembre Comprando en: 15% de descuento Si sos empleada/o público todos los miércoles En Alimentos secos, Congelados",
-      "motivo": "sin_banco_en_tarjeta"
-    },
-    {
-      "super": "Carrefour",
-      "card_preview": "Todos los jueves de Diciembre Comprando en: 15% de descuento 15% de descuento SIN TOPE en tu compra. Acumulable con todas las promos. Exclus",
+      "card_preview": "Todos los jueves de Enero Comprando en: 15% de descuento 15% de descuento SIN TOPE en tu compra. Acumulable con todas las promos. Exclusivo ",
       "motivo": "legal_contradictorio_mercado_pago"
     },
     {
       "super": "Carrefour",
-      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Diciembre Comprando en: 20% de descuento 20% de descuento en un pago con tarj",
+      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Enero Comprando en: 20% de descuento 20% de descuento en un pago con tarjeta ",
       "motivo": "sin_vencimiento"
     },
     {
       "super": "Carrefour",
-      "card_preview": "Comprando los días Lunes, Miércoles, Viernes, Sábado y Domingos de Diciembre Comprando en: 15% de descuento 15% de descuento en tu compra de",
+      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Enero Comprando en: 25% De descuento 25% de descuento en un pago con tarjeta ",
       "motivo": "sin_vencimiento"
     },
     {
       "super": "Carrefour",
-      "card_preview": "Jueves de Diciembre Comprando en: 10% de descuento 10% OFF Todos los Medios de Pago - EXCLUSIVO ONLINE Tope de descuento de $8000 por semana",
+      "card_preview": "Comprando los días Lunes, Miércoles, Viernes, Sábados y Domingos de Enero Comprando en: 15% de descuento 15% de descuento en tu compra del s",
       "motivo": "sin_vencimiento"
     },
     {
       "super": "Carrefour",
-      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Diciembre Comprando en: 35% de descuento 35% de descuento en un pago con tarj",
+      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Enero Comprando en: 35% Tope de devolución $25.000 35% de descuento en un pag",
       "motivo": "sin_vencimiento"
     },
     {
       "super": "Carrefour",
-      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Diciembre Comprando en: 25% De descuento 25% de descuento en un pago con tarj",
+      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Enero Comprando en: 15% de descuento 15% de descuento en 1 pago con tarjeta d",
       "motivo": "sin_vencimiento"
     },
     {
       "super": "Carrefour",
-      "card_preview": "Martes a Domingo de Diciembre Comprando en: 10% de descuento 10% de descuento con Club LA NACION (Solo Entrega Inmediata) ¡Sin Tope!",
+      "card_preview": "Programando la entrega de tu pedido para los días Miércoles de Enero Comprando en: 30% de descuento 30% de descuento en 1 pago con tarjeta d",
       "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Martes a Domingo de Enero Comprando en: 10% de descuento 10% de descuento con Club LA NACION (Solo Entrega Inmediata) ¡Sin Tope!",
+      "motivo": "sin_vencimiento"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Válido en el mes de Enero Comprando en: 10% de descuento 10% OFF Todos los Medios de Pago - EXCLUSIVO ONLINE Tope de descuento de $8000 por ",
+      "motivo": "sin_dias_en_tarjeta"
     },
     {
       "super": "Dia",
@@ -86,7 +76,12 @@
     {
       "super": "Dia",
       "card_preview": "ONLINE TIENDAS Ver Legales",
-      "motivo": "sin_banco_en_tarjeta"
+      "motivo": "falta_porcentaje_en_legal"
+    },
+    {
+      "super": "Dia",
+      "card_preview": "ONLINE TIENDAS Ver Legales",
+      "motivo": "vencida (2026-12-31)"
     },
     {
       "super": "Dia",
@@ -96,12 +91,7 @@
     {
       "super": "Dia",
       "card_preview": "ONLINE TIENDAS Ver Legales",
-      "motivo": "falta_porcentaje_en_legal"
-    },
-    {
-      "super": "Dia",
-      "card_preview": "ONLINE TIENDAS Ver Legales",
-      "motivo": "vencida (2026-12-13)"
+      "motivo": "sin_dias_en_tarjeta"
     },
     {
       "super": "Dia",
@@ -141,11 +131,6 @@
     {
       "super": "Dia",
       "card_preview": "TIENDAS Ver Legales",
-      "motivo": "sin_banco_en_tarjeta"
-    },
-    {
-      "super": "Dia",
-      "card_preview": "TIENDAS Ver Legales",
       "motivo": "sin_medio_pago_explicito"
     },
     {
@@ -156,7 +141,7 @@
     {
       "super": "Dia",
       "card_preview": "TIENDAS Ver Legales",
-      "motivo": "vencida (2026-11-30)"
+      "motivo": "sin_vencimiento"
     },
     {
       "super": "Dia",
@@ -270,11 +255,6 @@
     },
     {
       "super": "Jumbo",
-      "card_preview": "25.00% VÁLIDO PRESENCIAL Y ONLINE | Realizando tu compra en la Tienda o Programando tu entrega para los días MARTES 17 Y MIERCOLES 18 DE OCT",
-      "motivo": "vencida (2026-10-18)"
-    },
-    {
-      "super": "Jumbo",
       "card_preview": "15.00% Promoción válida en la República Argentina los días martes del 26 de mayo de 2025 al 30 de Noviembre de 2025, únicamente para las com",
       "motivo": "sin_banco_en_tarjeta"
     },
@@ -380,8 +360,8 @@
     },
     {
       "super": "Jumbo",
-      "card_preview": "15.00% Todos los miércoles, 15% de descuento para Jubilados y mayores de 60 años presentando tu Jumbo+. Válido para compras presenciales, en",
-      "motivo": "vencida (2026-09-30)"
+      "card_preview": "14.92% Todos los miércoles, 15% de descuento para Jubilados y mayores de 60 años presentando tu Jumbo+. Válido para compras presenciales, en",
+      "motivo": "porcentaje_contradictorio (14% vs 15%)"
     },
     {
       "super": "Jumbo",
@@ -412,11 +392,6 @@
       "super": "Jumbo",
       "card_preview": "15.00% Válido en compras presenciales y Online, generando tu pedido los días Lunes y Jueves. PRESENTANDO LA TARJETA CLARÍN 365 O 365 PLUS Y ",
       "motivo": "vencida (2026-09-30)"
-    },
-    {
-      "super": "Jumbo",
-      "card_preview": "19.97% PROMOCIONES VÁLIDAS LOS MIÉRCOLES DEL 01/12/2026 AL 31/12/2026 EN LA REPÚBLICA ARGENTINA EXCLUSIVO CON PAGOS CON QR Y TARJETA FISICA ",
-      "motivo": "porcentaje_contradictorio (19% vs 20%)"
     },
     {
       "super": "Jumbo",
@@ -516,7 +491,7 @@
     {
       "super": "Jumbo",
       "card_preview": "25.00% SOLO LOS DÍAS JUEVES DESDE EL 23/10/2025 AL 31/12/2025. 25% DTO EN SELECCIONADOS DE: FIDEOS, PASTAS FRESCAS, ARROZ, BEBIDAS SIN ALCOH",
-      "motivo": "vencida (2026-12-25)"
+      "motivo": "fecha_fin_contradictoria (2025-12-31 vs 2027-12-25)"
     },
     {
       "super": "Jumbo",
@@ -625,12 +600,12 @@
     },
     {
       "super": "Jumbo",
-      "card_preview": "30.00% Promoción válida los días martes del mes de Noviembre y Diciembre de 2026 o hasta agotar un stock total de 80.000 reintegros, lo que ",
+      "card_preview": "30.00% Promoción válida los días martes del mes de Diciembre y Enero de 2027 o hasta agotar un stock total de 80.000 reintegros, lo que ocur",
       "motivo": "naranja_sin_plan_en_tarjeta"
     },
     {
       "super": "Jumbo",
-      "card_preview": "20.00% Promoción válida los días martes del mes de Octubre a Diciembre de 2026 o hasta agotar un stock total de 80.000 reintegros, lo que oc",
+      "card_preview": "20.00% Promoción válida los días martes del mes de Octubre a Enero de 2027 o hasta agotar un stock total de 80.000 reintegros, lo que ocurra",
       "motivo": "naranja_sin_plan_en_tarjeta"
     },
     {
@@ -640,13 +615,8 @@
     },
     {
       "super": "Jumbo",
-      "card_preview": "20.00% % Hacé tus compras los días martes y jueves, del 01/06/2026 al 31/12/2026 y podes programar o el envío o retirar tu pedido el día que",
+      "card_preview": "20.00% % Hacé tus compras los días martes y jueves, del 01/06/2026 al 31/1/2027 y podes programar o el envío o retirar tu pedido el día que ",
       "motivo": "falta_porcentaje_en_tarjeta"
-    },
-    {
-      "super": "Jumbo",
-      "card_preview": "39.93% % VÁLIDAS PARA COMPRAS REALIZADAS VIERNES, SÁBADOS Y DOMINGOS DEL 01/12/2026 AL 31/12/2026 EN LA REPÚBLICA ARGENTINA EXCLUSIVO CON PA",
-      "motivo": "porcentaje_contradictorio (39% vs 40%)"
     },
     {
       "super": "Jumbo",
@@ -670,17 +640,42 @@
     },
     {
       "super": "ChangoMas",
+      "card_preview": "15% SIN TOPE DE REINTEGRO Pagando con QR de todas las billeteras virtuales. No acumulable con otras promociones. Aplican exclusiones. (BV) V",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Con Plus Crédito Visa y MasterCard Tope: $10.000 mensual. (P2)* Todos los sábados",
+      "motivo": "porcentaje_contradictorio (20% vs 15%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "15% Con Clásica Crédito Visa y MasterCard Tope: $10.000 mensual. (P1)* Todos los sábados",
+      "motivo": "vencida (2026-12-31)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "30% Con Singular Crédito Visa y MasterCard Tope: $15.000 mensual. (P3)* Todos los sábados",
+      "motivo": "porcentaje_contradictorio (30% vs 15%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "30% Con Tarjeta de débito y crédito Visa Tope: $25.000 por cliente (H23)* Miércoles 23 y 30 de diciembre",
+      "motivo": "legal_limita_otro_banco (MODO)"
+    },
+    {
+      "super": "ChangoMas",
       "card_preview": "25% Con tarjetas de crédito Visa y Mastercard (en un pago) Tope: $20.000 por día. (BP)* Sábado 19 y 26 de diciembre",
       "motivo": "vencida (2026-12-26)"
     },
     {
       "super": "ChangoMas",
-      "card_preview": "10% Todos los medios de pago Tope: $12.000 por transacción. Excluye sucursal Luján. (EM) Todos los martes",
+      "card_preview": "10% Todos los medios de pago Tope: $12.000 por transacción. No acumulable con otras promociones. Aplican exclusiones. (A) Todos los dias",
       "motivo": "sin_banco_en_tarjeta"
     },
     {
       "super": "ChangoMas",
-      "card_preview": "10% Todos los medios de pago Tope: $12.000 por transacción. No acumulable con otras promociones. Aplican exclusiones. (A) Todos los dias",
+      "card_preview": "10% Todos los medios de pago Tope: $12.000 por transacción. Excluye sucursal Luján. (EM) Todos los martes",
       "motivo": "sin_banco_en_tarjeta"
     },
     {
@@ -690,23 +685,23 @@
     },
     {
       "super": "ChangoMas",
-      "card_preview": "30% Plan Épico - Con Crédito NaranjaX o débito Visa Tope: $12.000 semanal. (NX) Todos los Martes",
-      "motivo": "porcentaje_contradictorio (30% vs 20%)"
-    },
-    {
-      "super": "ChangoMas",
       "card_preview": "20% Plan Inicial - Con Crédito NaranjaX o débito Visa. Tope: $3.000 semanal.(NX) Todos los Martes",
       "motivo": "no_iniciada_legal (2027-01-03)"
     },
     {
       "super": "ChangoMas",
-      "card_preview": "25% Plan Turbo - Con Crédito NaranjaX o débito Visa Tope: $9.500 semanal. (NX) Todos los Martes",
-      "motivo": "porcentaje_contradictorio (25% vs 20%)"
+      "card_preview": "30% Plan Épico - Con Crédito NaranjaX o débito Visa Tope: $12.000 semanal. (NX) Todos los Martes",
+      "motivo": "porcentaje_contradictorio (30% vs 20%)"
     },
     {
       "super": "ChangoMas",
       "card_preview": "35% Con Crédito visa y mastercard Tope: $15.000 semanal. No acumulable con otras promociones. Aplican exclusiones. Todos los miércoles",
       "motivo": "legal_limita_otro_banco (MODO)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "25% Plan Turbo - Con Crédito NaranjaX o débito Visa Tope: $9.500 semanal. (NX) Todos los Martes",
+      "motivo": "porcentaje_contradictorio (25% vs 20%)"
     },
     {
       "super": "ChangoMas",
@@ -740,18 +735,13 @@
     },
     {
       "super": "ChangoMas",
-      "card_preview": "20% Desde APP MODO o APP de bancos aheridos. \" Pagando con tarjetas de crédito y/o débito. No aplica para pagos con transferencia (PCT) Tope",
-      "motivo": "no_iniciada_legal (2026-12-31)"
+      "card_preview": "35% Con tarjeta de crédito Mastercard a través de Buepp y App Ciudad Tope: $20.000 mensual. Promocióne exclusiva en las tiendas de MasGO. (B",
+      "motivo": "vencida (2026-12-31)"
     },
     {
       "super": "ChangoMas",
-      "card_preview": "30% Con tarjetas de Crédito y débito Cabal Tope: $9.000 semanal. Todos los jueves",
-      "motivo": "no_iniciada_legal (2027-01-01)"
-    },
-    {
-      "super": "ChangoMas",
-      "card_preview": "15% SIN TOPE DE REINTEGRO Pagando con QR. No acumulable con otras promociones. Aplican exclusiones.(MP) Todos los Martes",
-      "motivo": "no_iniciada_legal (2026-12-31)"
+      "card_preview": "30% Con tarjetas de crédito y débito Cabal Tope: $9.000 semanal. (C1)* Todos los Jueves",
+      "motivo": "vencida (2026-12-31)"
     },
     {
       "super": "ChangoMas",
@@ -772,6 +762,11 @@
       "super": "ChangoMas",
       "card_preview": "30% Con tarjetas de Crédito y débito (Cuenta Sueldo) Tope: $15.000 semanal. (ICS)* Todos los Jueves",
       "motivo": "porcentaje_contradictorio (30% vs 20%)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Desde APP MODO o APP de bancos aheridos Tope: $20.000 por cliente por mes. Mínmo de compra $30.000. Promoción exlusiva en las tiendas de",
+      "motivo": "vencida (2026-12-31)"
     },
     {
       "super": "ChangoMas",
@@ -810,8 +805,18 @@
     },
     {
       "super": "ChangoMas",
+      "card_preview": "15% SIN TOPE DE REINTEGRO Pagando con QR. No acumulable con otras promociones. Aplican exclusiones. (MP)* Todos los Martes",
+      "motivo": "vencida (2026-12-31)"
+    },
+    {
+      "super": "ChangoMas",
       "card_preview": "20% SIN TOPE DE REINTEGRO Válido para Buenos Aires, CABA y Viedma. No acumulable con otras promociones bancarias. Aplican exclusiones. (CDNI",
-      "motivo": "vencida (2026-02-03)"
+      "motivo": "sin_medio_pago_explicito"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "10% Con App MODO o App BNA+ Pagando con tarjetas de crédito y/o débito MasterCard. No aplica para pagos con transferencia (PCT) Tope: $7.500",
+      "motivo": "vencida (2026-12-31)"
     },
     {
       "super": "ChangoMas",
@@ -825,6 +830,11 @@
     },
     {
       "super": "ChangoMas",
+      "card_preview": "20% Plan Inicial - Con Crédito NaranjaX o débito Visa Tope: $3.000 semanal. (NX1) Todos los Martes",
+      "motivo": "vencida (2026-12-31)"
+    },
+    {
+      "super": "ChangoMas",
       "card_preview": "35% Con Crédito visa y mastercard Tope: $15.000 semanal. No acumulable con otras promociones. Aplican exclusiones. (N1)* Todos los Miércoles",
       "motivo": "sin_banco_en_tarjeta"
     },
@@ -835,38 +845,18 @@
     },
     {
       "super": "ChangoMas",
-      "card_preview": "15% SIN TOPE DE REINTEGRO Pagando con QR de todas las billeteras virtuales. No acumulable con otras promociones. Aplican exclusiones. (BV) V",
-      "motivo": "sin_banco_en_tarjeta"
-    },
-    {
-      "super": "ChangoMas",
-      "card_preview": "20% Con Plus Crédito Visa y MasterCard Tope: $10.000 mensual. (P2)* Todos los sábados",
-      "motivo": "porcentaje_contradictorio (20% vs 15%)"
-    },
-    {
-      "super": "ChangoMas",
-      "card_preview": "30% Con Singular Crédito Visa y MasterCard Tope: $15.000 mensual. (P3)* Todos los sábados",
-      "motivo": "porcentaje_contradictorio (30% vs 15%)"
-    },
-    {
-      "super": "ChangoMas",
-      "card_preview": "30% Con Tarjeta de débito y crédito Visa Tope: $25.000 por cliente (H23)* Miércoles 23 y 30 de diciembre",
-      "motivo": "legal_limita_otro_banco (MODO)"
-    },
-    {
-      "super": "ChangoMas",
-      "card_preview": "15% ¡SIN TOPE DE REINTEGRO! Promoción exclusiva para socios de masclub. No acumulable con otras promociones. Consulte detalles y legales en ",
-      "motivo": "no_iniciada_legal (2027-01-01)"
-    },
-    {
-      "super": "ChangoMas",
-      "card_preview": "20% ¡SIN TOPE DE REINTEGRO! Promoción exclusiva para las tiendas de MASGO para socios de masclub. No acumulable con otras promociones. Consu",
-      "motivo": "no_iniciada_legal (2027-01-01)"
-    },
-    {
-      "super": "ChangoMas",
       "card_preview": "50% En un pago a través de MODO Promoción válida en compras superiores a $60.000, con un tope de reintegro de $30.000. Válida en las provinc",
-      "motivo": "fecha_fin_contradictoria (2026-12-31 vs 2027-01-31)"
+      "motivo": "fecha_fin_contradictoria (2027-12-31 vs 2027-01-31)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "15% Presencial y online ¡SIN TOPE! Promoción exclusiva para socios de MasClub. No acumulable con otras promociones. Consulta detalles y lega",
+      "motivo": "vencida (2026-12-31)"
+    },
+    {
+      "super": "ChangoMas",
+      "card_preview": "20% Exclusivo MasGo ¡SIN TOPE! Promoción exclusiva para socios de masclub. No acumulable con otras promociones. Consulte detalles y legales ",
+      "motivo": "vencida (2026-12-31)"
     }
   ]
 }
