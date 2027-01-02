@@ -1,18 +1,18 @@
 {
-  "generated_at": "2027-01-01T13:12:32.760931-03:00",
-  "fecha_lectura_general": "2027-01-01",
+  "generated_at": "2027-01-02T11:56:26.873569-03:00",
+  "fecha_lectura_general": "2027-01-02",
   "fecha_lectura_por_super": {
-    "Carrefour": "2027-01-01",
+    "Carrefour": "2027-01-02",
     "Dia": "2026-12-31",
     "Coto": "2026-12-29",
-    "Jumbo": "2027-01-01",
-    "ChangoMas": "2027-01-01"
+    "Jumbo": "2027-01-02",
+    "ChangoMas": "2027-01-02"
   },
   "estado_por_super": {
     "Carrefour": {
       "status": "ok",
-      "count": 4,
-      "hidden_count": 13
+      "count": 7,
+      "hidden_count": 15
     },
     "Dia": {
       "status": "preserved_previous",
@@ -26,8 +26,8 @@
     },
     "Jumbo": {
       "status": "ok",
-      "count": 5,
-      "hidden_count": 96
+      "count": 4,
+      "hidden_count": 97
     },
     "ChangoMas": {
       "status": "ok",
@@ -49,6 +49,26 @@
       "compra_minima": "no informado",
       "exclusiones": "Tiene exclusiones. Ver condiciones",
       "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2027-01-31",
+      "vencimiento_formatted": "31/01/2027",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Mi Carrefour",
+      "tipo": "descuento",
+      "porcentaje": 10,
+      "medio_pago": "si sos parte de Mi Carrefour y beneficiario de Anses o mayor de 60 años. · Tope de devolución: $35.000. No incluye carnicería, huevos de gallina, ni electro",
+      "dias": [
+        "lunes",
+        "martes",
+        "miércoles"
+      ],
+      "tope": "$35.000",
+      "compra_minima": "no informado",
+      "exclusiones": "Tiene exclusiones. Ver condiciones",
+      "condicion_especial": "Beneficiarios ANSES o mayores de 60 años",
       "solo_formato": null,
       "vencimiento": "2027-01-31",
       "vencimiento_formatted": "31/01/2027",
@@ -86,6 +106,42 @@
       "compra_minima": "no informado",
       "exclusiones": "Tiene exclusiones. Ver condiciones",
       "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2027-01-31",
+      "vencimiento_formatted": "31/01/2027",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Carrefour Banco",
+      "tipo": "descuento",
+      "porcentaje": 20,
+      "medio_pago": "con Tarjeta de Crédito de Carrefour Banco. En el acto ¡Sin Tope! · No incluye carnicería, huevos de gallina, ni electro.",
+      "dias": [
+        "martes"
+      ],
+      "tope": "Sin tope",
+      "compra_minima": "no informado",
+      "exclusiones": "Tiene exclusiones. Ver condiciones",
+      "condicion_especial": "no informado",
+      "solo_formato": null,
+      "vencimiento": "2027-01-31",
+      "vencimiento_formatted": "31/01/2027",
+      "link": "https://www.carrefour.com.ar/descuentos-bancarios"
+    },
+    {
+      "super": "Carrefour",
+      "banco_billetera": "Banco Patagonia",
+      "tipo": "descuento",
+      "porcentaje": 20,
+      "medio_pago": "con tarjeta de débito y en un pago con tarjeta de credito Visa, Mastercard y Amex - Exclusivo para clientes con plan sueldo plus. · Tope de devolución (POR MES Y POR CUENTA) $15.000 - Exclusivo para clientes con plan sueldo plus.",
+      "dias": [
+        "miércoles"
+      ],
+      "tope": "$15.000 por mes",
+      "compra_minima": "no informado",
+      "exclusiones": "Tiene exclusiones. Ver condiciones",
+      "condicion_especial": "Plan Sueldo Plus",
       "solo_formato": null,
       "vencimiento": "2027-01-31",
       "vencimiento_formatted": "31/01/2027",
@@ -180,24 +236,6 @@
       "solo_formato": null,
       "vencimiento": "2027-10-18",
       "vencimiento_formatted": "18/10/2027",
-      "link": "https://www.jumbo.com.ar/descuentos-del-dia"
-    },
-    {
-      "super": "Jumbo",
-      "banco_billetera": "Naranja X",
-      "tipo": "reintegro",
-      "porcentaje": 25,
-      "medio_pago": "Promoción válida los días martes del mes de Octubre a Enero de 2027 o hasta agotar un stock total de 80.000 reintegros, lo que ocurra primero. El beneficio consiste en un reintegro (cashback) del 25%, con tope de $9.500 por semana, para compras realizadas con Tarjeta de Crédito Naranja X y Tarjeta de Débito Visa Naranja X, en los comercios adheridos a la “Promo Supermercado NX”, para usuarios Plan Turbo.",
-      "dias": [
-        "martes"
-      ],
-      "tope": "$9.500 por semana",
-      "compra_minima": "no informado",
-      "exclusiones": "Tiene exclusiones. Ver condiciones",
-      "condicion_especial": "Plan Turbo",
-      "solo_formato": null,
-      "vencimiento": "2027-01-01",
-      "vencimiento_formatted": "01/01/2027",
       "link": "https://www.jumbo.com.ar/descuentos-del-dia"
     },
     {

@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T13:12:32.760931-03:00",
-  "total_visibles": 21,
-  "total_ocultas": 171,
+  "generated_at": "2027-01-02T11:56:26.873569-03:00",
+  "total_visibles": 23,
+  "total_ocultas": 174,
   "ocultas": [
     {
       "super": "Carrefour",
@@ -17,6 +17,16 @@
       "super": "Carrefour",
       "card_preview": "Todos los Miércoles de Enero Comprando en: 15% de Ahorro 15% de Ahorro con tarjeta de débito y en un pago con tarjeta de credito Visa, Maste",
       "motivo": "porcentaje_contradictorio (15% vs 20%)"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Todos los jueves de Enero Comprando en: 15% de descuento Si sos empleado/a público todos los jueves En Alimentos secos, Congelados, Lácteos,",
+      "motivo": "sin_banco_en_tarjeta"
+    },
+    {
+      "super": "Carrefour",
+      "card_preview": "Todos los Miércoles de Enero Comprando en: 30% de Ahorro 30% de Ahorro con tarjeta de débito y en un pago con tarjeta de credito Visa, Maste",
+      "motivo": "porcentaje_contradictorio (30% vs 20%)"
     },
     {
       "super": "Carrefour",
@@ -302,6 +312,11 @@
       "super": "Jumbo",
       "card_preview": "15.00% Válido en compras presenciales y Online, generando tu pedido los días Lunes y Jueves. PRESENTANDO LA TARJETA CLARÍN 365 O 365 PLUS Y ",
       "motivo": "vencida (2025-09-30)"
+    },
+    {
+      "super": "Jumbo",
+      "card_preview": "25.00% Promoción válida los días martes del mes de Octubre a Enero de 2027 o hasta agotar un stock total de 80.000 reintegros, lo que ocurra",
+      "motivo": "vencida (2027-01-01)"
     },
     {
       "super": "Jumbo",
